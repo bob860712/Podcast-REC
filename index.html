@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>線上Podcast錄音室</title>
-    <meta name="description" content="線上Podcast錄音室：跨裝置同步錄製無損 WAV 分軌與混音，支援背景音樂播放、等候室審核與斷線自動救援。" />
-    <meta property="og:title" content="線上Podcast錄音室" />
-    <meta property="og:description" content="線上Podcast錄音室：跨裝置同步錄製無損 WAV 分軌與混音，支援背景音樂播放、等候室審核與斷線自動救援。" />
+    <title>Podcast REC</title>
+    <meta name="description" content="Podcast REC：跨裝置同步錄製無損 WAV 分軌與混音，支援背景音樂播放、等候室審核與斷線自動救援。" />
+    <meta property="og:title" content="Podcast REC" />
+    <meta property="og:description" content="Podcast REC：跨裝置同步錄製無損 WAV 分軌與混音，支援背景音樂播放、等候室審核與斷線自動救援。" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11539,14 +11539,15 @@ function setActiveLocale(locale) {
 var TRANSLATIONS = {
 	"zh-TW": {
 		brand: {
-			appTitle: "線上Podcast錄音室",
-			metaDescription: "線上Podcast錄音室：跨裝置同步錄製無損 WAV 分軌與混音，支援背景音樂播放、等候室審核與斷線自動救援。",
+			appTitle: "Podcast REC",
+			metaDescription: "Podcast REC：跨裝置同步錄製無損 WAV 分軌與混音，支援背景音樂播放、等候室審核與斷線自動救援。",
 			navLobby: "房間大廳",
 			navStudio: "錄音控制台",
 			navVault: "錄音檔案庫",
 			mobileNavAria: "行動版分頁切換",
 			detectMicFull: "偵測麥克風",
 			detectMicShort: "麥克風",
+			quickGuideShort: "教學",
 			leaveRoom: "離開"
 		},
 		languagePicker: {
@@ -11591,9 +11592,9 @@ var TRANSLATIONS = {
 			placeholderPassword: "輸入通關密碼",
 			hidePasswordAria: "隱藏密碼",
 			showPasswordAria: "顯示密碼",
-			approvalTitle: "開啟等候室審核（建議）",
-			approvalDesc: "主持人點擊「核准進房」，參與者才能進入房間。",
-			autoDownloadHint: "停止錄音後將自動高速互傳並下載無損 WAV 至裝置與檔案庫。",
+			approvalTitle: "進入房間需核准",
+			approvalDesc: "需主持人核准才能進入",
+			autoDownloadHint: "停錄後自動互傳並下載無損 WAV 至裝置與檔案庫",
 			connectionPrefix: "連線狀態：",
 			submitConnecting: "正在連線...",
 			submitHost: "開啟錄音室房間",
@@ -11692,8 +11693,8 @@ var TRANSLATIONS = {
 			sectionAria: "主持人音樂播放台",
 			title: "主持人音樂播放台",
 			countLabel: (count, max) => `${count}/${max} 首`,
-			descRecording: "錄音中可直接播放：雙方即時聽見，並同步混入混音 WAV。",
-			descIdle: "最多上傳 5 首音檔（MP3 / WAV / M4A）；播放時雙方皆聽得到並混入主軌。",
+			descRecording: "錄音中 · 最多上傳 5 首",
+			descIdle: "最多上傳 5 首音檔",
 			uploadInputAria: "上傳音樂檔案",
 			uploadBtnFull: (max) => `已達 ${max} 首上限`,
 			uploadBtn: "上傳音樂檔",
@@ -11744,93 +11745,93 @@ var TRANSLATIONS = {
 			clearBtn: "清除暫存"
 		},
 		guide: {
-			title: "快速使用教學（圖解 4 步驟）",
-			subtitle: "首次加入或開房只要跟著下面 4 步即可完成高音質同步錄音",
+			title: "快速使用教學（4 步驟）",
+			subtitle: "依照下方 4 步即可完成雙軌同步錄音",
 			closeAria: "關閉快速使用教學",
 			tablistAria: "切換操作身份步驟",
-			tabGuest: "來賓／參與者步驟",
-			tabHost: "主持人開房步驟",
+			tabGuest: "來賓／參與者",
+			tabHost: "主持人",
 			guestSteps: [
 				{
 					num: "01",
-					title: "用瀏覽器開啟並佩戴耳機",
-					body: "請使用 Chrome 或 Safari 開啟主持人分享的 https:// 邀請連結（勿停留在 LINE / IG 內建瀏覽器），並戴上耳機避免回音。"
+					title: "瀏覽器開啟並戴耳機",
+					body: "以 Chrome／Safari 開啟邀請連結（勿用 LINE／IG 內建瀏覽器），戴耳機防回音。"
 				},
 				{
 					num: "02",
-					title: "允許麥克風並確認跳動",
-					body: "允許麥克風後對著裝置說話，確認音量條會跳動；若暫無麥克風，也可點「以無麥克風旁聽加入」。"
+					title: "允許麥克風並試音",
+					body: "允許權限後說話確認音量條跳動；無麥克風可改選「旁聽加入」。"
 				},
 				{
 					num: "03",
-					title: "填寫名稱與密碼等候核准",
-					body: "邀請連結會自動帶入房號，輸入名稱與主持人密碼後按「進入錄音室房間」，等待主持人點擊「核准進房」。"
+					title: "輸入名稱密碼進房",
+					body: "填寫名稱與房密點擊進房，等候主持人核准；進房後點自己名稱可更名，滑桿僅調個人監聽音量。"
 				},
 				{
 					num: "04",
-					title: "輕鬆對話並自動取得 WAV",
-					body: "進房後即可通話，由主持人統一開始／停止錄音。結束後將自動互傳並下載單軌與混音 WAV 檔。"
+					title: "對談後自動收檔",
+					body: "主持人啟停錄音，結束後自動高速互傳並下載單軌與混音 WAV。"
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
-					title: "戴上耳機並建立加密房間",
-					body: "確認麥克風收音正常後，按骰子產生高強度房號並輸入通關密碼；建議勾選「開啟等候室審核」再開啟房間。"
+					title: "戴耳機開加密房",
+					body: "測試麥克風後按骰子產生房號並設密碼，建議勾選「進入房間需核准」。"
 				},
 				{
 					num: "02",
-					title: "複製邀請連結並核准進房",
-					body: "進房後點「複製邀請連結」傳給來賓；來賓申請加入時畫面上方會出現通知，點「核准進房」即可對談。"
+					title: "邀請並核准來賓",
+					body: "點「複製邀請連結」傳給來賓，上方收到請求時按「核准進房」即可開聊。"
 				},
 				{
 					num: "03",
-					title: "同步錄音與播放背景音樂",
-					body: "按下紅色錄音鍵全員同步本機錄製無損 WAV；音樂播放台最多可上傳 5 首音檔，播放時雙方皆聽得見。"
+					title: "錄音與播背景音樂",
+					body: "點紅鈕全員同步錄音；音樂台支援上傳最多 5 首（MP3／WAV／M4A），雙方皆聽見並混入主軌。"
 				},
 				{
 					num: "04",
-					title: "停錄自動分發與斷線救援",
-					body: "按停止後自動將主持人、來賓與混音 MIX_all_mix.wav 分發給全場；意外關閉網頁可於重開後救援音段。"
+					title: "停錄分發與救援",
+					body: "點名稱可改名、滑桿僅調個人耳機音量；停錄自動分發 WAV，意外關閉重開可救援音段。"
 				}
 			],
 			svg: {
 				micOk: "麥克風收音正常",
-				meterHint: "說話時音量條會跟著跳動",
+				meterHint: "說話時音量條會跳動",
 				enterRoom: "進入錄音室房間",
-				waitHost: "等候主持人",
+				waitHost: "等候核准",
 				approve: "核准進房",
-				recDone: "同步錄音完成",
-				autoTransfer: "自動高速互傳至雙方裝置",
+				recDone: "錄音完成",
+				autoTransfer: "自動互傳至雙方裝置",
 				openRoom: "開啟錄音室房間",
-				approvalHint: "開啟等候室審核（建議保持勾選）",
+				approvalHint: "進入房間需核准",
 				copyInvite: "複製邀請連結",
-				inviteHint: "附房號與操作入口",
-				guestReq: "來賓申請進房",
+				inviteHint: "附房號入口",
+				guestReq: "來賓申請",
 				reject: "拒絕",
 				startRec: "開始錄音",
-				musicTitle: "主持人音樂播放台 (最多 5 首)",
-				musicHint: "播放時雙方聽得到，並同步混入主軌",
-				distTitle: "分軌與混音雙向高速分發",
-				distHint: "自動存入檔案庫與系統下載夾 · 支援斷線救援"
+				musicTitle: "音樂台（最多 5 首）",
+				musicHint: "雙方聽見並混入主軌",
+				distTitle: "雙向高速互傳",
+				distHint: "自動下載並支援斷線救援"
 			},
 			faqAria: "常見狀況排解",
-			faqTitle: "常見狀況快速排解",
+			faqTitle: "常見問題排解",
 			faqItems: [
 				{
-					q: "LINE / IG 打不開麥克風：",
-					a: "點畫面上方「複製前往 Safari / Chrome」，改用系統瀏覽器開啟網址即可收音。"
+					q: "內建瀏覽器無麥克風：",
+					a: "點上方「複製前往 Safari / Chrome」改用系統瀏覽器。"
 				},
 				{
-					q: "進房聽不到對方聲音：",
-					a: "確認手機媒體音量已調大，並點擊畫面上方「一鍵啟用聲音與麥克風」解鎖喇叭播放。"
+					q: "聽不到對方聲音：",
+					a: "調高媒體音量並點「一鍵啟用聲音與麥克風」。"
 				},
 				{
-					q: "錄好的檔案在哪裡：",
-					a: "互傳至 100% 後自動存進裝置「下載」資料夾，也能點頂部「錄音檔案庫」試聽或補下載。"
+					q: "錄音檔在哪裡：",
+					a: "互傳 100% 後自動下載，亦可於「錄音檔案庫」補抓。"
 				}
 			],
-			confirmBtn: "我知道了，開始使用"
+			confirmBtn: "我知道了"
 		},
 		footer: {
 			toggleBtn: "連線服務與隱私原則",
@@ -11918,14 +11919,15 @@ var TRANSLATIONS = {
 	},
 	"zh-CN": {
 		brand: {
-			appTitle: "在线Podcast录音室",
-			metaDescription: "在线Podcast录音室：跨设备同步录制无损 WAV 分轨与混音，支持背景音乐播放、等候室审核与断线自动救援。",
+			appTitle: "Podcast REC",
+			metaDescription: "Podcast REC：跨设备同步录制无损 WAV 分轨与混音，支持背景音乐播放、等候室审核与断线自动救援。",
 			navLobby: "房间大厅",
 			navStudio: "录音控制台",
 			navVault: "录音文件库",
 			mobileNavAria: "移动版标签切换",
 			detectMicFull: "检测麦克风",
 			detectMicShort: "麦克风",
+			quickGuideShort: "教程",
 			leaveRoom: "离开"
 		},
 		languagePicker: {
@@ -11970,9 +11972,9 @@ var TRANSLATIONS = {
 			placeholderPassword: "输入房间密码",
 			hidePasswordAria: "隐藏密码",
 			showPasswordAria: "显示密码",
-			approvalTitle: "开启等候室审核（建议）",
-			approvalDesc: "主持人点击“批准进房”后，参与者才能进入房间。",
-			autoDownloadHint: "停止录音后将自动高速互传并下载无损 WAV 至设备与文件库。",
+			approvalTitle: "进入房间需核准",
+			approvalDesc: "需主持人批准才能进入",
+			autoDownloadHint: "停录后自动互传并下载无损 WAV 至设备与文件库",
 			connectionPrefix: "连接状态：",
 			submitConnecting: "正在连接...",
 			submitHost: "开启录音室房间",
@@ -12071,8 +12073,8 @@ var TRANSLATIONS = {
 			sectionAria: "主持人音乐播放台",
 			title: "主持人音乐播放台",
 			countLabel: (count, max) => `${count}/${max} 首`,
-			descRecording: "录音中可直接播放：双方实时听见，并同步混入混音 WAV。",
-			descIdle: "最多上传 5 首音频（MP3 / WAV / M4A）；播放时双方都能听到并混入主轨。",
+			descRecording: "录音中 · 最多上传 5 首",
+			descIdle: "最多上传 5 首音频",
 			uploadInputAria: "上传音乐文件",
 			uploadBtnFull: (max) => `已达 ${max} 首上限`,
 			uploadBtn: "上传音乐文件",
@@ -12123,93 +12125,93 @@ var TRANSLATIONS = {
 			clearBtn: "清除暂存"
 		},
 		guide: {
-			title: "快速使用教程（图解 4 步骤）",
-			subtitle: "首次加入或开房只需跟着下面 4 步即可完成高音质同步录音",
+			title: "快速使用教程（4 步骤）",
+			subtitle: "按下方 4 步即可完成双轨同步录音",
 			closeAria: "关闭快速使用教程",
 			tablistAria: "切换操作身份步骤",
-			tabGuest: "来宾／参与者步骤",
-			tabHost: "主持人开房步骤",
+			tabGuest: "来宾／参与者",
+			tabHost: "主持人",
 			guestSteps: [
 				{
 					num: "01",
-					title: "用浏览器打开并佩戴耳机",
-					body: "请使用 Chrome 或 Safari 打开主持人分享的 https:// 邀请链接（勿停留在微信 / 微博内置浏览器），并戴上耳机避免回音。"
+					title: "浏览器打开并戴耳机",
+					body: "用 Chrome／Safari 打开邀请链接（勿用微信／微博内置浏览器），戴耳机防回音。"
 				},
 				{
 					num: "02",
-					title: "允许麦克风并确认跳动",
-					body: "允许麦克风后对着设备说话，确认音量条会跳动；若暂无麦克风，也可点“以无麦克风旁听加入”。"
+					title: "允许麦克风并试音",
+					body: "允许权限后说话确认音量条跳动；无麦克风可选“旁听加入”。"
 				},
 				{
 					num: "03",
-					title: "填写名称与密码等候批准",
-					body: "邀请链接会自动带入房号，输入名称与主持人密码后按“进入录音室房间”，等待主持人点击“批准进房”。"
+					title: "输入名称密码进房",
+					body: "填好名称与房密申请进房；进房后点自己名称可改名，滑杆仅调个人监听音量。"
 				},
 				{
 					num: "04",
-					title: "轻松对话并自动获取 WAV",
-					body: "进房后即可通话，由主持人统一开始／停止录音。结束后将自动互传并下载单轨与混音 WAV 文件。"
+					title: "对谈后自动收文件",
+					body: "主持人启停录音，结束后自动高速互传并下载单轨与混音 WAV。"
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
-					title: "戴上耳机并创建加密房间",
-					body: "确认麦克风收音正常后，按骰子生成高强度房号并输入房间密码；建议勾选“开启等候室审核”后再开启房间。"
+					title: "戴耳机建加密房",
+					body: "测试麦克风后生成房号并设密码，建议勾选“进入房间需核准”。"
 				},
 				{
 					num: "02",
-					title: "复制邀请链接并批准进房",
-					body: "进房后点“复制邀请链接”发给来宾；来宾申请加入时画面上方会出现通知，点“批准进房”即可对谈。"
+					title: "邀请并批准来宾",
+					body: "点“复制邀请链接”发给来宾，上方收到请求时点击“批准进房”。"
 				},
 				{
 					num: "03",
-					title: "同步录音与播放背景音乐",
-					body: "按下红色录音键全员同步本地录制无损 WAV；音乐播放台最多可上传 5 首音频，播放时双方都能听见。"
+					title: "录音与播背景音乐",
+					body: "按红键全员同步录音；音乐台可传最多 5 首（MP3／WAV／M4A），双方听见并混入主轨。"
 				},
 				{
 					num: "04",
-					title: "停录自动分发与断线救援",
-					body: "点击停止后自动将主持人、来宾与混音 MIX_all_mix.wav 分发给全场；意外关闭网页可在重开后救援音频。"
+					title: "停录分发与救援",
+					body: "点名称可改名、滑杆仅调个人耳机音量；停录自动分发 WAV，意外关闭重开可救援。"
 				}
 			],
 			svg: {
 				micOk: "麦克风收音正常",
-				meterHint: "说话时音量条会跟着跳动",
+				meterHint: "说话时音量条会跳动",
 				enterRoom: "进入录音室房间",
-				waitHost: "等候主持人",
+				waitHost: "等候批准",
 				approve: "批准进房",
-				recDone: "同步录音完成",
-				autoTransfer: "自动高速互传至双方设备",
+				recDone: "录音完成",
+				autoTransfer: "自动互传至双方设备",
 				openRoom: "开启录音室房间",
-				approvalHint: "开启等候室审核（建议保持勾选）",
+				approvalHint: "进入房间需核准",
 				copyInvite: "复制邀请链接",
-				inviteHint: "附房号与操作入口",
-				guestReq: "来宾申请进房",
+				inviteHint: "附房号入口",
+				guestReq: "来宾申请",
 				reject: "拒绝",
 				startRec: "开始录音",
-				musicTitle: "主持人音乐播放台 (最多 5 首)",
-				musicHint: "播放时双方听得到，并同步混入主轨",
-				distTitle: "分轨与混音双向高速分发",
-				distHint: "自动存入文件库与下载文件夹 · 支持断线救援"
+				musicTitle: "音乐台（最多 5 首）",
+				musicHint: "双方听见并混入主轨",
+				distTitle: "双向高速互传",
+				distHint: "自动下载并支持断线救援"
 			},
 			faqAria: "常见状况排查",
-			faqTitle: "常见状况快速排查",
+			faqTitle: "常见问题排查",
 			faqItems: [
 				{
-					q: "内置浏览器打不开麦克风：",
-					a: "点击画面上方“复制前往 Safari / Chrome”，改用系统浏览器打开网址即可收音。"
+					q: "内置浏览器无麦克风：",
+					a: "点上方“复制前往 Safari / Chrome”改用系统浏览器打开。"
 				},
 				{
-					q: "进房听不到对方声音：",
-					a: "确认手机媒体音量已调大，并点击画面上方“一键启用声音与麦克风”解锁扬声器播放。"
+					q: "听不到对方声音：",
+					a: "调大媒体音量并点击“一键启用声音与麦克风”。"
 				},
 				{
-					q: "录好的文件在哪里：",
-					a: "互传至 100% 后自动存进设备“下载”文件夹，也能点顶部“录音文件库”试听或重新下载。"
+					q: "录音文件在哪里：",
+					a: "互传 100% 后自动下载，也可在“录音文件库”补下载。"
 				}
 			],
-			confirmBtn: "我知道了，开始使用"
+			confirmBtn: "我知道了"
 		},
 		footer: {
 			toggleBtn: "连接服务与隐私原则",
@@ -12297,14 +12299,15 @@ var TRANSLATIONS = {
 	},
 	en: {
 		brand: {
-			appTitle: "Online Podcast Studio",
-			metaDescription: "Online Podcast Studio: browser-based multi-track lossless WAV recording, live host music mixing, waiting-room approval, and crash recovery.",
+			appTitle: "Podcast REC",
+			metaDescription: "Podcast REC: browser-based multi-track lossless WAV recording, live host music mixing, waiting-room approval, and crash recovery.",
 			navLobby: "Lobby",
 			navStudio: "Studio Console",
 			navVault: "Recordings",
 			mobileNavAria: "Mobile navigation",
 			detectMicFull: "Detect Mic",
 			detectMicShort: "Mic",
+			quickGuideShort: "Guide",
 			leaveRoom: "Leave"
 		},
 		languagePicker: {
@@ -12349,9 +12352,9 @@ var TRANSLATIONS = {
 			placeholderPassword: "Enter room passcode",
 			hidePasswordAria: "Hide password",
 			showPasswordAria: "Show password",
-			approvalTitle: "Require waiting-room approval (Recommended)",
-			approvalDesc: "Guests enter only after the host clicks \"Approve\".",
-			autoDownloadHint: "Lossless WAV tracks auto-transfer and download to your device when recording stops.",
+			approvalTitle: "Approval to join",
+			approvalDesc: "Host approval required",
+			autoDownloadHint: "Lossless WAV auto-transfers & downloads on stop",
 			connectionPrefix: "Status: ",
 			submitConnecting: "Connecting...",
 			submitHost: "Open Studio Room",
@@ -12450,8 +12453,8 @@ var TRANSLATIONS = {
 			sectionAria: "Host Music Soundboard",
 			title: "Host Music Soundboard",
 			countLabel: (count, max) => `${count}/${max} tracks`,
-			descRecording: "Live playback audible to everyone and mixed into the master WAV track.",
-			descIdle: "Upload up to 5 tracks (MP3 / WAV / M4A). Played audio is heard by all guests and recorded into the mix.",
+			descRecording: "Recording · Up to 5 tracks",
+			descIdle: "Upload up to 5 tracks",
 			uploadInputAria: "Upload audio tracks",
 			uploadBtnFull: (max) => `Limit of ${max} reached`,
 			uploadBtn: "Upload Audio",
@@ -12502,93 +12505,93 @@ var TRANSLATIONS = {
 			clearBtn: "Discard"
 		},
 		guide: {
-			title: "Quick Start Guide (4 Steps)",
-			subtitle: "Follow these 4 visual steps for effortless lossless podcast recording",
-			closeAria: "Close quick start guide",
+			title: "Quick Guide (4 Steps)",
+			subtitle: "4 simple steps for lossless dual-track recording",
+			closeAria: "Close quick guide",
 			tablistAria: "Switch guide role",
-			tabGuest: "Guest Steps",
-			tabHost: "Host Steps",
+			tabGuest: "Guest",
+			tabHost: "Host",
 			guestSteps: [
 				{
 					num: "01",
-					title: "Open in Browser & Wear Headphones",
-					body: "Open the host’s https:// invite link in Chrome or Safari (avoid in-app browsers like LINE or Instagram) and wear headphones to prevent echo."
+					title: "Open in Browser & Headphones",
+					body: "Use Chrome or Safari (not LINE/IG in-app browser) and wear headphones."
 				},
 				{
 					num: "02",
-					title: "Allow Mic & Verify Input Meter",
-					body: "Grant microphone permission and speak to confirm the input meter bounces. No mic? Choose \"Join Listen-Only\"."
+					title: "Allow Mic & Check Meter",
+					body: "Grant mic access and speak to verify levels; or pick \"Listen-Only\"."
 				},
 				{
 					num: "03",
-					title: "Enter Name & Passcode to Join",
-					body: "The room code fills automatically from the invite link. Enter your name and passcode, tap \"Enter Studio Room\", and wait for approval."
+					title: "Join, Rename & Monitor",
+					body: "Enter name & passcode; tap your own name anytime to rename—faders adjust your headphones only."
 				},
 				{
 					num: "04",
-					title: "Talk Freely & Get Lossless WAVs",
-					body: "The host controls start/stop recording. Once stopped, all individual tracks and the master mix WAV auto-deliver to your device."
+					title: "Auto-Receive Lossless WAVs",
+					body: "Host starts/stops recording; isolated tracks & master mix auto-deliver on stop."
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
-					title: "Wear Headphones & Create Room",
-					body: "Check your mic meter, click the dice icon for a room code, set a passcode, keep waiting-room approval enabled, and open the room."
+					title: "Wear Headphones & Open Room",
+					body: "Test mic, generate room code, set passcode, and keep approval enabled."
 				},
 				{
 					num: "02",
-					title: "Share Invite & Approve Guests",
-					body: "Click \"Copy Invite Link\" and send it to guests. When they request entry, click \"Approve\" at the top of the studio."
+					title: "Invite & Approve Guests",
+					body: "Share invite link, then approve incoming guests from the top alert."
 				},
 				{
 					num: "03",
-					title: "Sync Recording & Play Music",
-					body: "Press the red record button to capture local lossless WAVs simultaneously. Upload up to 5 tracks in the soundboard for live shared playback."
+					title: "Record & Play Soundboard",
+					body: "Hit Record for synced local WAV capture; upload up to 5 MP3/WAV/M4A tracks heard by all and mixed in."
 				},
 				{
 					num: "04",
-					title: "Auto-Deliver & Crash Recovery",
-					body: "Stopping recording distributes all isolated tracks plus MIX_all_mix.wav to everyone. Reopening after a crash lets you recover chunks."
+					title: "Auto-Sync & Crash Recovery",
+					body: "Tap your name to rename (faders control own monitor). Stopping delivers WAVs; reopen recovers crashes."
 				}
 			],
 			svg: {
-				micOk: "Mic input active",
-				meterHint: "Meter bars bounce as you speak",
-				enterRoom: "Enter Studio Room",
-				waitHost: "Waiting for host",
+				micOk: "Mic active",
+				meterHint: "Meter moves when speaking",
+				enterRoom: "Enter Room",
+				waitHost: "Waiting",
 				approve: "Approve",
-				recDone: "Recording Complete",
-				autoTransfer: "Auto-delivering WAVs to all",
-				openRoom: "Open Studio Room",
-				approvalHint: "Waiting-room approval enabled",
-				copyInvite: "Copy Invite Link",
-				inviteHint: "Includes room code URL",
+				recDone: "Done",
+				autoTransfer: "Auto-syncing WAVs",
+				openRoom: "Open Room",
+				approvalHint: "Approval to join",
+				copyInvite: "Copy Invite",
+				inviteHint: "Link with room code",
 				guestReq: "Guest Request",
 				reject: "Decline",
 				startRec: "Record",
-				musicTitle: "Host Soundboard (Max 5 tracks)",
-				musicHint: "Audible to both & mixed into master",
-				distTitle: "Bidirectional High-Speed WAV Sync",
-				distHint: "Auto-saved to device & Vault · Crash recovery ready"
+				musicTitle: "Soundboard (Max 5)",
+				musicHint: "Heard by all & mixed in",
+				distTitle: "High-Speed WAV Sync",
+				distHint: "Auto-saved · Crash recovery"
 			},
-			faqAria: "Quick troubleshooting",
-			faqTitle: "Quick Troubleshooting",
+			faqAria: "Troubleshooting",
+			faqTitle: "Troubleshooting",
 			faqItems: [
 				{
-					q: "Mic blocked in social app browser:",
-					a: "Tap \"Copy for Safari / Chrome\" at the top and paste the link into your system browser."
+					q: "Mic blocked in app browser:",
+					a: "Copy link and open in Safari or Chrome."
 				},
 				{
-					q: "Cannot hear remote audio:",
-					a: "Turn up media volume, check mute switches, and tap \"Enable Audio & Mic\" banner at top."
+					q: "No remote audio:",
+					a: "Raise media volume and tap \"Enable Audio & Mic\"."
 				},
 				{
-					q: "Where are recorded files saved:",
-					a: "Once sync reaches 100%, WAV files download to your Downloads folder and remain playable in \"Recordings\"."
+					q: "Where are files saved:",
+					a: "Auto-saved to Downloads at 100%, or replay in \"Recordings\"."
 				}
 			],
-			confirmBtn: "Got It, Let’s Start"
+			confirmBtn: "Got It"
 		},
 		footer: {
 			toggleBtn: "Architecture & Privacy",
@@ -12676,14 +12679,15 @@ var TRANSLATIONS = {
 	},
 	ja: {
 		brand: {
-			appTitle: "オンラインPodcastスタジオ",
-			metaDescription: "オンラインPodcastスタジオ：端末間でロスレスWAVマルチトラック録音、BGMミキシング、待機室承認、自動復旧に対応。",
+			appTitle: "Podcast REC",
+			metaDescription: "Podcast REC：端末間でロスレスWAVマルチトラック録音、BGMミキシング、待機室承認、自動復旧に対応。",
 			navLobby: "ロビー",
 			navStudio: "録音コンソール",
 			navVault: "録音ファイル庫",
 			mobileNavAria: "モバイルナビゲーション",
 			detectMicFull: "マイク検出",
 			detectMicShort: "マイク",
+			quickGuideShort: "説明",
 			leaveRoom: "退出"
 		},
 		languagePicker: {
@@ -12728,9 +12732,9 @@ var TRANSLATIONS = {
 			placeholderPassword: "合言葉を入力",
 			hidePasswordAria: "パスワードを隠す",
 			showPasswordAria: "パスワードを表示",
-			approvalTitle: "待機室の承認を有効にする（推奨）",
-			approvalDesc: "ホストが「入室承認」を押した場合のみ入室できます。",
-			autoDownloadHint: "録音停止後、ロスレスWAVが自動で相互転送・保存されます。",
+			approvalTitle: "入室に承認が必要",
+			approvalDesc: "ホストの承認後に入室できます",
+			autoDownloadHint: "録音停止後にロスレスWAVを自動転送・保存します",
 			connectionPrefix: "接続状態：",
 			submitConnecting: "接続中...",
 			submitHost: "スタジオルームを開く",
@@ -12829,8 +12833,8 @@ var TRANSLATIONS = {
 			sectionAria: "ホストBGMプレーヤー",
 			title: "ホストBGMプレーヤー",
 			countLabel: (count, max) => `${count}/${max} 曲`,
-			descRecording: "録音中も再生可能：全員にリアルタイムで届き、ミックスWAVにも収録されます。",
-			descIdle: "最大5曲までアップロード可能（MP3 / WAV / M4A）。再生音は全員に聞こえ録音に混ざります。",
+			descRecording: "録音中 · 最大5曲まで",
+			descIdle: "最大5曲までアップロード可能",
 			uploadInputAria: "音楽ファイルをアップロード",
 			uploadBtnFull: (max) => `上限${max}曲に達しました`,
 			uploadBtn: "音楽をアップロード",
@@ -12881,93 +12885,93 @@ var TRANSLATIONS = {
 			clearBtn: "破棄"
 		},
 		guide: {
-			title: "クイックガイド（図解4ステップ）",
-			subtitle: "初めての方も以下の4ステップで簡単に高音質録音を始められます",
+			title: "クイックガイド（4ステップ）",
+			subtitle: "以下の4ステップで高音質録音をすぐ開始できます",
 			closeAria: "ガイドを閉じる",
 			tablistAria: "役割別ガイド切替",
-			tabGuest: "ゲスト参加手順",
-			tabHost: "ホスト作成手順",
+			tabGuest: "ゲスト",
+			tabHost: "ホスト",
 			guestSteps: [
 				{
 					num: "01",
 					title: "ブラウザで開きヘッドホン着用",
-					body: "LINE等のアプリ内ブラウザではなく Chrome / Safari で https:// リンクを開き、ハウリング防止のためヘッドホンを着用してください。"
+					body: "Chrome／Safariで招待リンクを開き（アプリ内ブラウザ不可）、ヘッドホンを着用。"
 				},
 				{
 					num: "02",
-					title: "マイク許可とレベル確認",
-					body: "マイクを許可して話し、音量メーターが動くことを確認します。マイクがない場合は「マイクなしで聴取参加」を選べます。"
+					title: "マイク許可と入力確認",
+					body: "マイクを許可しメーターが動くことを確認；無い場合は聴取参加を選択。"
 				},
 				{
 					num: "03",
-					title: "名前とパスワードを入力して待機",
-					body: "招待URLからルームコードが自動入力されます。名前とパスワードを入力して入室申請し、ホストの承認を待ちます。"
+					title: "入室・名前変更・モニター調整",
+					body: "名前とパスワードで入室。自分の名前クリックで変更でき、スライダーは自分の音量のみ調整。"
 				},
 				{
 					num: "04",
-					title: "会話して自動でWAVを受け取る",
-					body: "入室後は普通に会話するだけ。ホストが録音を停止すると各トラックとミックスWAVが自動で届き保存されます。"
+					title: "会話してWAV自動保存",
+					body: "ホストが録音操作を行い、終了後に各トラックとミックスWAVが自動保存されます。"
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
 					title: "ヘッドホン着用とルーム作成",
-					body: "マイク動作を確認後、サイコロボタンでルームコードを作成しパスワードを設定。「待機室の承認」をONにして開きます。"
+					body: "マイク確認後、コードとパスワードを設定し「入室に承認が必要」をONにして開室。"
 				},
 				{
 					num: "02",
-					title: "招待リンク共有と入室承認",
-					body: "「招待リンクをコピー」でゲストに共有します。参加申請が届いたら画面上部の「入室承認」をクリックしてください。"
+					title: "招待共有と入室承認",
+					body: "招待リンクを送り、参加リクエストが届いたら「入室承認」をクリック。"
 				},
 				{
 					num: "03",
 					title: "同時録音とBGM再生",
-					body: "赤い録音ボタンで全員のローカルWAV録音を同時開始。BGMプレーヤーで最大5曲まで双方へ流しながら録音できます。"
+					body: "録音ボタンで全員同時WAV記録。BGMは最大5曲（MP3/WAV/M4A）まで再生し全員に届き録音に混合。"
 				},
 				{
 					num: "04",
-					title: "停止で自動配布・クラッシュ復旧",
-					body: "停止すると全トラックと MIX_all_mix.wav を全員へ高速配布。誤って閉じても再起動時にデータ復元できます。"
+					title: "自動配布とクラッシュ復旧",
+					body: "名前変更やモニター調整可。停止でWAV自動配布、再起動で途中データも復旧可能。"
 				}
 			],
 			svg: {
-				micOk: "マイク収音正常",
-				meterHint: "話すとメーターが反応します",
-				enterRoom: "スタジオに入る",
-				waitHost: "ホスト確認中",
+				micOk: "マイク正常",
+				meterHint: "話すとメーターが反応",
+				enterRoom: "入室する",
+				waitHost: "承認待ち",
 				approve: "入室承認",
 				recDone: "録音完了",
-				autoTransfer: "全端末へ自動高速転送",
-				openRoom: "スタジオを開く",
-				approvalHint: "待機室承認 ON（推奨）",
+				autoTransfer: "全端末へ自動転送",
+				openRoom: "開室する",
+				approvalHint: "入室に承認が必要",
 				copyInvite: "招待リンクコピー",
 				inviteHint: "コード付きURL",
 				guestReq: "入室リクエスト",
 				reject: "拒否",
 				startRec: "録音開始",
-				musicTitle: "ホストBGMプレーヤー (最大5曲)",
-				musicHint: "全員に聞こえマスターへミックス",
-				distTitle: "双方向高速WAV配信完了",
-				distHint: "自動保存＆ファイル庫・復旧対応"
+				musicTitle: "BGM (最大5曲)",
+				musicHint: "双方に届きマスターへ混合",
+				distTitle: "双方向高速WAV配信",
+				distHint: "自動保存・クラッシュ復旧対応"
 			},
-			faqAria: "トラブルシューティング",
-			faqTitle: "よくあるご質問",
+			faqAria: "よくあるご質問",
+			faqTitle: "トラブル対処",
 			faqItems: [
 				{
-					q: "SNSアプリからマイクが開けない：",
-					a: "上部の「コピーして Safari / Chrome で開く」から標準ブラウザへ貼り付けてください。"
+					q: "アプリ内ブラウザでマイク不可：",
+					a: "コピーしてSafari／Chromeで開いてください。"
 				},
 				{
 					q: "相手の声が聞こえない：",
-					a: "メディア音量を上げ、上部の「音声とマイクを一括有効化」をタップしてください。"
+					a: "メディア音量を上げ「音声とマイクを一括有効化」をタップ。"
 				},
 				{
 					q: "録音ファイルの保存先：",
-					a: "転送100%後に端末のダウンロードフォルダへ自動保存され、「録音ファイル庫」でも再生可能です。"
+					a: "100%転送後に自動保存され「録音ファイル庫」でも再生できます。"
 				}
 			],
-			confirmBtn: "理解しました・始める"
+			confirmBtn: "理解しました"
 		},
 		footer: {
 			toggleBtn: "技術仕様とプライバシー",
@@ -13055,14 +13059,15 @@ var TRANSLATIONS = {
 	},
 	ko: {
 		brand: {
-			appTitle: "온라인 팟캐스트 스튜디오",
-			metaDescription: "온라인 팟캐스트 스튜디오: 기기 간 무손실 WAV 멀티트랙 녹음, 배경음악 믹싱, 대기실 승인 및 자동 복구 지원.",
+			appTitle: "Podcast REC",
+			metaDescription: "Podcast REC: 기기 간 무손실 WAV 멀티트랙 녹음, 배경음악 믹싱, 대기실 승인 및 자동 복구 지원.",
 			navLobby: "대기 로비",
 			navStudio: "녹음 콘솔",
 			navVault: "녹음 보관함",
 			mobileNavAria: "모바일 탐색",
 			detectMicFull: "마이크 확인",
 			detectMicShort: "마이크",
+			quickGuideShort: "안내",
 			leaveRoom: "나가기"
 		},
 		languagePicker: {
@@ -13107,9 +13112,9 @@ var TRANSLATIONS = {
 			placeholderPassword: "입장 비밀번호 입력",
 			hidePasswordAria: "비밀번호 숨기기",
 			showPasswordAria: "비밀번호 보기",
-			approvalTitle: "대기실 승인 사용 (권장)",
-			approvalDesc: "호스트가 \"입장 승인\"을 눌러야만 게스트가 입장할 수 있습니다.",
-			autoDownloadHint: "녹음 중지 시 무손실 WAV가 자동으로 상호 전송 및 다운로드됩니다.",
+			approvalTitle: "입장 승인 필요",
+			approvalDesc: "호스트 승인 후 입장 가능",
+			autoDownloadHint: "녹음 중지 시 무손실 WAV 자동 전송·다운로드",
 			connectionPrefix: "연결 상태: ",
 			submitConnecting: "연결 중...",
 			submitHost: "스튜디오 방 열기",
@@ -13208,8 +13213,8 @@ var TRANSLATIONS = {
 			sectionAria: "호스트 음악 플레이어",
 			title: "호스트 음악 플레이어",
 			countLabel: (count, max) => `${count}/${max}곡`,
-			descRecording: "녹음 중 재생 가능: 모두에게 실시간으로 들리며 마스터 믹스 WAV에 함께 녹음됩니다.",
-			descIdle: "최대 5곡 업로드 (MP3 / WAV / M4A). 재생 시 양쪽 모두 들리며 메인 트랙에 합쳐집니다.",
+			descRecording: "녹음 중 · 최대 5곡",
+			descIdle: "최대 5곡 업로드 가능",
 			uploadInputAria: "음악 파일 업로드",
 			uploadBtnFull: (max) => `최대 ${max}곡 도달`,
 			uploadBtn: "음악 업로드",
@@ -13260,93 +13265,93 @@ var TRANSLATIONS = {
 			clearBtn: "삭제"
 		},
 		guide: {
-			title: "빠른 사용 가이드 (4단계 그림 설명)",
-			subtitle: "처음 이용하는 게스트와 호스트 모두 아래 4단계로 손쉽게 고음질 녹음을 할 수 있습니다",
+			title: "빠른 사용 가이드 (4단계)",
+			subtitle: "4단계로 간편하게 고음질 동시 녹음을 시작하세요",
 			closeAria: "가이드 닫기",
 			tablistAria: "역할별 가이드 전환",
-			tabGuest: "게스트 참여 단계",
-			tabHost: "호스트 개설 단계",
+			tabGuest: "게스트",
+			tabHost: "호스트",
 			guestSteps: [
 				{
 					num: "01",
-					title: "브라우저로 열고 이어폰 착용",
-					body: "카톡/인스타 인앱 브라우저 대신 Chrome 또는 Safari로 https:// 링크를 열고, 하울링 방지를 위해 이어폰을 착용하세요."
+					title: "브라우저 열기 및 이어폰 착용",
+					body: "Chrome／Safari로 초대 링크를 열고(앱 내 브라우저 제외) 이어폰을 착용하세요."
 				},
 				{
 					num: "02",
 					title: "마이크 허용 및 게이지 확인",
-					body: "마이크 권한을 허용한 뒤 말을 해서 입력 게이지가 움직이는지 확인하세요. 마이크가 없으면 \"마이크 없이 듣기로 참여\"를 누르세요."
+					body: "마이크 허용 후 게이지 움직임을 확인하세요. 없으면 듣기로 참여할 수 있습니다."
 				},
 				{
 					num: "03",
-					title: "이름·비밀번호 입력 후 승인 대기",
-					body: "초대 링크 접속 시 방 코드가 자동 입력됩니다. 이름과 비밀번호를 입력해 입장을 요청하고 호스트 승인을 기다리세요."
+					title: "입장·이름 변경·모니터 조절",
+					body: "이름과 비밀번호로 입장 요청. 내 이름을 눌러 변경할 수 있고 슬라이더는 내 헤드폰만 조절합니다."
 				},
 				{
 					num: "04",
-					title: "대화 후 WAV 자동 수신",
-					body: "입장 후 자유롭게 대화하세요. 호스트가 녹음을 종료하면 개별 트랙과 전체 믹스 WAV가 양쪽 기기로 자동 저장됩니다."
+					title: "대화 후 WAV 자동 저장",
+					body: "호스트가 녹음을 종료하면 개별 및 마스터 믹스 WAV가 양쪽 기기로 자동 저장됩니다."
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
-					title: "이어폰 착용 및 암호화 방 개설",
-					body: "마이크를 점검한 뒤 주사위 아이콘으로 방 코드를 생성하고 비밀번호를 정하세요. 대기실 승인을 켜고 방을 엽니다."
+					title: "이어폰 착용 및 방 개설",
+					body: "마이크 확인 후 방 코드·비밀번호를 정하고 \"입장 승인 필요\"를 켜고 방을 엽니다."
 				},
 				{
 					num: "02",
-					title: "초대 링크 공유 및 입장 승인",
-					body: "\"초대 링크 복사\"를 눌러 게스트에게 전달하세요. 참여 요청이 오면 상단의 \"입장 승인\" 버튼을 누르면 연결됩니다."
+					title: "초대 공유 및 입장 승인",
+					body: "초대 링크를 공유하고 상단 요청 알림에서 \"입장 승인\"을 누르세요."
 				},
 				{
 					num: "03",
-					title: "동시 녹음 및 배경 음악 재생",
-					body: "빨간 녹음 버튼을 누르면 전원 로컬 무손실 WAV 녹음이 시작됩니다. 최대 5곡까지 음악을 올려 함께 들으며 녹음할 수 있습니다."
+					title: "동시 녹음 및 배경 음악",
+					body: "녹음 버튼을 누르면 전원 동시 WAV 기록. 음악 최대 5곡(MP3/WAV/M4A)은 모두에게 들리고 마스터에 합쳐집니다."
 				},
 				{
 					num: "04",
-					title: "자동 배포 및 비상 복구",
-					body: "중지 시 모든 트랙과 MIX_all_mix.wav가 전원에게 전송됩니다. 창이 실수로 닫혀도 다시 열면 상단 배너에서 복구할 수 있습니다."
+					title: "자동 전송 및 비상 복구",
+					body: "이름 클릭 변경 및 내 모니터 조절 가능. 중지 시 WAV 자동 전송, 재접속 시 복구 지원."
 				}
 			],
 			svg: {
-				micOk: "마이크 수음 정상",
-				meterHint: "말할 때 게이지가 움직입니다",
-				enterRoom: "스튜디오 방 입장",
-				waitHost: "호스트 승인 대기",
+				micOk: "마이크 정상",
+				meterHint: "말할 때 게이지 반응",
+				enterRoom: "방 입장",
+				waitHost: "승인 대기",
 				approve: "입장 승인",
-				recDone: "동시 녹음 완료",
-				autoTransfer: "양쪽 기기로 고속 자동 전송",
-				openRoom: "스튜디오 방 열기",
-				approvalHint: "대기실 승인 활성화 (권장)",
+				recDone: "녹음 완료",
+				autoTransfer: "양쪽 기기 자동 전송",
+				openRoom: "방 열기",
+				approvalHint: "입장 승인 필요",
 				copyInvite: "초대 링크 복사",
-				inviteHint: "방 코드 포함 URL",
-				guestReq: "게스트 입장 요청",
+				inviteHint: "코드 포함 링크",
+				guestReq: "입장 요청",
 				reject: "거절",
 				startRec: "녹음 시작",
-				musicTitle: "호스트 음악 플레이어 (최대 5곡)",
-				musicHint: "모두에게 들리며 마스터 믹스에 포함",
+				musicTitle: "음악 플레이어 (최대 5곡)",
+				musicHint: "모두 들리며 마스터에 합쳐짐",
 				distTitle: "양방향 고속 WAV 전송",
-				distHint: "자동 다운로드 및 보관함 · 비상 복구 지원"
+				distHint: "자동 저장 · 비상 복구 지원"
 			},
 			faqAria: "자주 묻는 문제 해결",
-			faqTitle: "자주 묻는 문제 해결",
+			faqTitle: "문제 해결",
 			faqItems: [
 				{
-					q: "앱 내 브라우저에서 마이크가 안 될 때:",
-					a: "상단의 \"복사 후 Safari / Chrome 열기\"를 눌러 기본 브라우저로 여세요."
+					q: "앱 내 브라우저 마이크 차단:",
+					a: "링크 복사 후 Safari／Chrome에서 열어주세요."
 				},
 				{
-					q: "상대방 소리가 들리지 않을 때:",
-					a: "미디어 볼륨을 높이고 화면 상단 \"소리 및 마이크 한 번에 켜기\" 버튼을 누르세요."
+					q: "상대방 소리가 안 들릴 때:",
+					a: "미디어 볼륨을 높이고 \"소리 및 마이크 한 번에 켜기\"를 누르세요."
 				},
 				{
 					q: "녹음 파일 위치:",
-					a: "전송 100% 후 기기의 다운로드 폴더에 자동 저장되며 \"녹음 보관함\"에서도 다시 받을 수 있습니다."
+					a: "100% 전송 후 다운로드 폴더에 저장되며 \"녹음 보관함\"에서도 확인 가능합니다."
 				}
 			],
-			confirmBtn: "확인했습니다, 시작하기"
+			confirmBtn: "확인했습니다"
 		},
 		footer: {
 			toggleBtn: "연결 구조 및 개인정보",
@@ -21842,7 +21847,7 @@ function LanguagePicker() {
 			"aria-expanded": open,
 			"aria-haspopup": "dialog",
 			"aria-label": `${t.languagePicker.buttonAria}: ${currentOpt.label}`,
-			className: "inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2.5 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer sm:px-3",
+			className: "inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2 py-1 text-[11px] font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer sm:min-h-[40px] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Globe, {
 					className: "h-3.5 w-3.5 text-[var(--studio-accent)]",
@@ -22019,7 +22024,7 @@ function ThemePicker({ currentTheme, onSelectTheme }) {
 			"aria-expanded": open,
 			"aria-haspopup": "dialog",
 			"aria-label": t.themePicker.buttonAria(currentThemeName),
-			className: "inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2.5 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer sm:px-3",
+			className: "inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2 py-1 text-[11px] font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer sm:min-h-[40px] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, {
 					className: "h-3.5 w-3.5 text-[var(--studio-accent)]",
@@ -22038,22 +22043,44 @@ function ThemePicker({ currentTheme, onSelectTheme }) {
 	});
 }
 // src/components/TopBar.tsx
-function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme, onNavigate, onLeaveRoom, onTriggerMicSetup }) {
+function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme, onNavigate, onLeaveRoom, onTriggerMicSetup, onOpenGuide }) {
 	const { t } = useLanguage();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 		className: "sticky top-0 z-40 border-b border-[var(--studio-border)] bg-[var(--studio-surface)]/95 backdrop-blur-md",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-2.5",
+			className: "mx-auto flex max-w-6xl items-center justify-between gap-1.5 px-2.5 py-1.5 sm:gap-3 sm:px-6 sm:py-2.5",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-					href: "#top",
-					onClick: (e) => {
-						e.preventDefault();
-						onNavigate(inRoom ? "studio" : "lobby");
-					},
-					className: "min-w-0 truncate text-sm font-bold tracking-tight text-[var(--studio-text)] sm:text-lg",
-					style: { fontFamily: "var(--font-display)" },
-					children: t.brand.appTitle
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex min-w-0 items-center gap-1.5 sm:gap-2.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+						href: "#top",
+						onClick: (e) => {
+							e.preventDefault();
+							onNavigate(inRoom ? "studio" : "lobby");
+						},
+						className: "min-w-0 truncate text-[13px] font-bold tracking-tight text-[var(--studio-text)] sm:text-lg",
+						style: { fontFamily: "var(--font-display)" },
+						children: t.brand.appTitle
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onOpenGuide,
+						"aria-label": t.lobby.quickGuideBtn,
+						className: "inline-flex min-h-[34px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2 py-1 text-[11px] font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer sm:min-h-[38px] sm:gap-1.5 sm:px-2.5 sm:text-xs",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, {
+								className: "h-3.5 w-3.5 text-[var(--studio-accent)]",
+								"aria-hidden": "true"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "hidden sm:inline",
+								children: t.studio.quickGuideBtn
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "sm:hidden",
+								children: t.brand.quickGuideShort
+							})
+						]
+					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 					className: "hidden items-center gap-6 text-sm font-semibold md:flex",
@@ -22070,7 +22097,7 @@ function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme,
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-1.5 shrink-0 sm:gap-2",
+					className: "flex items-center gap-1 shrink-0 sm:gap-2",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LanguagePicker, {}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemePicker, {
@@ -22080,7 +22107,7 @@ function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme,
 						inRoom ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onLeaveRoom,
-							className: "inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl border border-red-500/40 bg-red-500/12 px-2.5 py-1.5 text-xs font-semibold text-red-700 dark:text-red-300 transition-colors hover:bg-red-500/20 cursor-pointer sm:px-3",
+							className: "inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl border border-red-500/40 bg-red-500/12 px-2 py-1 text-[11px] font-semibold text-red-700 dark:text-red-300 transition-colors hover:bg-red-500/20 cursor-pointer sm:min-h-[40px] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -22088,7 +22115,7 @@ function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme,
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onTriggerMicSetup,
-							className: "inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl bg-[var(--studio-accent)] px-2.5 py-1.5 text-xs font-semibold text-[var(--studio-accent-text)] transition-colors hover:bg-[var(--studio-accent-hover)] cursor-pointer sm:px-3",
+							className: "inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl bg-[var(--studio-accent)] px-2 py-1 text-[11px] font-semibold text-[var(--studio-accent-text)] transition-colors hover:bg-[var(--studio-accent-hover)] cursor-pointer sm:min-h-[40px] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, {
 									className: "h-3.5 w-3.5",
@@ -22113,12 +22140,12 @@ function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme,
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				onClick: () => onNavigate(inRoom ? "studio" : "lobby"),
-				className: `min-h-[40px] py-1.5 transition-colors cursor-pointer ${activeSection !== "vault" ? "border-b-2 border-[var(--studio-accent)] text-[var(--studio-text)]" : "text-[var(--studio-text-muted)]"}`,
+				className: `min-h-[38px] py-1 transition-colors cursor-pointer ${activeSection !== "vault" ? "border-b-2 border-[var(--studio-accent)] text-[var(--studio-text)]" : "text-[var(--studio-text-muted)]"}`,
 				children: inRoom ? t.brand.navStudio : t.brand.navLobby
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: () => onNavigate("vault"),
-				className: `min-h-[40px] py-1.5 transition-colors cursor-pointer ${activeSection === "vault" ? "border-b-2 border-[var(--studio-accent)] text-[var(--studio-text)]" : "text-[var(--studio-text-muted)]"}`,
+				className: `min-h-[38px] py-1 transition-colors cursor-pointer ${activeSection === "vault" ? "border-b-2 border-[var(--studio-accent)] text-[var(--studio-text)]" : "text-[var(--studio-text-muted)]"}`,
 				children: [t.brand.navVault, fileCount > 0 ? ` (${fileCount})` : ""]
 			})]
 		})]
@@ -22218,68 +22245,65 @@ function MicCheckPanel({ clientKey, micStatus, micLabel, micError, devices, sele
 	]);
 	const statusText = micStatus === "active" ? t.micCheck.activePrefix(micLabel) : micStatus === "requesting" ? t.micCheck.requesting : micStatus === "fallback" ? t.micCheck.fallback : micStatus === "error" ? t.micCheck.error : t.micCheck.idle;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-		className: "flex h-full flex-col justify-between rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-4 shadow-sm sm:p-5",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-start justify-between gap-3 border-b border-[var(--studio-border)] pb-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "min-w-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "text-base font-bold text-[var(--studio-text)] sm:text-lg",
-						children: t.micCheck.title
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-0.5 truncate text-xs text-[var(--studio-text-muted)]",
-						children: statusText
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: onRetryMic,
-					className: "inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, {
-						className: "h-3.5 w-3.5",
-						"aria-hidden": "true"
-					}), t.micCheck.retryBtn]
-				})]
-			}),
-			micError && micStatus === "error" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				role: "alert",
-				className: "mt-3.5 rounded-xl border border-red-500/35 bg-red-500/10 p-3.5 text-xs",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "font-bold text-red-700 dark:text-red-300",
-						children: micError.title
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-1 leading-relaxed text-red-700/90 dark:text-red-200/90",
-						children: micError.detail
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-2.5 flex flex-wrap gap-2",
-						children: [micError.canRetry && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: onRetryMic,
-							className: "min-h-[40px] rounded-xl bg-red-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-red-500 cursor-pointer",
-							children: t.micCheck.retryPermBtn
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: onUseFallback,
-							className: "min-h-[40px] rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--studio-text)] hover:bg-[var(--studio-surface-alt)] cursor-pointer",
-							children: t.micCheck.fallbackBtn
+		className: "flex h-full flex-col justify-between gap-2.5 rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 shadow-sm sm:p-4",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "space-y-2.5",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: "mic-device-select",
+							className: "block text-xs font-bold text-[var(--studio-text)]",
+							children: t.micCheck.deviceLabel
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "truncate text-[11px] text-[var(--studio-text-muted)]",
+							children: statusText
 						})]
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mt-3.5 space-y-3.5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-					htmlFor: "mic-device-select",
-					className: "block text-xs font-semibold text-[var(--studio-text)]",
-					children: t.micCheck.deviceLabel
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onRetryMic,
+						className: "inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2.5 py-1 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer sm:min-h-[38px] sm:px-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, {
+							className: "h-3.5 w-3.5",
+							"aria-hidden": "true"
+						}), t.micCheck.retryBtn]
+					})]
+				}),
+				micError && micStatus === "error" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					role: "alert",
+					className: "rounded-xl border border-red-500/35 bg-red-500/10 p-3 text-xs",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "font-bold text-red-700 dark:text-red-300",
+							children: micError.title
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 leading-relaxed text-red-700/90 dark:text-red-200/90",
+							children: micError.detail
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-2 flex flex-wrap gap-2",
+							children: [micError.canRetry && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onRetryMic,
+								className: "min-h-[38px] rounded-xl bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-500 cursor-pointer",
+								children: t.micCheck.retryPermBtn
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onUseFallback,
+								className: "min-h-[38px] rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--studio-text)] hover:bg-[var(--studio-surface-alt)] cursor-pointer",
+								children: t.micCheck.fallbackBtn
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
 					id: "mic-device-select",
 					value: selectedDeviceId,
 					onChange: (e) => onSelectDevice(e.target.value),
-					className: "mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3.5 py-2 text-sm text-[var(--studio-text)] outline-none focus:border-[var(--studio-accent)]",
+					className: "min-h-[40px] w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3 py-1.5 text-xs text-[var(--studio-text)] outline-none focus:border-[var(--studio-accent)] sm:min-h-[42px] sm:text-sm",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 						value: "default",
 						children: t.micCheck.defaultDevice
@@ -22287,8 +22311,9 @@ function MicCheckPanel({ clientKey, micStatus, micLabel, micError, devices, sele
 						value: d.deviceId,
 						children: d.label
 					}, d.deviceId))]
-				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-1.5 border-t border-[var(--studio-border)] pt-3",
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1 pt-0.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center justify-between text-xs",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -22302,47 +22327,53 @@ function MicCheckPanel({ clientKey, micStatus, micLabel, micError, devices, sele
 							children: "-60 dBFS"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-3 w-full overflow-hidden rounded-full border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+						className: "h-2.5 w-full overflow-hidden rounded-full border border-[var(--studio-border)] bg-[var(--studio-bg)]",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							ref: barRef,
 							className: "h-full w-0 rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 transition-[width] duration-75"
 						})
 					})]
-				})]
-			})
-		] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2",
+				})
+			]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "grid grid-cols-2 gap-2",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: onToggleMute,
 				disabled: micStatus !== "active",
-				className: `inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${isMuted ? "border-red-500/40 bg-red-500/12 text-red-700 dark:text-red-300" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
+				className: `inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${isMuted ? "border-red-500/40 bg-red-500/12 text-red-700 dark:text-red-300" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
 				children: [isMuted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MicOff, {
-					className: "h-4 w-4",
+					className: "h-4 w-4 shrink-0",
 					"aria-hidden": "true"
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, {
-					className: "h-4 w-4",
+					className: "h-4 w-4 shrink-0",
 					"aria-hidden": "true"
-				}), isMuted ? t.micCheck.muteBtnMuted : t.micCheck.muteBtnLive]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "truncate",
+					children: isMuted ? t.micCheck.muteBtnMuted : t.micCheck.muteBtnLive
+				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: onToggleSelfMonitor,
 				disabled: micStatus !== "active",
-				className: `inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${selfMonitor ? "border-[var(--studio-accent)] bg-[var(--studio-accent)] text-[var(--studio-accent-text)]" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
+				className: `inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${selfMonitor ? "border-[var(--studio-accent)] bg-[var(--studio-accent)] text-[var(--studio-accent-text)]" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
 				children: [selfMonitor ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
-					className: "h-4 w-4",
+					className: "h-4 w-4 shrink-0",
 					"aria-hidden": "true"
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Headphones, {
-					className: "h-4 w-4",
+					className: "h-4 w-4 shrink-0",
 					"aria-hidden": "true"
-				}), selfMonitor ? t.micCheck.monitorBtnOn : t.micCheck.monitorBtnOff]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "truncate",
+					children: selfMonitor ? t.micCheck.monitorBtnOn : t.micCheck.monitorBtnOff
+				})]
 			})]
 		})]
 	});
 }
 // src/components/LobbyView.tsx
 var DEFAULT_NAMES_SET = new Set(Object.values(TRANSLATIONS).flatMap((d) => [d.lobby.defaultHostName, d.lobby.defaultGuestName]));
-function LobbyView({ initialRoomCode, initialMode, connectionStatus, connectionDetail, waitingApprovalMessage, formError, clientKey, micStatus, micLabel, micError, devices, selectedDeviceId, isMuted, selfMonitor, mixer, onSelectDevice, onRetryMic, onUseFallback, onToggleMute, onToggleSelfMonitor, onOpenGuide, onSubmitRoom }) {
+function LobbyView({ initialRoomCode, initialMode, connectionStatus, waitingApprovalMessage, formError, clientKey, micStatus, micLabel, micError, devices, selectedDeviceId, isMuted, selfMonitor, mixer, onSelectDevice, onRetryMic, onUseFallback, onToggleMute, onToggleSelfMonitor, onSubmitRoom }) {
 	const { locale, t } = useLanguage();
 	const [roleTab, setRoleTab] = (0, import_react.useState)(initialMode);
 	const [name, setName] = (0, import_react.useState)(initialMode === "host" ? t.lobby.defaultHostName : t.lobby.defaultGuestName);
@@ -22398,8 +22429,12 @@ function LobbyView({ initialRoomCode, initialMode, connectionStatus, connectionD
 	};
 	const displayedError = localError || formError;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-4",
+		className: "space-y-3 sm:space-y-4",
 		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+				className: "sr-only",
+				children: t.brand.appTitle
+			}),
 			inAppInfo.isInApp && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				role: "alert",
 				className: "flex flex-col justify-between gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3.5 sm:flex-row sm:items-center",
@@ -22428,67 +22463,46 @@ function LobbyView({ initialRoomCode, initialMode, connectionStatus, connectionD
 					}), t.lobby.inAppCopyAction] })
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-				className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] px-4 py-3.5 shadow-sm sm:px-6 sm:py-4",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-col justify-between gap-3 lg:flex-row lg:items-center",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-w-0 space-y-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center gap-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-								className: "text-xl font-bold tracking-tight text-[var(--studio-text)] sm:text-2xl",
-								style: { textWrap: "balance" },
-								children: t.brand.appTitle
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: onOpenGuide,
-								className: "inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3 py-1.5 text-xs font-bold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, {
-									className: "h-4 w-4 text-[var(--studio-accent)]",
-									"aria-hidden": "true"
-								}), t.lobby.quickGuideBtn]
-							})]
-						}), initialMode === "guest" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs leading-snug text-[var(--studio-text-muted)]",
-							children: t.lobby.guestInviteHint
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					role: "tablist",
+					"aria-label": t.lobby.roleListAria,
+					className: "grid w-full grid-cols-2 gap-1 rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-1 shadow-sm lg:max-w-md",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						role: "tab",
+						"aria-selected": roleTab === "host",
+						onClick: () => handleSwitchTab("host"),
+						className: `inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-bold transition-colors sm:min-h-[44px] sm:px-3 sm:text-sm cursor-pointer ${roleTab === "host" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+							className: "h-4 w-4 shrink-0",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "truncate",
+							children: t.lobby.roleHost
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						role: "tablist",
-						"aria-label": t.lobby.roleListAria,
-						className: "grid w-full grid-cols-2 gap-1.5 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] p-1 lg:w-auto lg:min-w-[22rem]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							role: "tab",
-							"aria-selected": roleTab === "host",
-							onClick: () => handleSwitchTab("host"),
-							className: `inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${roleTab === "host" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
-								className: "h-4 w-4 shrink-0",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "truncate",
-								children: t.lobby.roleHost
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							role: "tab",
-							"aria-selected": roleTab === "guest",
-							onClick: () => handleSwitchTab("guest"),
-							className: `inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${roleTab === "guest" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, {
-								className: "h-4 w-4 shrink-0",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "truncate",
-								children: t.lobby.roleGuest
-							})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						role: "tab",
+						"aria-selected": roleTab === "guest",
+						onClick: () => handleSwitchTab("guest"),
+						className: `inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-bold transition-colors sm:min-h-[44px] sm:px-3 sm:text-sm cursor-pointer ${roleTab === "guest" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, {
+							className: "h-4 w-4 shrink-0",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "truncate",
+							children: t.lobby.roleGuest
 						})]
 					})]
-				})
+				}), initialMode === "guest" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface)] px-3 py-2 text-xs leading-snug text-[var(--studio-text-muted)]",
+					children: t.lobby.guestInviteHint
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12",
+				className: "grid grid-cols-1 items-stretch gap-3 sm:gap-4 lg:grid-cols-12",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "order-2 lg:order-1 lg:col-span-5",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MicCheckPanel, {
@@ -22508,106 +22522,117 @@ function LobbyView({ initialRoomCode, initialMode, connectionStatus, connectionD
 						onToggleSelfMonitor
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-					className: "order-1 flex flex-col justify-between rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-4 shadow-sm sm:p-5 lg:order-2 lg:col-span-7",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "border-b border-[var(--studio-border)] pb-3",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "text-base font-bold text-[var(--studio-text)] sm:text-lg",
-							children: roleTab === "host" ? t.lobby.formTitleHost : t.lobby.formTitleGuest
-						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+					className: "order-1 flex flex-col justify-between rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 shadow-sm sm:p-4 lg:order-2 lg:col-span-7",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 						onSubmit: handleSubmit,
-						className: "mt-3.5 space-y-3.5",
+						className: "space-y-2.5 sm:space-y-3",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "studio-display-name",
-								className: "block text-xs font-semibold text-[var(--studio-text)]",
-								children: t.lobby.labelName
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								id: "studio-display-name",
-								type: "text",
-								value: name,
-								onChange: (e) => setName(e.target.value),
-								placeholder: roleTab === "host" ? t.lobby.placeholderHost : t.lobby.placeholderGuest,
-								className: "mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3.5 py-2 text-sm text-[var(--studio-text)] placeholder:text-[var(--studio-text-muted)]/70 outline-none focus:border-[var(--studio-accent)]"
-							})] }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-1 gap-3 sm:grid-cols-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									htmlFor: "studio-room-id",
-									className: "block text-xs font-semibold text-[var(--studio-text)]",
-									children: t.lobby.labelRoomId
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-1.5 flex gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "studio-room-id",
+								className: "grid grid-cols-2 items-start gap-2.5 sm:gap-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 space-y-2.5 sm:space-y-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										htmlFor: "studio-display-name",
+										className: "block text-[11px] font-semibold text-[var(--studio-text)] sm:text-xs",
+										children: t.lobby.labelName
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										id: "studio-display-name",
 										type: "text",
-										value: roomId,
-										onChange: (e) => setRoomId(e.target.value),
-										placeholder: t.lobby.placeholderRoomId,
-										className: "min-h-[44px] min-w-0 flex-1 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3.5 py-2 font-mono text-sm text-[var(--studio-text)] placeholder:text-[var(--studio-text-muted)]/70 outline-none focus:border-[var(--studio-accent)]"
-									}), roleTab === "host" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => setRoomId(generateRoomCode()),
-										title: t.lobby.randomRoomTitle,
-										"aria-label": t.lobby.randomRoomAria,
-										className: "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3 text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dices, {
-											className: "h-4 w-4",
-											"aria-hidden": "true"
-										})
-									})]
-								})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									htmlFor: "studio-room-password",
-									className: "block text-xs font-semibold text-[var(--studio-text)]",
-									children: t.lobby.labelPassword
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "relative mt-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										id: "studio-room-password",
-										type: showPass ? "text" : "password",
-										value: password,
-										onChange: (e) => setPassword(e.target.value),
-										placeholder: t.lobby.placeholderPassword,
-										className: "min-h-[44px] w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] py-2 pr-11 pl-3.5 text-sm text-[var(--studio-text)] placeholder:text-[var(--studio-text-muted)]/70 outline-none focus:border-[var(--studio-accent)]"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => setShowPass((v) => !v),
-										"aria-label": showPass ? t.lobby.hidePasswordAria : t.lobby.showPasswordAria,
-										className: "absolute inset-y-0 right-0 flex min-w-[44px] items-center justify-center text-[var(--studio-text-muted)] hover:text-[var(--studio-text)] cursor-pointer",
-										children: showPass ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, {
-											className: "h-4 w-4",
-											"aria-hidden": "true"
-										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, {
-											className: "h-4 w-4",
-											"aria-hidden": "true"
-										})
-									})]
-								})] })]
-							}),
-							roleTab === "host" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "border-t border-[var(--studio-border)] pt-3",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-									className: "flex cursor-pointer items-start gap-2.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "checkbox",
-										checked: requireApproval,
-										onChange: (e) => setRequireApproval(e.target.checked),
-										className: "mt-0.5 h-4 w-4 accent-[var(--studio-accent)]"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "text-xs leading-snug text-[var(--studio-text)]",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "inline-flex items-center gap-1.5 font-semibold",
+										value: name,
+										onChange: (e) => setName(e.target.value),
+										placeholder: roleTab === "host" ? t.lobby.placeholderHost : t.lobby.placeholderGuest,
+										className: "mt-1 min-h-[42px] w-full min-w-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-2.5 py-2 text-xs text-[var(--studio-text)] placeholder:text-[var(--studio-text-muted)]/70 outline-none focus:border-[var(--studio-accent)] sm:mt-1.5 sm:min-h-[44px] sm:px-3.5 sm:text-sm"
+									})] }), roleTab === "host" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+										className: "flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]/55 px-2.5 py-2 sm:px-3",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "checkbox",
+											checked: requireApproval,
+											onChange: (e) => setRequireApproval(e.target.checked),
+											className: "h-4 w-4 shrink-0 accent-[var(--studio-accent)]"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "inline-flex min-w-0 items-center gap-1 text-xs font-semibold text-[var(--studio-text)]",
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {
-												className: "h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400",
+												className: "h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400",
 												"aria-hidden": "true"
-											}), t.lobby.approvalTitle]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "truncate",
+												children: t.lobby.approvalTitle
+											})]
+										})]
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]/55 px-2.5 py-2 text-[11px] font-medium text-[var(--studio-text-muted)] sm:px-3 sm:text-xs",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {
+											className: "h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400",
+											"aria-hidden": "true"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "mt-0.5 block text-[var(--studio-text-muted)]",
+											className: "truncate",
 											children: t.lobby.approvalDesc
 										})]
 									})]
-								})
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 space-y-2.5 sm:space-y-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										htmlFor: "studio-room-id",
+										className: "block text-[11px] font-semibold text-[var(--studio-text)] sm:text-xs",
+										children: t.lobby.labelRoomId
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mt-1 flex gap-1 sm:mt-1.5 sm:gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "studio-room-id",
+											type: "text",
+											value: roomId,
+											onChange: (e) => setRoomId(e.target.value),
+											placeholder: t.lobby.placeholderRoomId,
+											className: "min-h-[42px] min-w-0 flex-1 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-2.5 py-2 font-mono text-xs text-[var(--studio-text)] placeholder:text-[var(--studio-text-muted)]/70 outline-none focus:border-[var(--studio-accent)] sm:min-h-[44px] sm:px-3.5 sm:text-sm"
+										}), roleTab === "host" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setRoomId(generateRoomCode()),
+											title: t.lobby.randomRoomTitle,
+											"aria-label": t.lobby.randomRoomAria,
+											className: "inline-flex min-h-[42px] min-w-[40px] shrink-0 items-center justify-center rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2 text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer sm:min-h-[44px] sm:min-w-[44px] sm:px-3",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dices, {
+												className: "h-4 w-4",
+												"aria-hidden": "true"
+											})
+										})]
+									})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										htmlFor: "studio-room-password",
+										className: "block text-[11px] font-semibold text-[var(--studio-text)] sm:text-xs",
+										children: t.lobby.labelPassword
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "relative mt-1 sm:mt-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "studio-room-password",
+											type: showPass ? "text" : "password",
+											value: password,
+											onChange: (e) => setPassword(e.target.value),
+											placeholder: t.lobby.placeholderPassword,
+											className: "min-h-[42px] w-full min-w-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] py-2 pr-9 pl-2.5 text-xs text-[var(--studio-text)] placeholder:text-[var(--studio-text-muted)]/70 outline-none focus:border-[var(--studio-accent)] sm:min-h-[44px] sm:pr-11 sm:pl-3.5 sm:text-sm"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setShowPass((v) => !v),
+											"aria-label": showPass ? t.lobby.hidePasswordAria : t.lobby.showPasswordAria,
+											className: "absolute inset-y-0 right-0 flex min-w-[36px] items-center justify-center text-[var(--studio-text-muted)] hover:text-[var(--studio-text)] cursor-pointer sm:min-w-[44px]",
+											children: showPass ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, {
+												className: "h-4 w-4",
+												"aria-hidden": "true"
+											}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, {
+												className: "h-4 w-4",
+												"aria-hidden": "true"
+											})
+										})]
+									})] })]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5 text-[11px] text-[var(--studio-text-muted)] sm:text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, {
+									className: "h-3.5 w-3.5 shrink-0 text-[var(--studio-accent)]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: t.lobby.autoDownloadHint
+								})]
 							}),
 							waitingApprovalMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								role: "status",
@@ -22619,30 +22644,14 @@ function LobbyView({ initialRoomCode, initialMode, connectionStatus, connectionD
 								className: "rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-semibold text-red-700 dark:text-red-300",
 								children: displayedError
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-start gap-2 text-xs leading-snug text-[var(--studio-text-muted)]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, {
-									className: "mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--studio-accent)]",
-									"aria-hidden": "true"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.lobby.autoDownloadHint })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-col gap-3 border-t border-[var(--studio-border)] pt-3.5 sm:flex-row sm:items-center sm:justify-between",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "text-xs font-medium text-[var(--studio-text-muted)]",
-									children: [t.lobby.connectionPrefix, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[var(--studio-text)]",
-										children: connectionDetail
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "submit",
-									disabled: connectionStatus === "connecting",
-									className: "inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-xl bg-[var(--studio-accent)] px-7 py-2.5 text-sm font-bold text-[var(--studio-accent-text)] shadow-sm transition-colors hover:bg-[var(--studio-accent-hover)] disabled:opacity-50 sm:text-base cursor-pointer",
-									children: connectionStatus === "connecting" ? t.lobby.submitConnecting : roleTab === "host" ? t.lobby.submitHost : t.lobby.submitGuest
-								})]
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "submit",
+								disabled: connectionStatus === "connecting",
+								className: "inline-flex min-h-[44px] w-full items-center justify-center whitespace-nowrap rounded-xl bg-[var(--studio-accent)] px-6 py-2 text-sm font-bold text-[var(--studio-accent-text)] shadow-sm transition-colors hover:bg-[var(--studio-accent-hover)] disabled:opacity-50 sm:min-h-[46px] sm:text-base cursor-pointer",
+								children: connectionStatus === "connecting" ? t.lobby.submitConnecting : roleTab === "host" ? t.lobby.submitHost : t.lobby.submitGuest
 							})
 						]
-					})] })
+					})
 				})]
 			})
 		]
@@ -22720,17 +22729,17 @@ function ChannelStrip({ participant, isSelf, viewerRole, hasAudioStream, remoteT
 	const clampedGain = Math.max(0, Math.min(1, monitorGain));
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
 		"data-testid": `channel-strip-${participant.clientKey}`,
-		className: "flex flex-col justify-between gap-3 rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-4 shadow-sm",
+		className: "flex flex-col justify-between gap-2.5 rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 shadow-sm sm:p-3.5",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-start justify-between gap-2.5",
+				className: "flex items-center justify-between gap-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex min-w-0 flex-1 items-center gap-2.5",
+					className: "flex min-w-0 flex-1 items-center gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: `grid h-10 w-10 shrink-0 place-items-center rounded-xl border text-sm font-bold ${participant.role === "host" ? "border-red-500/35 bg-red-500/12 text-red-700 dark:text-red-300" : "border-[var(--studio-accent)]/35 bg-[var(--studio-surface-alt)] text-[var(--studio-accent)]"}`,
+						className: `grid h-9 w-9 shrink-0 place-items-center rounded-xl border text-sm font-bold ${participant.role === "host" ? "border-red-500/35 bg-red-500/12 text-red-700 dark:text-red-300" : "border-[var(--studio-accent)]/35 bg-[var(--studio-surface-alt)] text-[var(--studio-accent)]"}`,
 						children: initial
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-w-0 flex-1",
+						className: "flex min-w-0 flex-1 items-center gap-1.5",
 						children: [isSelf ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 							type: "text",
 							value: draftName,
@@ -22741,29 +22750,13 @@ function ChannelStrip({ participant, isSelf, viewerRole, hasAudioStream, remoteT
 							onKeyDown: (e) => {
 								if (e.key === "Enter") e.currentTarget.blur();
 							},
-							className: "w-full truncate rounded-lg border border-transparent bg-transparent px-1.5 py-0.5 text-sm font-bold text-[var(--studio-text)] outline-none transition-colors hover:border-[var(--studio-border)] focus:border-[var(--studio-accent)] focus:bg-[var(--studio-bg)]"
+							className: "min-w-0 flex-1 truncate rounded-lg border border-transparent bg-transparent px-1.5 py-0.5 text-sm font-bold text-[var(--studio-text)] outline-none transition-colors hover:border-[var(--studio-border)] focus:border-[var(--studio-accent)] focus:bg-[var(--studio-bg)]"
 						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "truncate px-1.5 py-0.5 text-sm font-bold text-[var(--studio-text)]",
+							className: "min-w-0 flex-1 truncate px-1.5 py-0.5 text-sm font-bold text-[var(--studio-text)]",
 							children: participant.name
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "mt-0.5 flex flex-wrap items-center gap-1.5 px-1.5 text-xs text-[var(--studio-text-muted)]",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: participant.role === "host" ? t.channel.roleHost : t.channel.roleGuest }),
-								isSelf && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"aria-hidden": "true",
-									children: "·"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "font-semibold text-[var(--studio-accent)]",
-									children: t.channel.selfTag
-								})] }),
-								participant.micStatus === "fallback" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									"aria-hidden": "true",
-									children: "·"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "font-semibold text-amber-700 dark:text-amber-300",
-									children: t.channel.fallbackTag
-								})] })
-							]
+						}), participant.micStatus === "fallback" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "shrink-0 text-[11px] font-semibold text-amber-700 dark:text-amber-300",
+							children: t.channel.fallbackTag
 						})]
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -22942,12 +22935,12 @@ function HostMusicPlayer({ mixer, tracks, activeTrackId, isPlaying, isLooping, m
 	const effectiveDuration = durationSec > 0 ? durationSec : activeTrack?.durationSec || 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"aria-label": t.music.sectionAria,
-		className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-4 shadow-sm",
+		className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 shadow-sm sm:p-4",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-start justify-between gap-3",
+				className: "flex items-center justify-between gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "min-w-0 space-y-1",
+					className: "min-w-0 space-y-0.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-2",
 						children: [
@@ -22966,7 +22959,7 @@ function HostMusicPlayer({ mixer, tracks, activeTrackId, isPlaying, isLooping, m
 							})
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs leading-relaxed text-[var(--studio-text-muted)]",
+						className: "truncate text-[11px] text-[var(--studio-text-muted)]",
 						children: isRecording ? t.music.descRecording : t.music.descIdle
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -23206,7 +23199,7 @@ function MetallicRecordButton({ isRecording, disabled = false, onToggle }) {
 	});
 }
 // src/components/StudioWorkspace.tsx
-function StudioWorkspace({ roomId, role, clientKey, participants, recording, securityPolicy, pendingGuests, remoteStreamKeys, remoteTelemetries, gains, micStatus, micLabel, micError, audioPlaybackBlocked, devices, selectedDeviceId, isMuted, transferProgress, mixer, onToggleRecording, onRenameSelf, onChangeGain, onToggleMute, onKickGuest, onToggleRoomLock, onToggleRequireApproval, onApprovePendingGuest, onRejectPendingGuest, onSelectDevice, onRetryMic, onUnlockAudioAndMic, onUseFallback, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume, onOpenGuide }) {
+function StudioWorkspace({ roomId, role, clientKey, participants, recording, securityPolicy, pendingGuests, remoteStreamKeys, remoteTelemetries, gains, micStatus, micLabel, micError, audioPlaybackBlocked, devices, selectedDeviceId, isMuted, transferProgress, mixer, onToggleRecording, onRenameSelf, onChangeGain, onToggleMute, onKickGuest, onToggleRoomLock, onToggleRequireApproval, onApprovePendingGuest, onRejectPendingGuest, onSelectDevice, onRetryMic, onUnlockAudioAndMic, onUseFallback, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume }) {
 	const { locale, t } = useLanguage();
 	const [elapsedMs, setElapsedMs] = (0, import_react.useState)(0);
 	const [copiedInvite, setCopiedInvite] = (0, import_react.useState)(false);
@@ -23231,12 +23224,12 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 		} catch {}
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-4",
+		className: "space-y-3",
 		children: [
 			(audioPlaybackBlocked || micStatus === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 				role: "alert",
 				"aria-label": t.studio.unlockAria,
-				className: "flex flex-col justify-between gap-2.5 rounded-2xl border border-[var(--studio-accent)]/50 bg-[var(--studio-surface-alt)] p-3.5 sm:flex-row sm:items-center",
+				className: "flex flex-col justify-between gap-2.5 rounded-2xl border border-[var(--studio-accent)]/50 bg-[var(--studio-surface-alt)] p-3 sm:flex-row sm:items-center sm:p-3.5",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start gap-2.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
@@ -23252,7 +23245,7 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: onUnlockAudioAndMic,
-					className: "inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl bg-[var(--studio-accent)] px-4 py-2 text-xs font-bold text-[var(--studio-accent-text)] transition-colors hover:bg-[var(--studio-accent-hover)] cursor-pointer",
+					className: "inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl bg-[var(--studio-accent)] px-4 py-2 text-xs font-bold text-[var(--studio-accent-text)] transition-colors hover:bg-[var(--studio-accent-hover)] cursor-pointer",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
 						className: "h-4 w-4",
 						"aria-hidden": "true"
@@ -23260,7 +23253,7 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-4 shadow-sm sm:p-5",
+				className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 shadow-sm sm:p-4",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center justify-between gap-4",
@@ -23289,35 +23282,23 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 								]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex flex-wrap items-center gap-2 sm:gap-3",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										"data-testid": "recording-timer",
-										className: "rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3.5 py-1.5 font-mono text-xl font-bold tracking-wider text-[var(--studio-text)] sm:px-4 sm:py-2 sm:text-2xl",
-										style: { fontVariantNumeric: "tabular-nums" },
-										children: formatTimecode(elapsedMs)
-									}),
-									inviteInfo.isUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: handleCopyInvite,
-										className: "inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3.5 py-2 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
-										children: copiedInvite ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
-											className: "h-4 w-4 text-emerald-600 dark:text-emerald-400",
-											"aria-hidden": "true"
-										}), t.studio.copiedInvite] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, {
-											className: "h-4 w-4 text-[var(--studio-accent)]",
-											"aria-hidden": "true"
-										}), t.studio.copyInvite] })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: onOpenGuide,
-										className: "inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3.5 py-2 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, {
-											className: "h-4 w-4 text-[var(--studio-accent)]",
-											"aria-hidden": "true"
-										}), t.studio.quickGuideBtn]
-									})
-								]
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									"data-testid": "recording-timer",
+									className: "rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3.5 py-1.5 font-mono text-xl font-bold tracking-wider text-[var(--studio-text)] sm:px-4 sm:py-2 sm:text-2xl",
+									style: { fontVariantNumeric: "tabular-nums" },
+									children: formatTimecode(elapsedMs)
+								}), inviteInfo.isUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: handleCopyInvite,
+									className: "inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3.5 py-2 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
+									children: copiedInvite ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+										className: "h-4 w-4 text-emerald-600 dark:text-emerald-400",
+										"aria-hidden": "true"
+									}), t.studio.copiedInvite] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, {
+										className: "h-4 w-4 text-[var(--studio-accent)]",
+										"aria-hidden": "true"
+									}), t.studio.copyInvite] })
+								})]
 							})]
 						}), role === "host" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MetallicRecordButton, {
 							isRecording: recording.isRecording,
@@ -23447,22 +23428,19 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-1 items-start gap-4 lg:grid-cols-12",
+				className: "grid grid-cols-1 items-start gap-3 lg:grid-cols-12 lg:gap-4",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: role === "host" ? "space-y-4 lg:col-span-7" : "space-y-4 lg:col-span-12",
+					className: role === "host" ? "space-y-3 lg:col-span-7" : "space-y-3 lg:col-span-12",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 						"aria-label": t.studio.channelsAria,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "mb-2.5 flex flex-wrap items-baseline justify-between gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "mb-2 flex items-center justify-between gap-2",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 								className: "text-sm font-bold text-[var(--studio-text)]",
 								children: t.studio.channelsTitle(participants.length)
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs text-[var(--studio-text-muted)]",
-								children: t.studio.channelsHint
-							})]
+							})
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: `grid grid-cols-1 gap-3.5 ${role === "host" ? "sm:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3"}`,
+							className: `grid grid-cols-1 gap-2.5 sm:gap-3 ${role === "host" ? "sm:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3"}`,
 							children: participants.map((p) => {
 								const isSelf = p.clientKey === clientKey;
 								const hasStream = isSelf ? micStatus === "active" || micStatus === "fallback" : remoteStreamKeys.has(p.clientKey);
@@ -23485,7 +23463,7 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 							})
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-						className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-4",
+						className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 sm:p-4",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -24507,7 +24485,7 @@ function QuickGuideModal({ open, initialTab, onClose }) {
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6",
+					className: "flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-3 sm:px-6 sm:py-4",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							role: "tablist",
@@ -24518,7 +24496,7 @@ function QuickGuideModal({ open, initialTab, onClose }) {
 								role: "tab",
 								"aria-selected": activeTab === "guest",
 								onClick: () => setActiveTab("guest"),
-								className: `inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "guest" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+								className: `inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "guest" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, {
 									className: "h-4 w-4 shrink-0",
 									"aria-hidden": "true"
@@ -24528,7 +24506,7 @@ function QuickGuideModal({ open, initialTab, onClose }) {
 								role: "tab",
 								"aria-selected": activeTab === "host",
 								onClick: () => setActiveTab("host"),
-								className: `inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "host" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+								className: `inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "host" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
 									className: "h-4 w-4 shrink-0",
 									"aria-hidden": "true"
@@ -24536,11 +24514,11 @@ function QuickGuideModal({ open, initialTab, onClose }) {
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
-							className: "grid grid-cols-1 gap-3 sm:grid-cols-2",
+							className: "grid grid-cols-1 gap-2.5 sm:grid-cols-2",
 							children: steps.map((step, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-								className: "flex flex-col gap-2.5 rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)]/55 p-3.5",
+								className: "flex flex-col gap-2 rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)]/55 p-3",
 								children: [diagrams[index], /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "space-y-1",
+									className: "space-y-0.5",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-baseline gap-2",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -24552,7 +24530,7 @@ function QuickGuideModal({ open, initialTab, onClose }) {
 											children: step.title
 										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs leading-relaxed text-[var(--studio-text-muted)]",
+										className: "text-xs leading-snug text-[var(--studio-text-muted)]",
 										children: step.body
 									})]
 								})]
@@ -24560,15 +24538,15 @@ function QuickGuideModal({ open, initialTab, onClose }) {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 							"aria-label": t.guide.faqAria,
-							className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-bg)] p-3.5",
+							className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-bg)] p-3",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mb-2 flex items-center gap-2 text-xs font-bold text-[var(--studio-text)]",
+								className: "mb-1.5 flex items-center gap-2 text-xs font-bold text-[var(--studio-text)]",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Headphones, {
 									className: "h-4 w-4 text-[var(--studio-accent)]",
 									"aria-hidden": "true"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.guide.faqTitle })]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dl", {
-								className: "space-y-1.5 text-xs leading-relaxed",
+								className: "space-y-1 text-xs leading-snug",
 								children: t.guide.faqItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex flex-col gap-0.5 sm:flex-row sm:gap-2",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
@@ -24602,9 +24580,9 @@ function ServiceAttributionFooter({ onDownloadStandaloneHtml }) {
 	const { t } = useLanguage();
 	const [expanded, setExpanded] = (0, import_react.useState)(false);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("footer", {
-		className: "mt-4 border-t border-[var(--studio-border)] bg-[var(--studio-surface)]/75",
+		className: "mt-2 border-t border-[var(--studio-border)] bg-[var(--studio-surface)]/75",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mx-auto max-w-6xl px-4 py-3 sm:px-6",
+			className: "mx-auto max-w-6xl px-3 py-2 sm:px-6 sm:py-2.5",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "flex flex-wrap items-center justify-end gap-3",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -25369,10 +25347,11 @@ function App() {
 					else setActiveSection(inRoom ? "studio" : "lobby");
 				},
 				onLeaveRoom: handleLeaveRoom,
-				onTriggerMicSetup: () => void initMicrophone(selectedDeviceId)
+				onTriggerMicSetup: () => void initMicrophone(selectedDeviceId),
+				onOpenGuide: () => setGuideOpen(true)
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-				className: "mx-auto w-full max-w-6xl flex-1 space-y-4 px-3 py-4 sm:px-6 sm:py-5",
+				className: "mx-auto w-full max-w-6xl flex-1 space-y-3 px-2.5 py-3 sm:space-y-4 sm:px-6 sm:py-4",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RescueBanner, {
 						sessions: rescueSessions,
@@ -25438,16 +25417,14 @@ function App() {
 							onToggleMusicPlayPause: handleToggleMusicPlayPause,
 							onStopMusic: handleStopMusic,
 							onToggleMusicLoop: handleToggleMusicLoop,
-							onChangeMusicVolume: handleChangeMusicVolume,
-							onOpenGuide: () => setGuideOpen(true)
+							onChangeMusicVolume: handleChangeMusicVolume
 						}), files.length > 0 && renderFileVault()]
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-4",
+						className: "space-y-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LobbyView, {
 							initialRoomCode: initialQuery.room,
 							initialMode: initialQuery.mode,
 							connectionStatus,
-							connectionDetail,
 							waitingApprovalMessage,
 							formError,
 							clientKey,
@@ -25464,7 +25441,6 @@ function App() {
 							onUseFallback: handleUseFallback,
 							onToggleMute: handleToggleMute,
 							onToggleSelfMonitor: handleToggleSelfMonitor,
-							onOpenGuide: () => setGuideOpen(true),
 							onSubmitRoom: handleSubmitRoom
 						}), files.length > 0 && renderFileVault()]
 					})
@@ -26029,10 +26005,6 @@ function App() {
     margin-top: var(--spacing);
   }
 
-  .mt-1\.5 {
-    margin-top: calc(var(--spacing) * 1.5);
-  }
-
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
   }
@@ -26063,6 +26035,10 @@ function App() {
 
   .mt-10 {
     margin-top: calc(var(--spacing) * 10);
+  }
+
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
   }
 
   .mb-2 {
@@ -26193,20 +26169,28 @@ function App() {
     max-height: 90dvh;
   }
 
+  .min-h-\[34px\] {
+    min-height: 34px;
+  }
+
   .min-h-\[36px\] {
     min-height: 36px;
+  }
+
+  .min-h-\[38px\] {
+    min-height: 38px;
   }
 
   .min-h-\[40px\] {
     min-height: 40px;
   }
 
-  .min-h-\[44px\] {
-    min-height: 44px;
+  .min-h-\[42px\] {
+    min-height: 42px;
   }
 
-  .min-h-\[48px\] {
-    min-height: 48px;
+  .min-h-\[44px\] {
+    min-height: 44px;
   }
 
   .min-h-screen {
@@ -26303,6 +26287,10 @@ function App() {
 
   .min-w-0 {
     min-width: 0;
+  }
+
+  .min-w-\[36px\] {
+    min-width: 36px;
   }
 
   .min-w-\[40px\] {
@@ -26476,12 +26464,6 @@ function App() {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
-  }
-
-  :where(.space-y-3\.5 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 3.5) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 3.5) * calc(1 - var(--tw-space-y-reverse)));
   }
 
   :where(.space-y-4 > :not(:last-child)) {
@@ -26755,6 +26737,16 @@ function App() {
     }
   }
 
+  .bg-\[var\(--studio-bg\)\]\/55 {
+    background-color: var(--studio-bg);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-\[var\(--studio-bg\)\]\/55 {
+      background-color: color-mix(in oklab, var(--studio-bg) 55%, transparent);
+    }
+  }
+
   .bg-\[var\(--studio-bg\)\]\/65 {
     background-color: var(--studio-bg);
   }
@@ -27000,6 +26992,10 @@ function App() {
     padding: var(--spacing);
   }
 
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
@@ -27018,6 +27014,10 @@ function App() {
 
   .p-6 {
     padding: calc(var(--spacing) * 6);
+  }
+
+  .px-0 {
+    padding-inline: 0;
   }
 
   .px-1 {
@@ -27116,6 +27116,14 @@ function App() {
     padding-block: calc(var(--spacing) * 12);
   }
 
+  .pt-0 {
+    padding-top: 0;
+  }
+
+  .pt-0\.5 {
+    padding-top: calc(var(--spacing) * .5);
+  }
+
   .pt-1 {
     padding-top: var(--spacing);
   }
@@ -27132,16 +27140,16 @@ function App() {
     padding-top: calc(var(--spacing) * 3);
   }
 
-  .pt-3\.5 {
-    padding-top: calc(var(--spacing) * 3.5);
-  }
-
   .pt-4 {
     padding-top: calc(var(--spacing) * 4);
   }
 
   .pt-5 {
     padding-top: calc(var(--spacing) * 5);
+  }
+
+  .pr-9 {
+    padding-right: calc(var(--spacing) * 9);
   }
 
   .pr-11 {
@@ -27168,12 +27176,16 @@ function App() {
     padding-bottom: calc(var(--spacing) * 4);
   }
 
-  .pl-3 {
-    padding-left: calc(var(--spacing) * 3);
+  .pl-2 {
+    padding-left: calc(var(--spacing) * 2);
   }
 
-  .pl-3\.5 {
-    padding-left: calc(var(--spacing) * 3.5);
+  .pl-2\.5 {
+    padding-left: calc(var(--spacing) * 2.5);
+  }
+
+  .pl-3 {
+    padding-left: calc(var(--spacing) * 3);
   }
 
   .pl-4 {
@@ -27228,6 +27240,10 @@ function App() {
 
   .text-\[11px\] {
     font-size: 11px;
+  }
+
+  .text-\[13px\] {
+    font-size: 13px;
   }
 
   .leading-relaxed {
@@ -27785,6 +27801,10 @@ function App() {
   }
 
   @media (min-width: 40rem) {
+    .sm\:mt-1\.5 {
+      margin-top: calc(var(--spacing) * 1.5);
+    }
+
     .sm\:hidden {
       display: none;
     }
@@ -27803,6 +27823,26 @@ function App() {
 
     .sm\:h-20 {
       height: calc(var(--spacing) * 20);
+    }
+
+    .sm\:min-h-\[38px\] {
+      min-height: 38px;
+    }
+
+    .sm\:min-h-\[40px\] {
+      min-height: 40px;
+    }
+
+    .sm\:min-h-\[42px\] {
+      min-height: 42px;
+    }
+
+    .sm\:min-h-\[44px\] {
+      min-height: 44px;
+    }
+
+    .sm\:min-h-\[46px\] {
+      min-height: 46px;
     }
 
     .sm\:w-5 {
@@ -27833,6 +27873,10 @@ function App() {
       max-width: 14rem;
     }
 
+    .sm\:min-w-\[44px\] {
+      min-width: 44px;
+    }
+
     .sm\:flex-initial {
       flex: 0 auto;
     }
@@ -27853,8 +27897,16 @@ function App() {
       justify-content: space-between;
     }
 
+    .sm\:gap-1\.5 {
+      gap: calc(var(--spacing) * 1.5);
+    }
+
     .sm\:gap-2 {
       gap: calc(var(--spacing) * 2);
+    }
+
+    .sm\:gap-2\.5 {
+      gap: calc(var(--spacing) * 2.5);
     }
 
     .sm\:gap-3 {
@@ -27865,8 +27917,24 @@ function App() {
       gap: calc(var(--spacing) * 4);
     }
 
+    :where(.sm\:space-y-3 > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+    }
+
+    :where(.sm\:space-y-4 > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+    }
+
     .sm\:rounded-2xl {
       border-radius: var(--radius-2xl);
+    }
+
+    .sm\:p-3\.5 {
+      padding: calc(var(--spacing) * 3.5);
     }
 
     .sm\:p-4 {
@@ -27877,8 +27945,16 @@ function App() {
       padding: calc(var(--spacing) * 5);
     }
 
+    .sm\:px-2\.5 {
+      padding-inline: calc(var(--spacing) * 2.5);
+    }
+
     .sm\:px-3 {
       padding-inline: calc(var(--spacing) * 3);
+    }
+
+    .sm\:px-3\.5 {
+      padding-inline: calc(var(--spacing) * 3.5);
     }
 
     .sm\:px-4 {
@@ -27887,6 +27963,10 @@ function App() {
 
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
+    }
+
+    .sm\:py-1\.5 {
+      padding-block: calc(var(--spacing) * 1.5);
     }
 
     .sm\:py-2 {
@@ -27901,8 +27981,12 @@ function App() {
       padding-block: calc(var(--spacing) * 4);
     }
 
-    .sm\:py-5 {
-      padding-block: calc(var(--spacing) * 5);
+    .sm\:pr-11 {
+      padding-right: calc(var(--spacing) * 11);
+    }
+
+    .sm\:pl-3\.5 {
+      padding-left: calc(var(--spacing) * 3.5);
     }
 
     .sm\:text-2xl {
@@ -27970,12 +28054,8 @@ function App() {
       grid-column: span 12 / span 12;
     }
 
-    .lg\:w-auto {
-      width: auto;
-    }
-
-    .lg\:min-w-\[22rem\] {
-      min-width: 22rem;
+    .lg\:max-w-md {
+      max-width: var(--container-md);
     }
 
     .lg\:grid-cols-12 {
@@ -27992,6 +28072,10 @@ function App() {
 
     .lg\:justify-between {
       justify-content: space-between;
+    }
+
+    .lg\:gap-4 {
+      gap: calc(var(--spacing) * 4);
     }
   }
 
