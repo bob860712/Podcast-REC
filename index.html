@@ -18536,6 +18536,19 @@ var createLucideIcon = (iconName, iconNode) => {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var BookOpen = createLucideIcon("book-open", [["path", {
+	d: "M12 7v14",
+	key: "1akyts"
+}], ["path", {
+	d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
+	key: "ruj8y"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Check = createLucideIcon("check", [["path", {
 	d: "M20 6 9 17l-5-5",
 	key: "1gmf2c"
@@ -20043,7 +20056,7 @@ function MicCheckPanel({ clientKey, micStatus, micLabel, micError, devices, sele
 	});
 }
 // src/components/LobbyView.tsx
-function LobbyView({ initialRoomCode, initialMode, connectionStatus, connectionDetail, waitingApprovalMessage, formError, clientKey, micStatus, micLabel, micError, devices, selectedDeviceId, isMuted, selfMonitor, mixer, onSelectDevice, onRetryMic, onUseFallback, onToggleMute, onToggleSelfMonitor, onSubmitRoom }) {
+function LobbyView({ initialRoomCode, initialMode, connectionStatus, connectionDetail, waitingApprovalMessage, formError, clientKey, micStatus, micLabel, micError, devices, selectedDeviceId, isMuted, selfMonitor, mixer, onSelectDevice, onRetryMic, onUseFallback, onToggleMute, onToggleSelfMonitor, onOpenGuide, onSubmitRoom }) {
 	const [roleTab, setRoleTab] = (0, import_react.useState)(initialMode);
 	const [name, setName] = (0, import_react.useState)(initialMode === "host" ? "主持人" : "參與者");
 	const [roomId, setRoomId] = (0, import_react.useState)(initialRoomCode);
@@ -20126,13 +20139,27 @@ function LobbyView({ initialRoomCode, initialMode, connectionStatus, connectionD
 				className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-6 shadow-sm sm:p-7",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-col justify-between gap-5 lg:flex-row lg:items-center",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "max-w-2xl",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-							className: "text-2xl font-bold tracking-tight text-[var(--studio-text)] sm:text-3xl",
-							style: { textWrap: "balance" },
-							children: "跨裝置 Podcast 雙軌錄音室"
-						})
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "max-w-2xl space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+								className: "text-2xl font-bold tracking-tight text-[var(--studio-text)] sm:text-3xl",
+								style: { textWrap: "balance" },
+								children: "跨裝置 Podcast 雙軌錄音室"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onOpenGuide,
+								className: "inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3.5 py-2 text-xs font-bold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, {
+									className: "h-4 w-4 text-[var(--studio-accent)]",
+									"aria-hidden": "true"
+								}), "快速使用教學"]
+							})]
+						}), initialMode === "guest" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs leading-relaxed text-[var(--studio-text-muted)]",
+							children: "您正透過邀請連結加入錄音室；第一次操作可先點「快速使用教學」查看 4 步驟圖解。"
+						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						role: "tablist",
 						"aria-label": "選擇身份",
@@ -20877,7 +20904,7 @@ function MetallicRecordButton({ isRecording, disabled = false, onToggle }) {
 	});
 }
 // src/components/StudioWorkspace.tsx
-function StudioWorkspace({ roomId, role, clientKey, participants, recording, securityPolicy, pendingGuests, remoteStreamKeys, remoteTelemetries, gains, micStatus, micLabel, micError, audioPlaybackBlocked, devices, selectedDeviceId, isMuted, transferProgress, mixer, onToggleRecording, onRenameSelf, onChangeGain, onToggleMute, onKickGuest, onToggleRoomLock, onToggleRequireApproval, onApprovePendingGuest, onRejectPendingGuest, onSelectDevice, onRetryMic, onUnlockAudioAndMic, onUseFallback, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume }) {
+function StudioWorkspace({ roomId, role, clientKey, participants, recording, securityPolicy, pendingGuests, remoteStreamKeys, remoteTelemetries, gains, micStatus, micLabel, micError, audioPlaybackBlocked, devices, selectedDeviceId, isMuted, transferProgress, mixer, onToggleRecording, onRenameSelf, onChangeGain, onToggleMute, onKickGuest, onToggleRoomLock, onToggleRequireApproval, onApprovePendingGuest, onRejectPendingGuest, onSelectDevice, onRetryMic, onUnlockAudioAndMic, onUseFallback, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume, onOpenGuide }) {
 	const [elapsedMs, setElapsedMs] = (0, import_react.useState)(0);
 	const [copiedInvite, setCopiedInvite] = (0, import_react.useState)(false);
 	const inviteInfo = buildRoomInviteText(roomId, typeof window !== "undefined" ? window.location.href : "");
@@ -20976,6 +21003,15 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 											className: "h-4 w-4 text-[var(--studio-accent)]",
 											"aria-hidden": "true"
 										}), "複製邀請連結"] })
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: onOpenGuide,
+										className: "inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-4 py-2 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, {
+											className: "h-4 w-4 text-[var(--studio-accent)]",
+											"aria-hidden": "true"
+										}), "快速使用教學"]
 									})
 								]
 							})]
@@ -21353,6 +21389,997 @@ function FileVault({ files, onDownloadOne, onDownloadAll, onDeleteOne, onClearAl
 			}, file.id))
 		})]
 	});
+}
+// src/components/QuickGuideModal.tsx
+function GuestStepDiagrams() {
+	return {
+		step1: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 88",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "14",
+					width: "166",
+					height: "58",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "22",
+					y: "22",
+					width: "150",
+					height: "16",
+					rx: "4",
+					fill: "var(--studio-surface-alt)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "28",
+					y: "28",
+					width: "6",
+					height: "5",
+					rx: "1",
+					fill: "#10b981"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M29 28v-2a2 2 0 0 1 4 0v2",
+					fill: "none",
+					stroke: "#10b981",
+					strokeWidth: "1.3"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "39",
+					y: "33",
+					fontSize: "8",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "https://.../?room="
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "22",
+					y: "46",
+					width: "84",
+					height: "6",
+					rx: "3",
+					fill: "var(--studio-border)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "22",
+					y: "56",
+					width: "58",
+					height: "6",
+					rx: "3",
+					fill: "var(--studio-accent)",
+					opacity: "0.65"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "228",
+					cy: "43",
+					r: "24",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M214 44v-3a14 14 0 0 1 28 0v3",
+					fill: "none",
+					stroke: "var(--studio-accent)",
+					strokeWidth: "3",
+					strokeLinecap: "round"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "210",
+					y: "42",
+					width: "6",
+					height: "12",
+					rx: "3",
+					fill: "var(--studio-text)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "240",
+					y: "42",
+					width: "6",
+					height: "12",
+					rx: "3",
+					fill: "var(--studio-text)"
+				})
+			]
+		}),
+		step2: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 88",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "14",
+					width: "252",
+					height: "60",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "42",
+					cy: "44",
+					r: "16",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-accent)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "39",
+					y: "34",
+					width: "6",
+					height: "11",
+					rx: "3",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M35 43a7 7 0 0 0 14 0",
+					fill: "none",
+					stroke: "var(--studio-accent)",
+					strokeWidth: "1.6",
+					strokeLinecap: "round"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+					x1: "42",
+					y1: "50",
+					x2: "42",
+					y2: "54",
+					stroke: "var(--studio-accent)",
+					strokeWidth: "1.6",
+					strokeLinecap: "round"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "68",
+					y: "34",
+					fontSize: "9",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "麥克風收音正常"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "68",
+					y: "42",
+					width: "18",
+					height: "10",
+					rx: "2.5",
+					fill: "#10b981"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "89",
+					y: "42",
+					width: "18",
+					height: "10",
+					rx: "2.5",
+					fill: "#10b981"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "110",
+					y: "42",
+					width: "18",
+					height: "10",
+					rx: "2.5",
+					fill: "#10b981"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "131",
+					y: "42",
+					width: "18",
+					height: "10",
+					rx: "2.5",
+					fill: "#f59e0b"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "152",
+					y: "42",
+					width: "18",
+					height: "10",
+					rx: "2.5",
+					fill: "var(--studio-border)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "173",
+					y: "42",
+					width: "18",
+					height: "10",
+					rx: "2.5",
+					fill: "var(--studio-border)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "194",
+					y: "42",
+					width: "18",
+					height: "10",
+					rx: "2.5",
+					fill: "var(--studio-border)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "68",
+					y: "63",
+					fontSize: "8",
+					fill: "var(--studio-text-muted)",
+					children: "說話時音量條會跟著跳動"
+				})
+			]
+		}),
+		step3: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 88",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "14",
+					width: "142",
+					height: "60",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "22",
+					y: "22",
+					width: "60",
+					height: "16",
+					rx: "4",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "27",
+					y: "33",
+					fontSize: "8",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "POD-824"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "88",
+					y: "22",
+					width: "60",
+					height: "16",
+					rx: "4",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "94",
+					y: "33",
+					fontSize: "9",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "••••••"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "22",
+					y: "45",
+					width: "126",
+					height: "20",
+					rx: "5",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "85",
+					y: "58",
+					textAnchor: "middle",
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: "var(--studio-accent-text)",
+					children: "進入錄音室房間"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M161 44h12m-4-4 4 4-4 4",
+					fill: "none",
+					stroke: "var(--studio-text-muted)",
+					strokeWidth: "1.6",
+					strokeLinecap: "round",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "178",
+					y: "18",
+					width: "88",
+					height: "52",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "#10b981",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "222",
+					y: "34",
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "等候主持人"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "190",
+					y: "42",
+					width: "64",
+					height: "19",
+					rx: "5",
+					fill: "#10b981"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "222",
+					y: "54.5",
+					textAnchor: "middle",
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: "#ffffff",
+					children: "核准進房"
+				})
+			]
+		}),
+		step4: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 88",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "14",
+					width: "252",
+					height: "60",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "34",
+					cy: "34",
+					r: "6",
+					fill: "#ef4444"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "46",
+					y: "37",
+					fontSize: "9",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "雙軌錄音完成"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "46",
+					y: "50",
+					fontSize: "8",
+					fill: "var(--studio-text-muted)",
+					children: "自動高速互傳至雙方裝置"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "150",
+					y: "21",
+					width: "106",
+					height: "14",
+					rx: "3.5",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "157",
+					y: "31",
+					fontSize: "7.5",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "HOST_track.wav"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "150",
+					y: "38",
+					width: "106",
+					height: "14",
+					rx: "3.5",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "157",
+					y: "48",
+					fontSize: "7.5",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "GUEST_track.wav"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "150",
+					y: "55",
+					width: "106",
+					height: "14",
+					rx: "3.5",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "157",
+					y: "65",
+					fontSize: "7.5",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-accent-text)",
+					children: "MIX_all_mix.wav"
+				})
+			]
+		})
+	};
+}
+function HostStepDiagrams() {
+	return {
+		step1: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 88",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "14",
+					width: "252",
+					height: "60",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "24",
+					y: "24",
+					width: "110",
+					height: "18",
+					rx: "4",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "31",
+					y: "36",
+					fontSize: "8.5",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "POD-K8M492"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "140",
+					y: "24",
+					width: "20",
+					height: "18",
+					rx: "4",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-accent)",
+					strokeWidth: "1.2"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "147",
+					cy: "30",
+					r: "1.4",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "153",
+					cy: "36",
+					r: "1.4",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "170",
+					y: "24",
+					width: "84",
+					height: "20",
+					rx: "5",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "212",
+					y: "37",
+					textAnchor: "middle",
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: "var(--studio-accent-text)",
+					children: "開啟錄音室房間"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "24",
+					y: "50",
+					width: "9",
+					height: "9",
+					rx: "2",
+					fill: "#10b981"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M26.5 54.5l1.5 1.5 3-3",
+					fill: "none",
+					stroke: "#ffffff",
+					strokeWidth: "1.3",
+					strokeLinecap: "round"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "39",
+					y: "57.5",
+					fontSize: "8",
+					fill: "var(--studio-text-muted)",
+					children: "開啟等候室審核（建議保持勾選）"
+				})
+			]
+		}),
+		step2: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 88",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "14",
+					width: "112",
+					height: "60",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "24",
+					y: "28",
+					width: "92",
+					height: "22",
+					rx: "5",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-accent)",
+					strokeWidth: "1.4"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "70",
+					y: "42",
+					textAnchor: "middle",
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "複製邀請連結"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "70",
+					y: "62",
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fill: "var(--studio-text-muted)",
+					children: "附房號與操作入口"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M132 44h12m-4-4 4 4-4 4",
+					fill: "none",
+					stroke: "var(--studio-text-muted)",
+					strokeWidth: "1.6",
+					strokeLinecap: "round",
+					strokeLinejoin: "round"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "150",
+					y: "14",
+					width: "116",
+					height: "60",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "#f59e0b",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "160",
+					y: "31",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "來賓申請進房"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "160",
+					y: "40",
+					width: "54",
+					height: "20",
+					rx: "5",
+					fill: "#10b981"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "187",
+					y: "53",
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: "#ffffff",
+					children: "核准進房"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "219",
+					y: "40",
+					width: "38",
+					height: "20",
+					rx: "5",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "238",
+					y: "53",
+					textAnchor: "middle",
+					fontSize: "8",
+					fill: "var(--studio-text-muted)",
+					children: "拒絕"
+				})
+			]
+		}),
+		step3: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 88",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "14",
+					width: "84",
+					height: "60",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "56",
+					cy: "39",
+					r: "14",
+					fill: "#ef4444"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "56",
+					cy: "39",
+					r: "5",
+					fill: "#ffffff"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "56",
+					y: "64",
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "開始錄音"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "108",
+					y: "14",
+					width: "158",
+					height: "60",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "120",
+					y: "30",
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "主持人音樂播放台 (最多 5 首)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "120",
+					y: "38",
+					width: "134",
+					height: "6",
+					rx: "3",
+					fill: "var(--studio-border)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "120",
+					y: "38",
+					width: "84",
+					height: "6",
+					rx: "3",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "204",
+					cy: "41",
+					r: "5",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "120",
+					y: "61",
+					fontSize: "7.5",
+					fill: "var(--studio-text-muted)",
+					children: "播放時雙方聽得到，並同步混入主軌"
+				})
+			]
+		}),
+		step4: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 88",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "14",
+					width: "252",
+					height: "60",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "26",
+					y: "32",
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "分軌與混音雙向高速分發"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "254",
+					y: "32",
+					textAnchor: "end",
+					fontSize: "9",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "#10b981",
+					children: "100%"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "26",
+					y: "39",
+					width: "228",
+					height: "7",
+					rx: "3.5",
+					fill: "#10b981"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "26",
+					y: "61",
+					fontSize: "7.5",
+					fill: "var(--studio-text-muted)",
+					children: "自動存入檔案庫與系統下載夾 · 意外關閉也可一鍵救援音段"
+				})
+			]
+		})
+	};
+}
+function QuickGuideModal({ open, initialTab, onClose }) {
+	const [activeTab, setActiveTab] = (0, import_react.useState)(initialTab);
+	(0, import_react.useEffect)(() => {
+		if (open) setActiveTab(initialTab);
+	}, [open, initialTab]);
+	(0, import_react.useEffect)(() => {
+		if (!open) return;
+		const onKeyDown = (e) => {
+			if (e.key === "Escape") onClose();
+		};
+		document.addEventListener("keydown", onKeyDown);
+		return () => document.removeEventListener("keydown", onKeyDown);
+	}, [open, onClose]);
+	if (!open) return null;
+	const guestDiagrams = GuestStepDiagrams();
+	const hostDiagrams = HostStepDiagrams();
+	const guestSteps = [
+		{
+			num: "01",
+			title: "用瀏覽器開啟並佩戴耳機",
+			body: "請使用 Chrome 或 Safari 開啟主持人分享的 https:// 邀請連結（勿停留在 LINE / IG 內建瀏覽器），並戴上耳機避免錄音回音。",
+			diagram: guestDiagrams.step1
+		},
+		{
+			num: "02",
+			title: "允許麥克風並確認跳動",
+			body: "允許麥克風權限後對著手機說話，確認左側音量條會跟著跳動；若暫時沒有麥克風，也可點「以無麥克風旁聽加入」。",
+			diagram: guestDiagrams.step2
+		},
+		{
+			num: "03",
+			title: "填寫名稱與密碼等候核准",
+			body: "透過邀請連結進入會自動帶入房號，輸入您的顯示名稱與主持人密碼後按「進入錄音室房間」，等待主持人點擊「核准進房」。",
+			diagram: guestDiagrams.step3
+		},
+		{
+			num: "04",
+			title: "輕鬆對話並自動取得 WAV",
+			body: "進房後即可通話，由主持人統一按下開始／停止錄音。結束後系統會自動互傳並下載單軌與全體混音 WAV，也能於「錄音檔案庫」補下載。",
+			diagram: guestDiagrams.step4
+		}
+	];
+	const hostSteps = [
+		{
+			num: "01",
+			title: "戴上耳機並建立加密房間",
+			body: "確認左側麥克風收音正常後，按骰子產生高強度房號並輸入通關密碼；建議保持勾選「開啟等候室審核」再點「開啟錄音室房間」。",
+			diagram: hostDiagrams.step1
+		},
+		{
+			num: "02",
+			title: "複製邀請連結並核准進房",
+			body: "進房後點「複製邀請連結」傳給來賓；來賓填完密碼送出時畫面上方會跳出申請通知，點擊「核准進房」即可開始對談。",
+			diagram: hostDiagrams.step2
+		},
+		{
+			num: "03",
+			title: "同步錄音與播放背景音樂",
+			body: "按下紅色錄音鍵後全員同步在本機收錄無損 16-bit WAV；「主持人音樂播放台」可上傳最多 5 首音檔，播放時雙方皆聽得見並混入主軌。",
+			diagram: hostDiagrams.step3
+		},
+		{
+			num: "04",
+			title: "停錄自動分發與斷線救援",
+			body: "點擊停止錄音後，系統將主持人、來賓與混音 MIX_all_mix.wav 自動分發給全場保存；若意外關掉分頁，重開後可於上方橫幅救援音段。",
+			diagram: hostDiagrams.step4
+		}
+	];
+	const modalContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-4",
+		onClick: (e) => {
+			if (e.target === e.currentTarget) onClose();
+		},
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-labelledby": "quick-guide-title",
+			className: "flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[var(--studio-border)] bg-[var(--studio-surface)] text-[var(--studio-text)] shadow-2xl sm:max-w-3xl sm:rounded-2xl",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-start justify-between gap-3 border-b border-[var(--studio-border)] px-5 py-4 sm:px-6",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-start gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-accent)]",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, {
+								className: "h-4 w-4",
+								"aria-hidden": "true"
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							id: "quick-guide-title",
+							className: "text-base font-bold text-[var(--studio-text)] sm:text-lg",
+							children: "快速使用教學（圖解 4 步驟）"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-0.5 text-xs text-[var(--studio-text-muted)]",
+							children: "首次加入或開房只要跟著下面 4 步即可完成雙軌無損錄音"
+						})] })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						"aria-label": "關閉快速使用教學",
+						className: "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text-muted)] transition-colors hover:text-[var(--studio-text)] cursor-pointer",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+							className: "h-4 w-4",
+							"aria-hidden": "true"
+						})
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							role: "tablist",
+							"aria-label": "切換操作身份步驟",
+							className: "grid grid-cols-2 gap-2 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] p-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								role: "tab",
+								"aria-selected": activeTab === "guest",
+								onClick: () => setActiveTab("guest"),
+								className: `inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "guest" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, {
+									className: "h-4 w-4 shrink-0",
+									"aria-hidden": "true"
+								}), "來賓／參與者步驟"]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								role: "tab",
+								"aria-selected": activeTab === "host",
+								onClick: () => setActiveTab("host"),
+								className: `inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "host" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+									className: "h-4 w-4 shrink-0",
+									"aria-hidden": "true"
+								}), "主持人開房步驟"]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
+							className: "grid grid-cols-1 gap-4 sm:grid-cols-2",
+							children: (activeTab === "guest" ? guestSteps : hostSteps).map((step) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+								className: "flex flex-col gap-3 rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)]/55 p-4",
+								children: [step.diagram, /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-baseline gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono text-sm font-bold text-[var(--studio-accent)]",
+											style: { fontVariantNumeric: "tabular-nums" },
+											children: step.num
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+											className: "text-sm font-bold text-[var(--studio-text)]",
+											children: step.title
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs leading-relaxed text-[var(--studio-text-muted)]",
+										children: step.body
+									})]
+								})]
+							}, `${activeTab}-${step.num}`))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+							"aria-label": "常見狀況排解",
+							className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-bg)] p-4",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mb-2.5 flex items-center gap-2 text-xs font-bold text-[var(--studio-text)]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Headphones, {
+									className: "h-4 w-4 text-[var(--studio-accent)]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "常見狀況快速排解" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dl", {
+								className: "space-y-2 text-xs leading-relaxed",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-col gap-0.5 sm:flex-row sm:gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+											className: "shrink-0 font-semibold text-[var(--studio-text)]",
+											children: "LINE / IG 打不開麥克風："
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+											className: "text-[var(--studio-text-muted)]",
+											children: "點畫面上方「複製前往 Safari / Chrome」，改用系統瀏覽器貼上網址即可收音。"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-col gap-0.5 sm:flex-row sm:gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+											className: "shrink-0 font-semibold text-[var(--studio-text)]",
+											children: "進房聽不到對方聲音："
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+											className: "text-[var(--studio-text-muted)]",
+											children: "確認手機側邊媒體音量已開啟，並點擊上方「一鍵啟用聲音與麥克風」解鎖喇叭播放。"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-col gap-0.5 sm:flex-row sm:gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+											className: "shrink-0 font-semibold text-[var(--studio-text)]",
+											children: "錄好的檔案在哪裡："
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+											className: "text-[var(--studio-text-muted)]",
+											children: "互傳至 100% 後會自動存進裝置「下載」資料夾；也能點頂部「錄音檔案庫」隨時試聽或補下載。"
+										})]
+									})
+								]
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex items-center justify-end border-t border-[var(--studio-border)] bg-[var(--studio-surface)] px-5 py-3.5 sm:px-6",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						className: "inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[var(--studio-accent)] px-6 py-2.5 text-sm font-bold text-[var(--studio-accent-text)] transition-colors hover:bg-[var(--studio-accent-hover)] sm:w-auto cursor-pointer",
+						children: "我知道了，開始使用"
+					})
+				})
+			]
+		})
+	});
+	return typeof document !== "undefined" ? (0, import_react_dom.createPortal)(modalContent, document.body) : modalContent;
 }
 // src/components/ServiceAttributionFooter.tsx
 function ServiceAttributionFooter({ onDownloadStandaloneHtml }) {
@@ -21767,6 +22794,7 @@ function App() {
 		saveThemeId(currentTheme.id);
 	}, [currentTheme]);
 	const [activeSection, setActiveSection] = (0, import_react.useState)("lobby");
+	const [guideOpen, setGuideOpen] = (0, import_react.useState)(false);
 	const [connectionStatus, setConnectionStatus] = (0, import_react.useState)("disconnected");
 	const [connectionDetail, setConnectionDetail] = (0, import_react.useState)("尚未加入房間");
 	const [waitingApprovalMessage, setWaitingApprovalMessage] = (0, import_react.useState)(null);
@@ -22407,7 +23435,8 @@ function App() {
 							onToggleMusicPlayPause: handleToggleMusicPlayPause,
 							onStopMusic: handleStopMusic,
 							onToggleMusicLoop: handleToggleMusicLoop,
-							onChangeMusicVolume: handleChangeMusicVolume
+							onChangeMusicVolume: handleChangeMusicVolume,
+							onOpenGuide: () => setGuideOpen(true)
 						}), files.length > 0 && renderFileVault()]
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-6",
@@ -22432,12 +23461,18 @@ function App() {
 							onUseFallback: handleUseFallback,
 							onToggleMute: handleToggleMute,
 							onToggleSelfMonitor: handleToggleSelfMonitor,
+							onOpenGuide: () => setGuideOpen(true),
 							onSubmitRoom: handleSubmitRoom
 						}), files.length > 0 && renderFileVault()]
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ServiceAttributionFooter, { onDownloadStandaloneHtml: () => void handleDownloadStandaloneHtml() })
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ServiceAttributionFooter, { onDownloadStandaloneHtml: () => void handleDownloadStandaloneHtml() }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuickGuideModal, {
+				open: guideOpen,
+				initialTab: role ?? initialQuery.mode,
+				onClose: () => setGuideOpen(false)
+			})
 		]
 	});
 }
@@ -22570,6 +23605,7 @@ function App() {
     --container-md: 28rem;
     --container-xl: 36rem;
     --container-2xl: 42rem;
+    --container-3xl: 48rem;
     --container-6xl: 72rem;
     --text-xs: .75rem;
     --text-xs--line-height: calc(1 / .75);
@@ -22595,6 +23631,7 @@ function App() {
     --radius-lg: .5rem;
     --radius-xl: .75rem;
     --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
     --ease-out: cubic-bezier(0, 0, .2, 1);
     --blur-xs: 4px;
     --blur-md: 12px;
@@ -23013,6 +24050,10 @@ function App() {
     margin-bottom: calc(var(--spacing) * 2);
   }
 
+  .mb-2\.5 {
+    margin-bottom: calc(var(--spacing) * 2.5);
+  }
+
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
   }
@@ -23109,8 +24150,16 @@ function App() {
     height: calc(var(--spacing) * 20);
   }
 
+  .h-auto {
+    height: auto;
+  }
+
   .h-full {
     height: 100%;
+  }
+
+  .max-h-\[90dvh\] {
+    max-height: 90dvh;
   }
 
   .min-h-\[36px\] {
@@ -23209,10 +24258,6 @@ function App() {
     max-width: var(--container-6xl);
   }
 
-  .max-w-\[10rem\] {
-    max-width: 10rem;
-  }
-
   .max-w-md {
     max-width: var(--container-md);
   }
@@ -23227,10 +24272,6 @@ function App() {
 
   .min-w-0 {
     min-width: 0;
-  }
-
-  .min-w-\[11rem\] {
-    min-width: 11rem;
   }
 
   .min-w-\[44px\] {
@@ -23289,8 +24330,16 @@ function App() {
     place-items: center;
   }
 
+  .items-baseline {
+    align-items: baseline;
+  }
+
   .items-center {
     align-items: center;
+  }
+
+  .items-end {
+    align-items: flex-end;
   }
 
   .items-start {
@@ -23311,6 +24360,10 @@ function App() {
 
   .justify-end {
     justify-content: flex-end;
+  }
+
+  .gap-0\.5 {
+    gap: calc(var(--spacing) * .5);
   }
 
   .gap-1 {
@@ -23451,6 +24504,11 @@ function App() {
 
   .rounded-xl {
     border-radius: var(--radius-xl);
+  }
+
+  .rounded-t-3xl {
+    border-top-left-radius: var(--radius-3xl);
+    border-top-right-radius: var(--radius-3xl);
   }
 
   .border {
@@ -23675,7 +24733,17 @@ function App() {
     }
   }
 
-  .bg-\[var\(--studio-surface-alt\)\], .bg-\[var\(--studio-surface-alt\)\]\/60 {
+  .bg-\[var\(--studio-surface-alt\)\], .bg-\[var\(--studio-surface-alt\)\]\/55 {
+    background-color: var(--studio-surface-alt);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-\[var\(--studio-surface-alt\)\]\/55 {
+      background-color: color-mix(in oklab, var(--studio-surface-alt) 55%, transparent);
+    }
+  }
+
+  .bg-\[var\(--studio-surface-alt\)\]\/60 {
     background-color: var(--studio-surface-alt);
   }
 
@@ -23738,6 +24806,16 @@ function App() {
   @supports (color: color-mix(in lab, red, red)) {
     .bg-black\/50 {
       background-color: color-mix(in oklab, var(--color-black) 50%, transparent);
+    }
+  }
+
+  .bg-black\/60 {
+    background-color: #0009;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-black\/60 {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
     }
   }
 
@@ -23848,6 +24926,10 @@ function App() {
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .p-0 {
+    padding: 0;
+  }
+
   .p-1 {
     padding: var(--spacing);
   }
@@ -23932,8 +25014,16 @@ function App() {
     padding-block: calc(var(--spacing) * 3);
   }
 
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
+  }
+
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
   }
 
   .py-6 {
@@ -24371,6 +25461,12 @@ function App() {
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
 
+  .backdrop-blur-\[2px\] {
+    --tw-backdrop-blur: blur(2px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
   .backdrop-blur-md {
     --tw-backdrop-blur: blur(var(--blur-md));
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
@@ -24605,8 +25701,8 @@ function App() {
       width: auto;
     }
 
-    .sm\:max-w-xs {
-      max-width: var(--container-xs);
+    .sm\:max-w-3xl {
+      max-width: var(--container-3xl);
     }
 
     .sm\:min-w-\[14rem\] {
@@ -24633,12 +25729,24 @@ function App() {
       justify-content: space-between;
     }
 
+    .sm\:gap-2 {
+      gap: calc(var(--spacing) * 2);
+    }
+
     .sm\:gap-4 {
       gap: calc(var(--spacing) * 4);
     }
 
     .sm\:gap-6 {
       gap: calc(var(--spacing) * 6);
+    }
+
+    .sm\:rounded-2xl {
+      border-radius: var(--radius-2xl);
+    }
+
+    .sm\:p-4 {
+      padding: calc(var(--spacing) * 4);
     }
 
     .sm\:p-5 {
@@ -24669,6 +25777,11 @@ function App() {
     .sm\:text-lg {
       font-size: var(--text-lg);
       line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
     }
   }
 
