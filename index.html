@@ -11719,13 +11719,34 @@ function isValidWavBytes(bytes) {
 	const declaredRiffSize = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(4, true);
 	return declaredRiffSize >= 36 && bytes.byteLength >= declaredRiffSize + 8;
 }
-function splitArrayBuffer(buffer, chunkSize = 16384) {
+function splitArrayBuffer(buffer, chunkSize = 49152) {
 	const safeSize = Math.max(1024, Math.floor(chunkSize));
 	const bytes = new Uint8Array(buffer);
 	if (bytes.byteLength === 0) return [];
 	const chunks = [];
 	for (let offset = 0; offset < bytes.byteLength; offset += safeSize) chunks.push(bytes.slice(offset, Math.min(bytes.byteLength, offset + safeSize)));
 	return chunks;
+}
+function computeTransferPercent(doneBytes, totalBytes) {
+	if (!Number.isFinite(totalBytes) || totalBytes <= 0) return 0;
+	if (!Number.isFinite(doneBytes) || doneBytes <= 0) return 0;
+	if (doneBytes >= totalBytes) return 100;
+	return Math.min(99, Math.max(0, Math.floor(doneBytes / totalBytes * 100)));
+}
+function formatShortDuration(seconds) {
+	if (!Number.isFinite(seconds) || seconds <= 0) return "00:00";
+	const total = Math.floor(seconds);
+	return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+function computeAcceptedMusicCount(existingCount, incomingCount, maxCount = 5) {
+	const safeExisting = Math.max(0, Math.floor(existingCount));
+	const safeIncoming = Math.max(0, Math.floor(incomingCount));
+	const remaining = Math.max(0, Math.max(1, Math.floor(maxCount)) - safeExisting);
+	const acceptedCount = Math.min(safeIncoming, remaining);
+	return {
+		acceptedCount,
+		rejectedCount: Math.max(0, safeIncoming - acceptedCount)
+	};
 }
 // src/utils/audioEngine.ts
 var SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
@@ -11790,10 +11811,17 @@ var AudioMixerGraph = class {
 	constructor(onPlaybackBlockedChange) {
 		this.ctx = null;
 		this.mixDest = null;
+		this.outboundDest = null;
 		this.nodes = /* @__PURE__ */ new Map();
 		this.sampleBuffer = /* @__PURE__ */ new Float32Array(1024);
 		this.selfMonitorEnabled = false;
 		this.playbackBlocked = false;
+		this.musicAudioEl = null;
+		this.musicSource = null;
+		this.musicMonitorGain = null;
+		this.musicSendGain = null;
+		this.musicMixGain = null;
+		this.musicVolume = .7;
 		this.onPlaybackBlockedChange = onPlaybackBlockedChange;
 	}
 	setPlaybackBlockedCallback(cb) {
@@ -11811,6 +11839,7 @@ var AudioMixerGraph = class {
 			if (!Ctx) return null;
 			this.ctx = new Ctx();
 			this.mixDest = this.ctx.createMediaStreamDestination();
+			this.outboundDest = this.ctx.createMediaStreamDestination();
 			this.ctx.onstatechange = () => {
 				if (this.ctx?.state === "running") {
 					if (!Array.from(this.nodes.values()).some((n) => !n.isSelf && n.audioEl && n.audioEl.paused)) this.setBlocked(false);
@@ -11879,6 +11908,10 @@ var AudioMixerGraph = class {
 		this.ensureContext();
 		return this.mixDest?.stream ?? null;
 	}
+	getHostBroadcastStream() {
+		this.ensureContext();
+		return this.outboundDest?.stream ?? null;
+	}
 	attachStream(clientKey, stream, isSelf, includeInMix, initialGain = 1) {
 		const ctx = this.ensureContext();
 		if (!ctx) return;
@@ -11922,6 +11955,13 @@ var AudioMixerGraph = class {
 			source.connect(mixGain);
 			mixGain.connect(this.mixDest);
 		}
+		let outboundGain = null;
+		if (isSelf && this.outboundDest) {
+			outboundGain = ctx.createGain();
+			outboundGain.gain.setValueAtTime(1, ctx.currentTime);
+			source.connect(outboundGain);
+			outboundGain.connect(this.outboundDest);
+		}
 		this.nodes.set(clientKey, {
 			clientKey,
 			isSelf,
@@ -11931,6 +11971,7 @@ var AudioMixerGraph = class {
 			selfMonitorGain,
 			analyserSinkGain,
 			mixGain,
+			outboundGain,
 			audioEl,
 			clipUntil: 0
 		});
@@ -11944,6 +11985,7 @@ var AudioMixerGraph = class {
 			node.selfMonitorGain?.disconnect();
 			node.analyserSinkGain?.disconnect();
 			node.mixGain?.disconnect();
+			node.outboundGain?.disconnect();
 		} catch {}
 		if (node.audioEl) try {
 			node.audioEl.pause();
@@ -12002,7 +12044,98 @@ var AudioMixerGraph = class {
 		node.clipUntil = metrics.clipUntil;
 		return metrics;
 	}
+	ensureMusicPipeline() {
+		const ctx = this.ensureContext();
+		if (!ctx || typeof document === "undefined") return null;
+		if (this.musicAudioEl && this.musicSource) return this.musicAudioEl;
+		const audioEl = document.createElement("audio");
+		audioEl.setAttribute("playsinline", "true");
+		audioEl.preload = "auto";
+		audioEl.muted = false;
+		audioEl.volume = 1;
+		audioEl.style.display = "none";
+		document.body.appendChild(audioEl);
+		const source = ctx.createMediaElementSource(audioEl);
+		const monitorGain = ctx.createGain();
+		const sendGain = ctx.createGain();
+		const mixGain = ctx.createGain();
+		monitorGain.gain.setValueAtTime(this.musicVolume, ctx.currentTime);
+		sendGain.gain.setValueAtTime(this.musicVolume, ctx.currentTime);
+		mixGain.gain.setValueAtTime(this.musicVolume, ctx.currentTime);
+		source.connect(monitorGain);
+		monitorGain.connect(ctx.destination);
+		if (this.outboundDest) {
+			source.connect(sendGain);
+			sendGain.connect(this.outboundDest);
+		}
+		if (this.mixDest) {
+			source.connect(mixGain);
+			mixGain.connect(this.mixDest);
+		}
+		this.musicAudioEl = audioEl;
+		this.musicSource = source;
+		this.musicMonitorGain = monitorGain;
+		this.musicSendGain = sendGain;
+		this.musicMixGain = mixGain;
+		return audioEl;
+	}
+	async playMusicTrack(url, startFromZero = false) {
+		this.unlockAudioSync();
+		const audioEl = this.ensureMusicPipeline();
+		if (!audioEl) return false;
+		if (audioEl.dataset.trackUrl !== url || !audioEl.getAttribute("src")) {
+			audioEl.dataset.trackUrl = url;
+			audioEl.src = url;
+			audioEl.currentTime = 0;
+		} else if (startFromZero) audioEl.currentTime = 0;
+		try {
+			await audioEl.play();
+			return true;
+		} catch {
+			return false;
+		}
+	}
+	pauseMusic() {
+		try {
+			this.musicAudioEl?.pause();
+		} catch {}
+	}
+	stopMusic(clearSource = false) {
+		const audioEl = this.musicAudioEl;
+		if (!audioEl) return;
+		try {
+			audioEl.pause();
+			audioEl.currentTime = 0;
+			if (clearSource) {
+				delete audioEl.dataset.trackUrl;
+				audioEl.removeAttribute("src");
+				audioEl.load();
+			}
+		} catch {}
+	}
+	seekMusic(seconds) {
+		const audioEl = this.musicAudioEl;
+		if (!audioEl || !Number.isFinite(seconds)) return;
+		try {
+			const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : seconds;
+			audioEl.currentTime = Math.max(0, Math.min(dur, seconds));
+		} catch {}
+	}
+	setMusicLoop(loop) {
+		const audioEl = this.ensureMusicPipeline();
+		if (audioEl) audioEl.loop = loop;
+	}
+	setMusicVolume(volume) {
+		const clamped = Math.max(0, Math.min(1, volume));
+		this.musicVolume = clamped;
+		if (!this.ctx) return;
+		const now = this.ctx.currentTime;
+		this.musicMonitorGain?.gain.setTargetAtTime(clamped, now, .015);
+		this.musicSendGain?.gain.setTargetAtTime(clamped, now, .015);
+		this.musicMixGain?.gain.setTargetAtTime(clamped, now, .015);
+	}
 	cleanupAll() {
+		this.stopMusic(true);
 		for (const key of Array.from(this.nodes.keys())) this.detachStream(key);
 		this.setBlocked(false);
 	}
@@ -16656,6 +16789,10 @@ var WavStreamRecorder = class {
 // src/utils/webrtcClient.ts
 var MAX_TRANSFER_BYTES = 262144e3;
 var MAX_TRANSFER_CHUNKS = 2e4;
+var TRANSFER_CHUNK_BYTES = 49152;
+var TRANSFER_WINDOW_SIZE = 16;
+var TRANSFER_MAX_BUFFERED_BYTES = 1048576;
+var TRANSFER_ACK_TIMEOUT_MS = 1e4;
 var RTC_CONFIG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] };
 function sanitizePeerToken(val) {
 	return (val || "u").replace(/[^a-zA-Z0-9_-]/g, "");
@@ -16682,6 +16819,7 @@ var StudioClient = class {
 		this.myMicStatus = "idle";
 		this.myIsMuted = false;
 		this.localStream = null;
+		this.broadcastStream = null;
 		this.mixStream = null;
 		this.participants = /* @__PURE__ */ new Map();
 		this.isLocked = false;
@@ -16710,6 +16848,15 @@ var StudioClient = class {
 		this.ackWaiters = /* @__PURE__ */ new Map();
 		this.outboundQueue = [];
 		this.outboundRunning = false;
+		this.outboundBatchTotalFiles = 0;
+		this.outboundBatchCompletedFiles = 0;
+		this.outboundBatchTotalBytes = 0;
+		this.outboundBatchCompletedBytes = 0;
+		this.sendingProgress = null;
+		this.receivingProgress = null;
+		this.clearSendingTimer = null;
+		this.clearReceivingTimer = null;
+		this.lastEmittedTransferSignature = "";
 		this.incomingTransfers = /* @__PURE__ */ new Map();
 		this.pendingTrackFallbacks = /* @__PURE__ */ new Map();
 		this.uploadedGuestsForActiveSession = /* @__PURE__ */ new Set();
@@ -16717,17 +16864,30 @@ var StudioClient = class {
 		this.callbacks = callbacks;
 	}
 	getOutgoingMediaStream() {
+		if (this.role === "host" && this.broadcastStream && this.broadcastStream.getAudioTracks().length > 0) return this.broadcastStream;
 		if (this.localStream && this.localStream.getAudioTracks().length > 0) return this.localStream;
 		return this.callbacks.getFallbackStream();
 	}
-	setLocalStream(stream) {
-		this.localStream = stream;
-		const newTrack = stream?.getAudioTracks()[0] ?? null;
+	setBroadcastStream(stream) {
+		this.broadcastStream = stream;
+		if (this.role !== "host") return;
+		const activeStream = this.getOutgoingMediaStream();
+		const newTrack = activeStream?.getAudioTracks()[0] ?? null;
 		for (const call of this.mediaConns.values()) {
 			const pc = call.peerConnection;
-			if (pc) this.replaceTrackOnPeerConnection(pc, newTrack, stream);
+			if (pc) this.replaceTrackOnPeerConnection(pc, newTrack, activeStream);
 		}
-		for (const ctx of this.nativePeers.values()) this.replaceTrackOnPeerConnection(ctx.pc, newTrack, stream);
+		for (const ctx of this.nativePeers.values()) this.replaceTrackOnPeerConnection(ctx.pc, newTrack, activeStream);
+	}
+	setLocalStream(stream) {
+		this.localStream = stream;
+		const activeStream = this.role === "host" && this.broadcastStream ? this.broadcastStream : stream;
+		const newTrack = activeStream?.getAudioTracks()[0] ?? null;
+		for (const call of this.mediaConns.values()) {
+			const pc = call.peerConnection;
+			if (pc) this.replaceTrackOnPeerConnection(pc, newTrack, activeStream);
+		}
+		for (const ctx of this.nativePeers.values()) this.replaceTrackOnPeerConnection(ctx.pc, newTrack, activeStream);
 		if (this.isRecording && this.activeSessionId && !this.localRecorder && stream) this.startLocalTrackRecording(this.activeSessionId);
 	}
 	replaceTrackOnPeerConnection(pc, newTrack, stream) {
@@ -17027,10 +17187,25 @@ var StudioClient = class {
 			clearTimeout(this.hostVerifyTimer);
 			this.hostVerifyTimer = null;
 		}
-		for (const resolver of this.ackWaiters.values()) resolver();
+		for (const resolver of this.ackWaiters.values()) resolver(false);
 		this.ackWaiters.clear();
 		this.outboundQueue = [];
 		this.outboundRunning = false;
+		this.outboundBatchTotalFiles = 0;
+		this.outboundBatchCompletedFiles = 0;
+		this.outboundBatchTotalBytes = 0;
+		this.outboundBatchCompletedBytes = 0;
+		if (this.clearSendingTimer) {
+			clearTimeout(this.clearSendingTimer);
+			this.clearSendingTimer = null;
+		}
+		if (this.clearReceivingTimer) {
+			clearTimeout(this.clearReceivingTimer);
+			this.clearReceivingTimer = null;
+		}
+		this.sendingProgress = null;
+		this.receivingProgress = null;
+		this.emitTransferProgress(true);
 		const connsToClose = Array.from(this.dataConns.values());
 		const callsToClose = Array.from(this.mediaConns.values());
 		const peerToDestroy = this.peer;
@@ -17561,10 +17736,11 @@ var StudioClient = class {
 				total: msg.totalChunks,
 				totalBytes: msg.totalBytes,
 				receivedCount: 0,
+				receivedBytes: 0,
 				chunks: new Array(msg.totalChunks)
 			});
 			if (this.role === "host") this.markFallbackTransferActive(msg.clientKey);
-			this.callbacks.onTransferProgress(`正在接收 ${safeFrom} 的無損 WAV 音檔 (0/${msg.totalChunks})`);
+			this.updateReceivingBatchProgress(safeFrom);
 			return;
 		}
 		if (msg.type === "FILE_CHUNK") {
@@ -17576,11 +17752,11 @@ var StudioClient = class {
 			const resolve = this.ackWaiters.get(key);
 			if (resolve) {
 				this.ackWaiters.delete(key);
-				resolve();
+				resolve(true);
 			}
 			return;
 		}
-		if (msg.type === "FILE_DONE") this.callbacks.onTransferProgress(null);
+		if (msg.type === "FILE_DONE") return;
 	}
 	getOrderedParticipants() {
 		return Array.from(this.participants.values()).sort((a, b) => {
@@ -17835,13 +18011,14 @@ var StudioClient = class {
 				participantName: myName,
 				autoDownload: true
 			});
-			if (this.role === "guest") this.enqueueOutboundTransfer(() => this.uploadBlobToPeer(this.hostClientKey, {
+			if (this.role === "guest") this.enqueueOutboundTransfer({
+				targetKey: this.hostClientKey,
 				filename,
 				fromName: myName,
 				kind: "local",
 				blob,
 				progressLabel: "正在回傳本地 WAV 音軌同步全場"
-			}));
+			});
 			else if (this.role === "host") {
 				const hostShareName = filename.replace(/_local\.(wav|webm)$/i, "_host.wav");
 				this.distributeTrackToGuests({
@@ -17946,31 +18123,141 @@ var StudioClient = class {
 		for (const rec of this.hostTrackRecorders.values()) rec.flushNow();
 		this.hostMixRecorder?.flushNow();
 	}
-	waitForChunkAck(transferId, index, timeoutMs = 4e3) {
+	emitTransferProgress(force = false) {
+		const sending = this.sendingProgress ?? void 0;
+		const receiving = this.receivingProgress ?? void 0;
+		const next = sending || receiving ? {
+			sending,
+			receiving
+		} : null;
+		const sig = next ? [sending ? `S:${sending.status}:${sending.percent}:${sending.currentFile}/${sending.totalFiles}:${sending.label}` : "", receiving ? `R:${receiving.status}:${receiving.percent}:${receiving.currentFile}/${receiving.totalFiles}:${receiving.label}` : ""].join("|") : "";
+		if (!force && sig === this.lastEmittedTransferSignature) return;
+		this.lastEmittedTransferSignature = sig;
+		this.callbacks.onTransferProgress(next);
+	}
+	setSendingProgress(next, autoClearMs) {
+		if (this.clearSendingTimer) {
+			clearTimeout(this.clearSendingTimer);
+			this.clearSendingTimer = null;
+		}
+		this.sendingProgress = next;
+		this.emitTransferProgress();
+		if (next && autoClearMs && autoClearMs > 0) this.clearSendingTimer = setTimeout(() => {
+			this.clearSendingTimer = null;
+			this.sendingProgress = null;
+			this.emitTransferProgress();
+		}, autoClearMs);
+	}
+	setReceivingProgress(next, autoClearMs) {
+		if (this.clearReceivingTimer) {
+			clearTimeout(this.clearReceivingTimer);
+			this.clearReceivingTimer = null;
+		}
+		this.receivingProgress = next;
+		this.emitTransferProgress();
+		if (next && autoClearMs && autoClearMs > 0) this.clearReceivingTimer = setTimeout(() => {
+			this.clearReceivingTimer = null;
+			this.receivingProgress = null;
+			this.emitTransferProgress();
+		}, autoClearMs);
+	}
+	updateReceivingBatchProgress(activeFromName) {
+		const active = Array.from(this.incomingTransfers.values());
+		if (active.length === 0) return;
+		let totalBytes = 0;
+		let receivedBytes = 0;
+		for (const tx of active) {
+			totalBytes += tx.totalBytes;
+			receivedBytes += tx.receivedBytes;
+		}
+		const percent = computeTransferPercent(receivedBytes, totalBytes);
+		this.setReceivingProgress({
+			label: `正在接收 ${activeFromName} 的無損 WAV 音檔`,
+			percent,
+			currentFile: 1,
+			totalFiles: active.length,
+			status: "transferring"
+		});
+	}
+	waitForChunkAck(transferId, index, timeoutMs = TRANSFER_ACK_TIMEOUT_MS) {
 		const key = `${transferId}_${index}`;
 		return new Promise((resolve) => {
 			const timer = setTimeout(() => {
 				this.ackWaiters.delete(key);
 				resolve(false);
 			}, timeoutMs);
-			this.ackWaiters.set(key, () => {
+			this.ackWaiters.set(key, (ok) => {
 				clearTimeout(timer);
-				resolve(true);
+				resolve(ok);
 			});
 		});
 	}
+	clearTransferAckWaiters(transferId) {
+		const prefix = `${transferId}_`;
+		for (const [key, resolver] of Array.from(this.ackWaiters.entries())) if (key.startsWith(prefix)) {
+			this.ackWaiters.delete(key);
+			resolver(false);
+		}
+	}
+	async waitForDataChannelDrain(targetKey) {
+		const dc = this.dataConns.get(targetKey)?.dataChannel;
+		if (!dc || dc.readyState !== "open" || dc.bufferedAmount <= TRANSFER_MAX_BUFFERED_BYTES) return;
+		await new Promise((resolve) => {
+			let settled = false;
+			const finish = () => {
+				if (settled) return;
+				settled = true;
+				dc.removeEventListener("bufferedamountlow", finish);
+				clearTimeout(timer);
+				resolve();
+			};
+			const timer = setTimeout(finish, 40);
+			try {
+				dc.bufferedAmountLowThreshold = TRANSFER_MAX_BUFFERED_BYTES / 2;
+				dc.addEventListener("bufferedamountlow", finish, { once: true });
+			} catch {}
+		});
+	}
 	enqueueOutboundTransfer(task) {
+		if (!this.outboundRunning && this.outboundQueue.length === 0) {
+			this.outboundBatchTotalFiles = 0;
+			this.outboundBatchCompletedFiles = 0;
+			this.outboundBatchTotalBytes = 0;
+			this.outboundBatchCompletedBytes = 0;
+		}
 		this.outboundQueue.push(task);
+		this.outboundBatchTotalFiles += 1;
+		this.outboundBatchTotalBytes += Math.max(0, task.blob.size);
 		if (!this.outboundRunning) this.drainOutboundQueue();
 	}
 	async drainOutboundQueue() {
 		if (this.outboundRunning) return;
 		this.outboundRunning = true;
+		let hadError = false;
 		try {
 			while (this.outboundQueue.length > 0 && this.joined) {
 				const next = this.outboundQueue.shift();
-				if (next) await next();
+				if (next) {
+					if (!await this.uploadBlobToPeer(next)) hadError = true;
+					this.outboundBatchCompletedFiles += 1;
+					this.outboundBatchCompletedBytes += Math.max(0, next.blob.size);
+				}
 			}
+			if (!this.joined) this.setSendingProgress(null);
+			else if (hadError) this.setSendingProgress({
+				label: "部分音訊片段同步逾時，已保留本機檔案",
+				percent: 100,
+				currentFile: this.outboundBatchCompletedFiles,
+				totalFiles: Math.max(1, this.outboundBatchTotalFiles),
+				status: "error"
+			}, 4e3);
+			else if (this.outboundBatchTotalFiles > 0) this.setSendingProgress({
+				label: "已完成無損 WAV 音軌同步",
+				percent: 100,
+				currentFile: this.outboundBatchTotalFiles,
+				totalFiles: this.outboundBatchTotalFiles,
+				status: "done"
+			}, 2400);
 		} finally {
 			this.outboundRunning = false;
 		}
@@ -17981,62 +18268,106 @@ var StudioClient = class {
 			if (p.clientKey === this.clientKey || p.clientKey === params.excludeKey) continue;
 			const targetKey = p.clientKey;
 			const targetName = p.name || "參與者";
-			this.enqueueOutboundTransfer(() => this.uploadBlobToPeer(targetKey, {
+			this.enqueueOutboundTransfer({
+				targetKey,
 				filename: params.filename,
 				fromName: params.fromName,
 				kind: params.kind,
 				blob: params.blob,
 				progressLabel: `正在分發「${params.fromName}」WAV 給 ${targetName}`
-			}));
+			});
 		}
 	}
-	async uploadBlobToPeer(targetKey, params) {
-		if (!this.joined || !targetKey) return;
-		if (targetKey !== this.hostClientKey && !this.participants.has(targetKey)) return;
-		const buffer = await params.blob.arrayBuffer();
-		if (!isValidWavBytes(new Uint8Array(buffer))) return;
-		const chunks = splitArrayBuffer(buffer, 16384);
+	async uploadBlobToPeer(task) {
+		const { targetKey } = task;
+		if (!this.joined || !targetKey) return true;
+		if (targetKey !== this.hostClientKey && !this.participants.has(targetKey)) return true;
+		const buffer = await task.blob.arrayBuffer();
+		if (!isValidWavBytes(new Uint8Array(buffer))) return true;
+		const chunks = splitArrayBuffer(buffer, TRANSFER_CHUNK_BYTES);
 		const total = chunks.length;
-		if (total === 0) return;
+		if (total === 0) return true;
 		const transferId = `tx_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+		const currentFileNumber = this.outboundBatchCompletedFiles + 1;
+		const emitSendPct = (fileBytesAcked) => {
+			const doneTotal = this.outboundBatchCompletedBytes + fileBytesAcked;
+			const totalBytes = Math.max(this.outboundBatchTotalBytes, this.outboundBatchCompletedBytes + buffer.byteLength);
+			this.setSendingProgress({
+				label: task.progressLabel,
+				percent: computeTransferPercent(doneTotal, totalBytes),
+				currentFile: currentFileNumber,
+				totalFiles: Math.max(currentFileNumber, this.outboundBatchTotalFiles),
+				status: "transferring"
+			});
+		};
+		emitSendPct(0);
 		this.sendToPeer(targetKey, {
 			type: "FILE_INIT",
 			senderPeerId: this.myPeerId,
 			clientKey: this.clientKey,
 			roomKey: this.roomKey,
 			transferId,
-			fromName: params.fromName,
-			filename: params.filename,
+			fromName: task.fromName,
+			filename: task.filename,
 			mime: "audio/wav",
-			kind: params.kind,
+			kind: task.kind,
 			totalChunks: total,
 			totalBytes: buffer.byteLength
 		});
-		for (let i = 0; i < total; i++) {
-			if (!this.joined) break;
-			this.callbacks.onTransferProgress(`${params.progressLabel} (${i + 1}/${total})`);
-			let acked = false;
-			for (let attempt = 0; attempt < 3 && !acked; attempt++) {
-				const waitPromise = this.waitForChunkAck(transferId, i, 3500);
+		const inFlight = /* @__PURE__ */ new Map();
+		let nextToSend = 0;
+		let baseIndex = 0;
+		let fileBytesAcked = 0;
+		const sendChunkWithRetry = async (index) => {
+			for (let attempt = 0; attempt < 3; attempt++) {
+				if (!this.joined) return false;
+				if (attempt > 0) {
+					await this.waitForDataChannelDrain(targetKey);
+					if (!this.joined) return false;
+				}
+				const waitPromise = this.waitForChunkAck(transferId, index, TRANSFER_ACK_TIMEOUT_MS);
 				this.sendToPeer(targetKey, {
 					type: "FILE_CHUNK",
 					senderPeerId: this.myPeerId,
 					clientKey: this.clientKey,
 					roomKey: this.roomKey,
 					transferId,
-					index: i,
-					data: chunks[i]
+					index,
+					data: chunks[index]
 				});
-				acked = await waitPromise;
+				if (await waitPromise) {
+					fileBytesAcked += chunks[index].byteLength;
+					emitSendPct(fileBytesAcked);
+					return true;
+				}
 			}
-			if (!acked) {
-				this.callbacks.onTransferProgress("部分音訊片段同步逾時，已保留本機檔案");
-				setTimeout(() => this.callbacks.onTransferProgress(null), 4e3);
-				return;
+			return false;
+		};
+		while (baseIndex < total) {
+			if (!this.joined) {
+				this.clearTransferAckWaiters(transferId);
+				return false;
+			}
+			while (nextToSend < total && inFlight.size < TRANSFER_WINDOW_SIZE) {
+				await this.waitForDataChannelDrain(targetKey);
+				if (!this.joined) {
+					this.clearTransferAckWaiters(transferId);
+					return false;
+				}
+				const idx = nextToSend++;
+				inFlight.set(idx, sendChunkWithRetry(idx));
+			}
+			const oldest = inFlight.get(baseIndex);
+			if (!oldest) break;
+			const ok = await oldest;
+			inFlight.delete(baseIndex);
+			baseIndex += 1;
+			if (!ok) {
+				this.clearTransferAckWaiters(transferId);
+				return false;
 			}
 		}
-		this.callbacks.onTransferProgress("已完成無損 WAV 音軌同步");
-		setTimeout(() => this.callbacks.onTransferProgress(null), 2e3);
+		return true;
 	}
 	handleIncomingFileChunk(msg) {
 		const entry = this.incomingTransfers.get(msg.transferId);
@@ -18046,6 +18377,7 @@ var StudioClient = class {
 		if (!entry.chunks[msg.index]) {
 			entry.chunks[msg.index] = bytes;
 			entry.receivedCount += 1;
+			entry.receivedBytes += bytes.byteLength;
 		}
 		if (this.role === "host") this.markFallbackTransferActive(entry.fromKey);
 		this.sendToPeer(entry.fromKey, {
@@ -18056,7 +18388,10 @@ var StudioClient = class {
 			transferId: msg.transferId,
 			index: msg.index
 		});
-		this.callbacks.onTransferProgress(`正在接收 ${entry.fromName} 的無損 WAV 音檔 (${entry.receivedCount}/${entry.total})`);
+		if (entry.receivedCount < entry.total) {
+			this.updateReceivingBatchProgress(entry.fromName);
+			return;
+		}
 		if (entry.receivedCount === entry.total) {
 			const merged = new Uint8Array(entry.totalBytes);
 			let offset = 0;
@@ -18085,7 +18420,16 @@ var StudioClient = class {
 					this.uploadedGuestsForActiveSession.add(entry.fromKey);
 					this.discardFallbackTrack(entry.fromKey);
 				}
-				this.callbacks.onTransferProgress(null);
+				if (this.incomingTransfers.size > 0) {
+					const nextEntry = this.incomingTransfers.values().next().value;
+					if (nextEntry) this.updateReceivingBatchProgress(nextEntry.fromName);
+				} else this.setReceivingProgress({
+					label: `已接收 ${entry.fromName} 的無損 WAV 音檔`,
+					percent: 100,
+					currentFile: 1,
+					totalFiles: 1,
+					status: "done"
+				}, 2200);
 				const mergedBlob = new Blob([merged.slice().buffer], { type: "audio/wav" });
 				this.callbacks.onFileSaved({
 					filename: entry.filename,
@@ -18102,11 +18446,14 @@ var StudioClient = class {
 					excludeKey: entry.fromKey
 				});
 			} else {
-				if (this.role === "host") {
-					this.flushFallbackTrack(entry.fromKey);
-					this.callbacks.onTransferProgress("原音檔校驗失敗，已改用側錄分軌保存");
-				} else this.callbacks.onTransferProgress("接收音檔校驗失敗");
-				setTimeout(() => this.callbacks.onTransferProgress(null), 4e3);
+				if (this.role === "host") this.flushFallbackTrack(entry.fromKey);
+				this.setReceivingProgress({
+					label: this.role === "host" ? "原音檔校驗失敗，已改用側錄分軌保存" : "接收音檔校驗失敗",
+					percent: 100,
+					currentFile: 1,
+					totalFiles: 1,
+					status: "error"
+				}, 4e3);
 			}
 		}
 	}
@@ -18213,6 +18560,26 @@ var ChevronUp = createLucideIcon("chevron-up", [["path", {
 	d: "m18 15-6-6-6 6",
 	key: "153udz"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CloudDownload = createLucideIcon("cloud-download", [
+	["path", {
+		d: "M12 13v8l-4-4",
+		key: "1f5nwf"
+	}],
+	["path", {
+		d: "m12 21 4-4",
+		key: "1lfcce"
+	}],
+	["path", {
+		d: "M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284",
+		key: "ui1hmy"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -18656,6 +19023,30 @@ var Music2 = createLucideIcon("music-2", [["circle", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Music = createLucideIcon("music", [
+	["path", {
+		d: "M9 18V5l12-2v13",
+		key: "1jmyc2"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "18",
+		r: "3",
+		key: "fqmcym"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "16",
+		r: "3",
+		key: "1hluhg"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Palette = createLucideIcon("palette", [
 	["path", {
 		d: "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z",
@@ -18690,6 +19081,37 @@ var Palette = createLucideIcon("palette", [
 		key: "fotxhn"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Pause = createLucideIcon("pause", [["rect", {
+	x: "14",
+	y: "3",
+	width: "5",
+	height: "18",
+	rx: "1",
+	key: "kaeet6"
+}], ["rect", {
+	x: "5",
+	y: "3",
+	width: "5",
+	height: "18",
+	rx: "1",
+	key: "1wsw3u"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Play = createLucideIcon("play", [["path", {
+	d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
+	key: "10ikf1"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -18742,6 +19164,30 @@ var RefreshCw = createLucideIcon("refresh-cw", [
 	["path", {
 		d: "M8 16H3v5",
 		key: "1cv678"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Repeat = createLucideIcon("repeat", [
+	["path", {
+		d: "m17 2 4 4-4 4",
+		key: "nntrym"
+	}],
+	["path", {
+		d: "M3 11v-1a4 4 0 0 1 4-4h14",
+		key: "84bu3i"
+	}],
+	["path", {
+		d: "m7 22-4-4 4-4",
+		key: "1wqhfi"
+	}],
+	["path", {
+		d: "M21 13v1a4 4 0 0 1-4 4H3",
+		key: "1rx37r"
 	}]
 ]);
 /**
@@ -18811,6 +19257,20 @@ var Sparkles = createLucideIcon("sparkles", [
 		key: "6kqj1y"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Square = createLucideIcon("square", [["rect", {
+	width: "18",
+	height: "18",
+	x: "3",
+	y: "3",
+	rx: "2",
+	key: "afitv7"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -18903,6 +19363,26 @@ var TriangleAlert = createLucideIcon("triangle-alert", [
 	["path", {
 		d: "M12 17h.01",
 		key: "p32p05"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Upload = createLucideIcon("upload", [
+	["path", {
+		d: "M12 3v12",
+		key: "1x0j5s"
+	}],
+	["path", {
+		d: "m17 8-5-5-5 5",
+		key: "7q97r8"
+	}],
+	["path", {
+		d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+		key: "ih7n3h"
 	}]
 ]);
 /**
@@ -20065,6 +20545,298 @@ function ChannelStrip({ participant, isSelf, viewerRole, hasAudioStream, remoteT
 		]
 	});
 }
+// src/components/HostMusicPlayer.tsx
+function HostMusicPlayer({ mixer, tracks, activeTrackId, isPlaying, isLooping, musicVolume, isRecording, onAddFiles, onUpdateTrackDuration, onRemoveTrack, onSelectAndPlay, onTogglePlayPause, onStop, onToggleLoop, onChangeVolume }) {
+	const fileInputRef = (0, import_react.useRef)(null);
+	const [notice, setNotice] = (0, import_react.useState)(null);
+	const [currentTimeSec, setCurrentTimeSec] = (0, import_react.useState)(0);
+	const [durationSec, setDurationSec] = (0, import_react.useState)(0);
+	const activeTrack = tracks.find((t) => t.id === activeTrackId) || null;
+	(0, import_react.useEffect)(() => {
+		const audioEl = mixer.ensureMusicPipeline();
+		if (!audioEl) return;
+		const syncProgress = () => {
+			setCurrentTimeSec(Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : 0);
+			const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+			setDurationSec(dur);
+			if (dur > 0 && activeTrackId) onUpdateTrackDuration(activeTrackId, dur);
+		};
+		const handleEnded = () => {
+			if (!audioEl.loop) setCurrentTimeSec(0);
+		};
+		const handleError = () => {
+			setNotice("此音檔格式不受目前瀏覽器支援，無法播放。");
+		};
+		syncProgress();
+		audioEl.addEventListener("timeupdate", syncProgress);
+		audioEl.addEventListener("loadedmetadata", syncProgress);
+		audioEl.addEventListener("ended", handleEnded);
+		audioEl.addEventListener("error", handleError);
+		return () => {
+			audioEl.removeEventListener("timeupdate", syncProgress);
+			audioEl.removeEventListener("loadedmetadata", syncProgress);
+			audioEl.removeEventListener("ended", handleEnded);
+			audioEl.removeEventListener("error", handleError);
+		};
+	}, [
+		activeTrackId,
+		mixer,
+		onUpdateTrackDuration
+	]);
+	const handleFileChange = (e) => {
+		const list = e.target.files;
+		if (!list || list.length === 0) return;
+		const incoming = Array.from(list);
+		e.target.value = "";
+		const { acceptedCount, rejectedCount } = computeAcceptedMusicCount(tracks.length, incoming.length, 5);
+		if (acceptedCount === 0) {
+			setNotice(`最多只能上傳 5 個音檔，請先刪除現有音檔後再上傳。`);
+			return;
+		}
+		if (rejectedCount > 0) setNotice(`最多支援 5 個音檔，已匯入前 ${acceptedCount} 個檔案，其餘 ${rejectedCount} 個未加入。`);
+		else setNotice(null);
+		onAddFiles(incoming.slice(0, acceptedCount));
+	};
+	const handlePickFiles = () => {
+		if (tracks.length >= 5) {
+			setNotice(`最多只能上傳 5 個音檔，請先刪除不需要的音檔。`);
+			return;
+		}
+		fileInputRef.current?.click();
+	};
+	const clampedVol = Math.max(0, Math.min(1, musicVolume));
+	const effectiveDuration = durationSec > 0 ? durationSec : activeTrack?.durationSec || 0;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"aria-label": "主持人音樂播放台",
+		className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-5 shadow-sm",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col justify-between gap-3 sm:flex-row sm:items-center",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Music, {
+								className: "h-4 w-4 text-[var(--studio-accent)]",
+								"aria-hidden": "true"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "text-sm font-bold text-[var(--studio-text)]",
+								children: "主持人音樂播放台"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-mono text-xs font-semibold text-[var(--studio-text-muted)]",
+								style: { fontVariantNumeric: "tabular-nums" },
+								children: [
+									tracks.length,
+									"/",
+									5,
+									" 首"
+								]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs leading-relaxed text-[var(--studio-text-muted)]",
+						children: isRecording ? "錄音中可直接播放音檔：您與所有參與者皆會即時聽到，並同步混入全體混音 WAV。" : "最多支援上傳 5 個音檔（MP3 / WAV / M4A 等）；播放時雙方都能聽到，錄音時會同步混入主軌。"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 shrink-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						ref: fileInputRef,
+						type: "file",
+						multiple: true,
+						accept: "audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.webm",
+						onChange: handleFileChange,
+						className: "hidden",
+						"aria-label": "上傳音樂檔案"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: handlePickFiles,
+						disabled: tracks.length >= 5,
+						className: "inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-4 py-2 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, {
+							className: "h-4 w-4 text-[var(--studio-accent)]",
+							"aria-hidden": "true"
+						}), tracks.length >= 5 ? "已達 5 首上限" : "上傳音樂檔"]
+					})]
+				})]
+			}),
+			notice && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				role: "status",
+				className: "mt-3 flex items-center justify-between gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-800 dark:text-amber-200",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: notice }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setNotice(null),
+					className: "shrink-0 text-xs font-semibold underline cursor-pointer",
+					children: "知道了"
+				})]
+			}),
+			tracks.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-4 space-y-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)]/70 p-3.5 space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										if (activeTrack) onTogglePlayPause();
+										else if (tracks[0]) onSelectAndPlay(tracks[0]);
+									},
+									"aria-label": isPlaying ? "暫停音樂" : "播放音樂",
+									className: "inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--studio-accent)] px-4 py-2 text-xs font-bold text-[var(--studio-accent-text)] transition-colors hover:bg-[var(--studio-accent-hover)] cursor-pointer",
+									children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, {
+										className: "h-4 w-4",
+										"aria-hidden": "true"
+									}), "暫停"] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, {
+										className: "h-4 w-4",
+										"aria-hidden": "true"
+									}), activeTrack ? "繼續播放" : "播放第一首"] })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: onStop,
+									disabled: !activeTrack,
+									"aria-label": "停止播放",
+									className: "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface)] text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, {
+										className: "h-3.5 w-3.5",
+										"aria-hidden": "true"
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: onToggleLoop,
+									"aria-pressed": isLooping,
+									className: `inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${isLooping ? "border-[var(--studio-accent)] bg-[var(--studio-accent)]/15 text-[var(--studio-text)]" : "border-[var(--studio-border)] bg-[var(--studio-surface)] text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, {
+										className: "h-3.5 w-3.5",
+										"aria-hidden": "true"
+									}), "單曲循環"]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 min-w-[11rem]",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
+									className: "h-4 w-4 shrink-0 text-[var(--studio-accent)]",
+									"aria-hidden": "true"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs text-[var(--studio-text-muted)] whitespace-nowrap",
+									children: "音樂音量"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "range",
+									min: 0,
+									max: 1,
+									step: .02,
+									value: clampedVol,
+									"aria-label": "調整音樂播放音量",
+									onChange: (e) => onChangeVolume(parseFloat(e.target.value)),
+									className: "studio-fader w-24 sm:w-28"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "w-10 text-right font-mono text-xs font-semibold text-[var(--studio-text)]",
+									style: { fontVariantNumeric: "tabular-nums" },
+									children: [Math.round(clampedVol * 100), "%"]
+								})
+							]
+						})]
+					}), activeTrack && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-3",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "max-w-[10rem] truncate text-xs font-semibold text-[var(--studio-text)] sm:max-w-xs",
+								children: activeTrack.name
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "range",
+								min: 0,
+								max: effectiveDuration > 0 ? effectiveDuration : 100,
+								step: .5,
+								value: effectiveDuration > 0 ? Math.min(currentTimeSec, effectiveDuration) : 0,
+								"aria-label": "拖曳音樂播放進度",
+								onChange: (e) => {
+									const sec = parseFloat(e.target.value);
+									setCurrentTimeSec(sec);
+									mixer.seekMusic(sec);
+								},
+								className: "studio-fader min-w-0 flex-1"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "shrink-0 font-mono text-xs text-[var(--studio-text-muted)]",
+								style: { fontVariantNumeric: "tabular-nums" },
+								children: [
+									formatShortDuration(currentTimeSec),
+									" / ",
+									formatShortDuration(effectiveDuration)
+								]
+							})
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+					className: "space-y-2",
+					children: tracks.map((track, idx) => {
+						const isCurrent = track.id === activeTrackId;
+						const isTrackPlaying = isCurrent && isPlaying;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+							className: `flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${isCurrent ? "border-[var(--studio-accent)] bg-[var(--studio-surface-alt)]" : "border-[var(--studio-border)] bg-[var(--studio-bg)]/50"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex min-w-0 flex-1 items-center gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "w-5 shrink-0 text-center font-mono text-xs font-bold text-[var(--studio-text-muted)]",
+									style: { fontVariantNumeric: "tabular-nums" },
+									children: idx + 1
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0 flex-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "truncate text-xs font-semibold text-[var(--studio-text)]",
+										children: track.name
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "mt-0.5 text-[11px] text-[var(--studio-text-muted)]",
+										children: [formatBytes(track.sizeBytes), track.durationSec > 0 ? ` · ${formatShortDuration(track.durationSec)}` : ""]
+									})]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5 shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										if (isCurrent) onTogglePlayPause();
+										else onSelectAndPlay(track);
+									},
+									"aria-label": isTrackPlaying ? `暫停 ${track.name}` : `播放 ${track.name}`,
+									className: `inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border transition-colors cursor-pointer ${isTrackPlaying ? "border-[var(--studio-accent)] bg-[var(--studio-accent)] text-[var(--studio-accent-text)]" : "border-[var(--studio-border)] bg-[var(--studio-surface)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
+									children: isTrackPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, {
+										className: "h-4 w-4",
+										"aria-hidden": "true"
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, {
+										className: "h-4 w-4",
+										"aria-hidden": "true"
+									})
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => onRemoveTrack(track.id),
+									"aria-label": `移除 ${track.name}`,
+									className: "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface)] text-red-600 dark:text-red-400 transition-colors hover:border-red-500/50 hover:bg-red-500/10 cursor-pointer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {
+										className: "h-4 w-4",
+										"aria-hidden": "true"
+									})
+								})]
+							})]
+						}, track.id);
+					})
+				})]
+			})
+		]
+	});
+}
 // src/components/MetallicRecordButton.tsx
 function MetallicRecordButton({ isRecording, disabled = false, onToggle }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -20087,7 +20859,7 @@ function MetallicRecordButton({ isRecording, disabled = false, onToggle }) {
 	});
 }
 // src/components/StudioWorkspace.tsx
-function StudioWorkspace({ roomId, role, clientKey, participants, recording, securityPolicy, pendingGuests, remoteStreamKeys, remoteTelemetries, gains, micStatus, micLabel, micError, audioPlaybackBlocked, devices, selectedDeviceId, isMuted, transferLabel, mixer, onToggleRecording, onRenameSelf, onChangeGain, onToggleMute, onKickGuest, onToggleRoomLock, onToggleRequireApproval, onApprovePendingGuest, onRejectPendingGuest, onSelectDevice, onRetryMic, onUnlockAudioAndMic, onUseFallback }) {
+function StudioWorkspace({ roomId, role, clientKey, participants, recording, securityPolicy, pendingGuests, remoteStreamKeys, remoteTelemetries, gains, micStatus, micLabel, micError, audioPlaybackBlocked, devices, selectedDeviceId, isMuted, transferProgress, mixer, onToggleRecording, onRenameSelf, onChangeGain, onToggleMute, onKickGuest, onToggleRoomLock, onToggleRequireApproval, onApprovePendingGuest, onRejectPendingGuest, onSelectDevice, onRetryMic, onUnlockAudioAndMic, onUseFallback, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume }) {
 	const [elapsedMs, setElapsedMs] = (0, import_react.useState)(0);
 	const [copiedInvite, setCopiedInvite] = (0, import_react.useState)(false);
 	const inviteInfo = buildRoomInviteText(roomId, typeof window !== "undefined" ? window.location.href : "");
@@ -20222,12 +20994,51 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 							}), securityPolicy.requireApproval ? "等候室審核：開啟" : "等候室審核：關閉"]
 						})]
 					}),
-					transferLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-4 flex items-center gap-2.5 rounded-xl border border-[var(--studio-accent)]/35 bg-[var(--studio-surface-alt)] px-4 py-3 text-xs font-medium text-[var(--studio-text)]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, {
-							className: "h-4 w-4 shrink-0 text-[var(--studio-accent)]",
-							"aria-hidden": "true"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: transferLabel })]
+					transferProgress && (transferProgress.sending || transferProgress.receiving) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-live": "polite",
+						className: "mt-4 space-y-2.5 rounded-xl border border-[var(--studio-accent)]/35 bg-[var(--studio-surface-alt)] px-4 py-3",
+						children: [transferProgress.sending ? {
+							kind: "send",
+							task: transferProgress.sending
+						} : null, transferProgress.receiving ? {
+							kind: "recv",
+							task: transferProgress.receiving
+						} : null].filter(Boolean).map(({ kind, task }) => {
+							const barColor = task.status === "done" ? "bg-emerald-500" : task.status === "error" ? "bg-red-500" : "bg-[var(--studio-accent)]";
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex min-w-0 flex-1 items-center gap-2",
+										children: [kind === "send" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudUpload, {
+											className: "h-4 w-4 shrink-0 text-[var(--studio-accent)]",
+											"aria-hidden": "true"
+										}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudDownload, {
+											className: "h-4 w-4 shrink-0 text-[var(--studio-accent)]",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "truncate text-xs font-medium text-[var(--studio-text)]",
+											children: [task.label, task.totalFiles > 1 ? `（第 ${task.currentFile}/${task.totalFiles} 軌）` : ""]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "w-12 shrink-0 text-right font-mono text-xs font-bold text-[var(--studio-text)]",
+										style: { fontVariantNumeric: "tabular-nums" },
+										children: [task.percent, "%"]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "h-1.5 w-full overflow-hidden rounded-full bg-[var(--studio-border)]",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										role: "progressbar",
+										"aria-valuemin": 0,
+										"aria-valuemax": 100,
+										"aria-valuenow": task.percent,
+										className: `h-full rounded-full transition-[width] duration-150 ease-out ${barColor}`,
+										style: { width: `${task.percent}%` }
+									})
+								})]
+							}, kind);
+						})
 					})
 				]
 			}),
@@ -20322,6 +21133,23 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 						}, p.clientKey);
 					})
 				})]
+			}),
+			role === "host" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HostMusicPlayer, {
+				mixer,
+				tracks: musicTracks,
+				activeTrackId: activeMusicId,
+				isPlaying: musicPlaying,
+				isLooping: musicLoop,
+				musicVolume,
+				isRecording: recording.isRecording,
+				onAddFiles: onAddMusicFiles,
+				onUpdateTrackDuration: onUpdateMusicDuration,
+				onRemoveTrack: onRemoveMusicTrack,
+				onSelectAndPlay: onSelectAndPlayMusic,
+				onTogglePlayPause: onToggleMusicPlayPause,
+				onStop: onStopMusic,
+				onToggleLoop: onToggleMusicLoop,
+				onChangeVolume: onChangeMusicVolume
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 				className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-4 sm:p-5",
@@ -20958,11 +21786,20 @@ function App() {
 	const [gains, setGains] = (0, import_react.useState)({});
 	const [files, setFiles] = (0, import_react.useState)([]);
 	const [rescueSessions, setRescueSessions] = (0, import_react.useState)([]);
-	const [transferLabel, setTransferLabel] = (0, import_react.useState)(null);
+	const [transferProgress, setTransferProgress] = (0, import_react.useState)(null);
+	const [musicTracks, setMusicTracks] = (0, import_react.useState)([]);
+	const [activeMusicId, setActiveMusicId] = (0, import_react.useState)(null);
+	const [musicPlaying, setMusicPlaying] = (0, import_react.useState)(false);
+	const [musicLoop, setMusicLoop] = (0, import_react.useState)(false);
+	const [musicVolume, setMusicVolume] = (0, import_react.useState)(.7);
 	const localStreamRef = (0, import_react.useRef)(null);
+	const musicTracksRef = (0, import_react.useRef)([]);
 	const roleRef = (0, import_react.useRef)(null);
 	const gainsRef = (0, import_react.useRef)({});
 	const wakeLockRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		musicTracksRef.current = musicTracks;
+	}, [musicTracks]);
 	(0, import_react.useEffect)(() => {
 		roleRef.current = role;
 	}, [role]);
@@ -21026,6 +21863,7 @@ function App() {
 			mixer.updateMixInclusion(data.role === "host");
 			const mixStream = mixer.getMixStream();
 			studioClient.setMixStream(mixStream);
+			studioClient.setBroadcastStream(data.role === "host" ? mixer.getHostBroadcastStream() : null);
 		},
 		onRoomError: (_code, message) => {
 			setWaitingApprovalMessage(null);
@@ -21090,8 +21928,8 @@ function App() {
 		onFileSaved: (info) => {
 			addRecordedFile(info);
 		},
-		onTransferProgress: (label) => {
-			setTransferLabel(label);
+		onTransferProgress: (state) => {
+			setTransferProgress(state);
 		}
 	}), [
 		addRecordedFile,
@@ -21110,6 +21948,7 @@ function App() {
 			mixer.attachStream(clientKey, result.stream, true, roleRef.current === "host", gainsRef.current[clientKey] ?? 0);
 			studioClient.setLocalStream(result.stream);
 			studioClient.setMixStream(mixer.getMixStream());
+			if (roleRef.current === "host") studioClient.setBroadcastStream(mixer.getHostBroadcastStream());
 			setMicStatus("active");
 			setMicLabel(result.deviceLabel);
 			setSelectedDeviceId(result.deviceId);
@@ -21144,6 +21983,7 @@ function App() {
 		mixer.attachStream(clientKey, fallback, true, roleRef.current === "host", 0);
 		studioClient.setLocalStream(fallback);
 		studioClient.setMixStream(mixer.getMixStream());
+		if (roleRef.current === "host") studioClient.setBroadcastStream(mixer.getHostBroadcastStream());
 		setMicStatus("fallback");
 		setMicLabel("無麥克風旁聽模式");
 		setMicError(null);
@@ -21177,6 +22017,7 @@ function App() {
 			studioClient.disconnect();
 			mixer.cleanupAll();
 			stopMediaStream(localStreamRef.current);
+			for (const t of musicTracksRef.current) URL.revokeObjectURL(t.url);
 		};
 	}, []);
 	const inRoom = Boolean(role && roomId);
@@ -21297,6 +22138,8 @@ function App() {
 	const handleLeaveRoom = () => {
 		studioClient.disconnect();
 		mixer.cleanupAll();
+		setMusicPlaying(false);
+		setActiveMusicId(null);
 		if (localStreamRef.current) mixer.attachStream(clientKey, localStreamRef.current, true, false, gains[clientKey] ?? 0);
 		setRole(null);
 		setRoomId("");
@@ -21315,6 +22158,89 @@ function App() {
 		});
 		setActiveSection("lobby");
 	};
+	(0, import_react.useEffect)(() => {
+		const audioEl = mixer.ensureMusicPipeline();
+		if (!audioEl) return;
+		const onPlay = () => setMusicPlaying(true);
+		const onPause = () => setMusicPlaying(false);
+		const onEnded = () => {
+			if (!audioEl.loop) setMusicPlaying(false);
+		};
+		audioEl.addEventListener("play", onPlay);
+		audioEl.addEventListener("pause", onPause);
+		audioEl.addEventListener("ended", onEnded);
+		return () => {
+			audioEl.removeEventListener("play", onPlay);
+			audioEl.removeEventListener("pause", onPause);
+			audioEl.removeEventListener("ended", onEnded);
+		};
+	}, [mixer]);
+	const handleAddMusicFiles = (0, import_react.useCallback)((filesToAdd) => {
+		setMusicTracks((prev) => {
+			const remaining = Math.max(0, 5 - prev.length);
+			if (remaining === 0) return prev;
+			const accepted = filesToAdd.slice(0, remaining).map((file) => ({
+				id: `mus_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+				name: file.name || "未命名音檔",
+				url: URL.createObjectURL(file),
+				sizeBytes: file.size,
+				durationSec: 0
+			}));
+			return [...prev, ...accepted];
+		});
+	}, []);
+	const handleUpdateMusicDuration = (0, import_react.useCallback)((id, durationSec) => {
+		setMusicTracks((prev) => prev.map((t) => t.id === id && Math.abs(t.durationSec - durationSec) >= .5 ? {
+			...t,
+			durationSec
+		} : t));
+	}, []);
+	const handleRemoveMusicTrack = (0, import_react.useCallback)((id) => {
+		if (activeMusicId === id) {
+			mixer.stopMusic(true);
+			setActiveMusicId(null);
+			setMusicPlaying(false);
+		}
+		setMusicTracks((prev) => {
+			const target = prev.find((t) => t.id === id);
+			if (target) URL.revokeObjectURL(target.url);
+			return prev.filter((t) => t.id !== id);
+		});
+	}, [activeMusicId, mixer]);
+	const handleSelectAndPlayMusic = (0, import_react.useCallback)((track) => {
+		setActiveMusicId(track.id);
+		mixer.playMusicTrack(track.url, true);
+	}, [mixer]);
+	const handleToggleMusicPlayPause = (0, import_react.useCallback)(() => {
+		const active = musicTracks.find((t) => t.id === activeMusicId) || musicTracks[0];
+		if (!active) return;
+		if (musicPlaying && activeMusicId === active.id) mixer.pauseMusic();
+		else {
+			setActiveMusicId(active.id);
+			mixer.playMusicTrack(active.url, false);
+		}
+	}, [
+		activeMusicId,
+		mixer,
+		musicPlaying,
+		musicTracks
+	]);
+	const handleStopMusic = (0, import_react.useCallback)(() => {
+		mixer.stopMusic(false);
+		setMusicPlaying(false);
+	}, [mixer]);
+	const handleToggleMusicLoop = (0, import_react.useCallback)(() => {
+		setMusicLoop((prev) => {
+			const next = !prev;
+			mixer.setMusicLoop(next);
+			return next;
+		});
+	}, [mixer]);
+	const handleChangeMusicVolume = (0, import_react.useCallback)((vol) => {
+		const clamped = Math.max(0, Math.min(1, vol));
+		setMusicVolume(clamped);
+		mixer.setMusicVolume(clamped);
+	}, [mixer]);
 	const handleToggleRecording = async () => {
 		if (role !== "host") return;
 		mixer.unlockAudioSync();
@@ -21434,7 +22360,7 @@ function App() {
 							devices,
 							selectedDeviceId,
 							isMuted,
-							transferLabel,
+							transferProgress,
 							mixer,
 							onToggleRecording: () => void handleToggleRecording(),
 							onRenameSelf: (nextName) => {
@@ -21450,7 +22376,20 @@ function App() {
 							onSelectDevice: (devId) => void initMicrophone(devId),
 							onRetryMic: () => void initMicrophone(selectedDeviceId),
 							onUnlockAudioAndMic: handleUnlockAudioAndMic,
-							onUseFallback: handleUseFallback
+							onUseFallback: handleUseFallback,
+							musicTracks,
+							activeMusicId,
+							musicPlaying,
+							musicLoop,
+							musicVolume,
+							onAddMusicFiles: handleAddMusicFiles,
+							onUpdateMusicDuration: handleUpdateMusicDuration,
+							onRemoveMusicTrack: handleRemoveMusicTrack,
+							onSelectAndPlayMusic: handleSelectAndPlayMusic,
+							onToggleMusicPlayPause: handleToggleMusicPlayPause,
+							onStopMusic: handleStopMusic,
+							onToggleMusicLoop: handleToggleMusicLoop,
+							onChangeMusicVolume: handleChangeMusicVolume
 						}), files.length > 0 && renderFileVault()]
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-6",
@@ -22096,6 +23035,14 @@ function App() {
     display: table;
   }
 
+  .h-1 {
+    height: var(--spacing);
+  }
+
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+
   .h-2 {
     height: calc(var(--spacing) * 2);
   }
@@ -22216,8 +23163,16 @@ function App() {
     width: calc(var(--spacing) * 11);
   }
 
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+
   .w-20 {
     width: calc(var(--spacing) * 20);
+  }
+
+  .w-24 {
+    width: calc(var(--spacing) * 24);
   }
 
   .w-full {
@@ -22230,6 +23185,10 @@ function App() {
 
   .max-w-6xl {
     max-width: var(--container-6xl);
+  }
+
+  .max-w-\[10rem\] {
+    max-width: 10rem;
   }
 
   .max-w-md {
@@ -22246,6 +23205,10 @@ function App() {
 
   .min-w-0 {
     min-width: 0;
+  }
+
+  .min-w-\[11rem\] {
+    min-width: 11rem;
   }
 
   .min-w-\[44px\] {
@@ -22630,11 +23593,27 @@ function App() {
     }
   }
 
-  .bg-\[var\(--studio-accent\)\] {
+  .bg-\[var\(--studio-accent\)\], .bg-\[var\(--studio-accent\)\]\/15 {
     background-color: var(--studio-accent);
   }
 
-  .bg-\[var\(--studio-bg\)\], .bg-\[var\(--studio-bg\)\]\/65 {
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-\[var\(--studio-accent\)\]\/15 {
+      background-color: color-mix(in oklab, var(--studio-accent) 15%, transparent);
+    }
+  }
+
+  .bg-\[var\(--studio-bg\)\], .bg-\[var\(--studio-bg\)\]\/50 {
+    background-color: var(--studio-bg);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-\[var\(--studio-bg\)\]\/50 {
+      background-color: color-mix(in oklab, var(--studio-bg) 50%, transparent);
+    }
+  }
+
+  .bg-\[var\(--studio-bg\)\]\/65 {
     background-color: var(--studio-bg);
   }
 
@@ -22851,6 +23830,10 @@ function App() {
 
   .p-3 {
     padding: calc(var(--spacing) * 3);
+  }
+
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
   }
 
   .p-4 {
@@ -23456,6 +24439,16 @@ function App() {
       }
     }
 
+    .hover\:border-red-500\/50:hover {
+      border-color: #fb2c3680;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:border-red-500\/50:hover {
+        border-color: color-mix(in oklab, var(--color-red-500) 50%, transparent);
+      }
+    }
+
     .hover\:bg-\[var\(--studio-accent-hover\)\]:hover {
       background-color: var(--studio-accent-hover);
     }
@@ -23474,6 +24467,16 @@ function App() {
 
     .hover\:bg-red-500:hover {
       background-color: var(--color-red-500);
+    }
+
+    .hover\:bg-red-500\/10:hover {
+      background-color: #fb2c361a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-red-500\/10:hover {
+        background-color: color-mix(in oklab, var(--color-red-500) 10%, transparent);
+      }
     }
 
     .hover\:bg-red-500\/20:hover {
@@ -23558,8 +24561,16 @@ function App() {
       display: inline;
     }
 
+    .sm\:w-28 {
+      width: calc(var(--spacing) * 28);
+    }
+
     .sm\:w-56 {
       width: calc(var(--spacing) * 56);
+    }
+
+    .sm\:max-w-xs {
+      max-width: var(--container-xs);
     }
 
     .sm\:flex-initial {
@@ -23741,6 +24752,10 @@ function App() {
 
   .dark\:text-red-300:where(.dark, .dark *) {
     color: var(--color-red-300);
+  }
+
+  .dark\:text-red-400:where(.dark, .dark *) {
+    color: var(--color-red-400);
   }
 
   @media (hover: hover) {
