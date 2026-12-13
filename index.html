@@ -11632,18 +11632,18 @@ var TRANSLATIONS = {
 			unlockDesc: "點擊右側按鈕即可同步解鎖喇叭接聽與麥克風收音（建議佩戴耳機）。",
 			unlockBtn: "一鍵啟用聲音與麥克風",
 			roomNumber: (id) => `房號 ${id}`,
-			onlineCount: (count) => `${count} 位在線成員`,
-			recordingActive: "錄音進行中",
-			recordingStandby: "待機準備中",
-			copiedInvite: "已複製邀請連結",
-			copyInvite: "複製邀請連結",
-			quickGuideBtn: "使用教學",
-			guestBannerRecording: "主持人已開始錄音，您的本地無損 WAV 單軌正同步錄製中。",
-			guestBannerStandby: "等待主持人開始錄音；停錄後雙方皆會收到所有分軌與全體混音 WAV。",
-			lockBtnLocked: "已鎖定房間（點此解鎖）",
-			lockBtnUnlocked: "鎖定房間禁止新加入",
-			approvalBtnOn: "等候室審核：開啟",
-			approvalBtnOff: "等候室審核：關閉",
+			onlineCount: (count) => `${count} 人`,
+			recordingActive: "錄音中",
+			recordingStandby: "待機中",
+			copiedInvite: "已複製",
+			copyInvite: "邀請連結",
+			quickGuideBtn: "教學",
+			guestBannerRecording: "主持人已開始錄音，您的本地 WAV 單軌同步錄製中。",
+			guestBannerStandby: "等待主持人開始錄音；停錄後自動收齊您的單軌與混音 WAV。",
+			lockBtnLocked: "已鎖定",
+			lockBtnUnlocked: "鎖定房間",
+			approvalBtnOn: "審核：開",
+			approvalBtnOff: "審核：關",
 			trackProgressSuffix: (cur, total) => `（第 ${cur}/${total} 軌）`,
 			pendingAria: "等待核准的訪客申請",
 			pendingTitle: (count) => `等候室審核 (${count} 位等待核准)`,
@@ -11662,10 +11662,13 @@ var TRANSLATIONS = {
 			micSelectAria: "切換麥克風裝置",
 			micDefaultDevice: "系統預設麥克風",
 			micUseFallback: "改用旁聽模式",
-			recBtnStop: "點擊停止錄音",
-			recBtnStart: "點擊開始錄音",
+			recBtnStop: "停止錄音",
+			recBtnStart: "開始錄音",
 			recBtnAriaStop: "停止錄音並存檔",
-			recBtnAriaStart: "開始同步錄音"
+			recBtnAriaStart: "開始同步錄音",
+			bitDepthAria: "錄音位元深度",
+			bitDepth16: "16-bit (省空間)",
+			bitDepth24: "24-bit (高動態)"
 		},
 		channel: {
 			roleHost: "主持人",
@@ -11749,7 +11752,7 @@ var TRANSLATIONS = {
 			defaultHostSlot: "主持人",
 			defaultGuestSlot: (num) => `來賓 ${num}`,
 			sessionNameLabel: "本地錄音檔名前綴",
-			slotCount: (count) => `${count} 路本地裝置`,
+			slotCount: (count) => `${count} 路`,
 			addParticipantBtn: "新增成員",
 			refreshDevicesBtn: "偵測硬體",
 			slotsAria: "本地錄音成員裝置列表",
@@ -12065,18 +12068,18 @@ var TRANSLATIONS = {
 			unlockDesc: "点击右侧按钮即可同步解锁扬声器收听与麦克风收音（建议佩戴耳机）。",
 			unlockBtn: "一键启用声音与麦克风",
 			roomNumber: (id) => `房号 ${id}`,
-			onlineCount: (count) => `${count} 位在线成员`,
-			recordingActive: "录音进行中",
-			recordingStandby: "待机准备中",
-			copiedInvite: "已复制邀请链接",
-			copyInvite: "复制邀请链接",
-			quickGuideBtn: "使用教程",
-			guestBannerRecording: "主持人已开始录音，您的本地无损 WAV 单轨正同步录制中。",
-			guestBannerStandby: "等待主持人开始录音；停止后双方都会收到所有分轨与全体混音 WAV。",
-			lockBtnLocked: "已锁定房间（点此解锁）",
-			lockBtnUnlocked: "锁定房间禁止新加入",
-			approvalBtnOn: "等候室审核：开启",
-			approvalBtnOff: "等候室审核：关闭",
+			onlineCount: (count) => `${count} 人`,
+			recordingActive: "录音中",
+			recordingStandby: "待机中",
+			copiedInvite: "已复制",
+			copyInvite: "邀请链接",
+			quickGuideBtn: "教程",
+			guestBannerRecording: "主持人已开始录音，您的本地 WAV 单轨同步录制中。",
+			guestBannerStandby: "等待主持人开始录音；停止后自动收齐您的单轨与混音 WAV。",
+			lockBtnLocked: "已锁定",
+			lockBtnUnlocked: "锁定房间",
+			approvalBtnOn: "审核：开",
+			approvalBtnOff: "审核：关",
 			trackProgressSuffix: (cur, total) => `（第 ${cur}/${total} 轨）`,
 			pendingAria: "等待批准的访客申请",
 			pendingTitle: (count) => `等候室审核 (${count} 位等待批准)`,
@@ -12095,10 +12098,13 @@ var TRANSLATIONS = {
 			micSelectAria: "切换麦克风设备",
 			micDefaultDevice: "系统默认麦克风",
 			micUseFallback: "改用旁听模式",
-			recBtnStop: "点击停止录音",
-			recBtnStart: "点击开始录音",
+			recBtnStop: "停止录音",
+			recBtnStart: "开始录音",
 			recBtnAriaStop: "停止录音并存档",
-			recBtnAriaStart: "开始同步录音"
+			recBtnAriaStart: "开始同步录音",
+			bitDepthAria: "录音位深度",
+			bitDepth16: "16-bit (省空间)",
+			bitDepth24: "24-bit (高动态)"
 		},
 		channel: {
 			roleHost: "主持人",
@@ -12182,7 +12188,7 @@ var TRANSLATIONS = {
 			defaultHostSlot: "主持人",
 			defaultGuestSlot: (num) => `来宾 ${num}`,
 			sessionNameLabel: "本地录音文件名前缀",
-			slotCount: (count) => `${count} 路本地设备`,
+			slotCount: (count) => `${count} 路`,
 			addParticipantBtn: "新增成员",
 			refreshDevicesBtn: "检测硬件",
 			slotsAria: "本地录音成员设备列表",
@@ -12499,18 +12505,18 @@ var TRANSLATIONS = {
 			unlockBtn: "Enable Audio & Mic",
 			roomNumber: (id) => `Room ${id}`,
 			onlineCount: (count) => `${count} online`,
-			recordingActive: "Recording Live",
+			recordingActive: "Recording",
 			recordingStandby: "Standby",
-			copiedInvite: "Invite Link Copied",
-			copyInvite: "Copy Invite Link",
-			quickGuideBtn: "Quick Guide",
-			guestBannerRecording: "Host started recording. Your local lossless WAV track is capturing now.",
-			guestBannerStandby: "Waiting for host to start recording. All tracks + full mix WAV auto-deliver when stopped.",
-			lockBtnLocked: "Room Locked (Click to unlock)",
+			copiedInvite: "Copied",
+			copyInvite: "Invite Link",
+			quickGuideBtn: "Guide",
+			guestBannerRecording: "Host is recording. Your local WAV track is capturing now.",
+			guestBannerStandby: "Waiting for host to record. Your track & mix WAV auto-deliver on stop.",
+			lockBtnLocked: "Locked",
 			lockBtnUnlocked: "Lock Room",
-			approvalBtnOn: "Waiting Room: ON",
-			approvalBtnOff: "Waiting Room: OFF",
-			trackProgressSuffix: (cur, total) => ` (Track ${cur}/${total})`,
+			approvalBtnOn: "Approval: ON",
+			approvalBtnOff: "Approval: OFF",
+			trackProgressSuffix: (cur, total) => ` (${cur}/${total})`,
 			pendingAria: "Pending guest requests",
 			pendingTitle: (count) => `Waiting Room (${count} pending)`,
 			pendingDetail: (roomId) => `Requests to join ${roomId} · Audio unlocks after approval`,
@@ -12528,10 +12534,13 @@ var TRANSLATIONS = {
 			micSelectAria: "Switch microphone device",
 			micDefaultDevice: "System Default Microphone",
 			micUseFallback: "Switch to listen-only",
-			recBtnStop: "Click to Stop",
-			recBtnStart: "Click to Record",
+			recBtnStop: "Stop",
+			recBtnStart: "Record",
 			recBtnAriaStop: "Stop recording and save tracks",
-			recBtnAriaStart: "Start multi-track recording"
+			recBtnAriaStart: "Start multi-track recording",
+			bitDepthAria: "Recording bit depth",
+			bitDepth16: "16-bit (Compact)",
+			bitDepth24: "24-bit (Dynamic)"
 		},
 		channel: {
 			roleHost: "Host",
@@ -12615,9 +12624,9 @@ var TRANSLATIONS = {
 			defaultHostSlot: "Host",
 			defaultGuestSlot: (num) => `Guest ${num}`,
 			sessionNameLabel: "Local session filename prefix",
-			slotCount: (count) => `${count} Local Channels`,
+			slotCount: (count) => `${count} ch`,
 			addParticipantBtn: "Add Person",
-			refreshDevicesBtn: "Scan Devices",
+			refreshDevicesBtn: "Scan Gear",
 			slotsAria: "Local participant hardware channels",
 			removeSlotAria: (name) => `Remove ${name}`,
 			removeSlotTitle: "Remove person",
@@ -12931,19 +12940,19 @@ var TRANSLATIONS = {
 			unlockDesc: "右のボタンを押してスピーカー再生とマイクを同時に有効化します（ヘッドホン推奨）。",
 			unlockBtn: "音声とマイクを一括有効化",
 			roomNumber: (id) => `ルーム ${id}`,
-			onlineCount: (count) => `${count} 名オンライン`,
+			onlineCount: (count) => `${count}名`,
 			recordingActive: "録音中",
-			recordingStandby: "スタンバイ",
-			copiedInvite: "招待リンクをコピー済み",
-			copyInvite: "招待リンクをコピー",
-			quickGuideBtn: "使い方ガイド",
-			guestBannerRecording: "ホストが録音を開始しました。ローカルでロスレスWAVを同時収録中です。",
-			guestBannerStandby: "ホストの録音開始を待機中。終了後に各トラックとミックスWAVが届きます。",
-			lockBtnLocked: "ロック中（解除する）",
-			lockBtnUnlocked: "新規入室をロック",
-			approvalBtnOn: "待機室承認：ON",
-			approvalBtnOff: "待機室承認：OFF",
-			trackProgressSuffix: (cur, total) => ` (${cur}/${total}本目)`,
+			recordingStandby: "待機中",
+			copiedInvite: "コピー済",
+			copyInvite: "招待リンク",
+			quickGuideBtn: "ガイド",
+			guestBannerRecording: "ホストが録音を開始しました。ローカルWAVを同時収録中です。",
+			guestBannerStandby: "ホストの録音開始を待機中。終了後に自分のトラックとミックスWAVが届きます。",
+			lockBtnLocked: "ロック中",
+			lockBtnUnlocked: "入室ロック",
+			approvalBtnOn: "承認: ON",
+			approvalBtnOff: "承認: OFF",
+			trackProgressSuffix: (cur, total) => ` (${cur}/${total})`,
 			pendingAria: "入室承認待ちリスト",
 			pendingTitle: (count) => `待機室 (${count}名承認待ち)`,
 			pendingDetail: (roomId) => `ルーム ${roomId} への入室申請 · 承認後に通話開始`,
@@ -12961,10 +12970,13 @@ var TRANSLATIONS = {
 			micSelectAria: "マイクデバイス切替",
 			micDefaultDevice: "システム標準マイク",
 			micUseFallback: "聴取モードに切替",
-			recBtnStop: "クリックで録音停止",
-			recBtnStart: "クリックで録音開始",
+			recBtnStop: "録音停止",
+			recBtnStart: "録音開始",
 			recBtnAriaStop: "録音を停止して保存",
-			recBtnAriaStart: "マルチトラック録音を開始"
+			recBtnAriaStart: "マルチトラック録音を開始",
+			bitDepthAria: "録音ビット深度",
+			bitDepth16: "16-bit (省容量)",
+			bitDepth24: "24-bit (高精細)"
 		},
 		channel: {
 			roleHost: "ホスト",
@@ -13048,7 +13060,7 @@ var TRANSLATIONS = {
 			defaultHostSlot: "ホスト",
 			defaultGuestSlot: (num) => `ゲスト ${num}`,
 			sessionNameLabel: "ローカル録音ファイル名接頭辞",
-			slotCount: (count) => `${count} ローカルチャンネル`,
+			slotCount: (count) => `${count}ch`,
 			addParticipantBtn: "メンバー追加",
 			refreshDevicesBtn: "機器スキャン",
 			slotsAria: "ローカル録音デバイス一覧",
@@ -13364,19 +13376,19 @@ var TRANSLATIONS = {
 			unlockDesc: "오른쪽 버튼을 눌러 스피커 재생과 마이크 입력을 한 번에 활성화하세요 (이어폰 권장).",
 			unlockBtn: "소리 및 마이크 한 번에 켜기",
 			roomNumber: (id) => `방 코드 ${id}`,
-			onlineCount: (count) => `${count}명 접속 중`,
-			recordingActive: "녹음 진행 중",
+			onlineCount: (count) => `${count}명`,
+			recordingActive: "녹음 중",
 			recordingStandby: "대기 중",
-			copiedInvite: "초대 링크 복사됨",
-			copyInvite: "초대 링크 복사",
-			quickGuideBtn: "사용 가이드",
-			guestBannerRecording: "호스트가 녹음을 시작했습니다. 로컬 무손실 WAV 트랙이 동시 녹음 중입니다.",
-			guestBannerStandby: "호스트의 녹음 시작 대기 중. 종료 시 개별 트랙과 전체 믹스 WAV가 자동 전달됩니다.",
-			lockBtnLocked: "방 잠금됨 (해제하기)",
-			lockBtnUnlocked: "신규 입장 잠금",
-			approvalBtnOn: "대기실 승인: 켜짐",
-			approvalBtnOff: "대기실 승인: 꺼짐",
-			trackProgressSuffix: (cur, total) => ` (${cur}/${total} 트랙)`,
+			copiedInvite: "복사됨",
+			copyInvite: "초대 링크",
+			quickGuideBtn: "가이드",
+			guestBannerRecording: "호스트가 녹음을 시작했습니다. 로컬 WAV가 동시 녹음 중입니다.",
+			guestBannerStandby: "호스트 녹음 시작 대기 중. 종료 시 내 트랙과 믹스 WAV가 전달됩니다.",
+			lockBtnLocked: "잠금됨",
+			lockBtnUnlocked: "방 잠금",
+			approvalBtnOn: "승인: 켜짐",
+			approvalBtnOff: "승인: 꺼짐",
+			trackProgressSuffix: (cur, total) => ` (${cur}/${total})`,
 			pendingAria: "승인 대기 중인 게스트",
 			pendingTitle: (count) => `대기실 승인 (${count}명 대기)`,
 			pendingDetail: (roomId) => `방 ${roomId} 입장 요청 · 승인 후 오디오 연결`,
@@ -13394,10 +13406,13 @@ var TRANSLATIONS = {
 			micSelectAria: "마이크 장치 전환",
 			micDefaultDevice: "시스템 기본 마이크",
 			micUseFallback: "듣기 전용으로 전환",
-			recBtnStop: "클릭하여 녹음 중지",
-			recBtnStart: "클릭하여 녹음 시작",
+			recBtnStop: "녹음 중지",
+			recBtnStart: "녹음 시작",
 			recBtnAriaStop: "녹음 중지 및 저장",
-			recBtnAriaStart: "멀티트랙 녹음 시작"
+			recBtnAriaStart: "멀티트랙 녹음 시작",
+			bitDepthAria: "녹음 비트 심도",
+			bitDepth16: "16-bit (절약)",
+			bitDepth24: "24-bit (고음질)"
 		},
 		channel: {
 			roleHost: "호스트",
@@ -13481,7 +13496,7 @@ var TRANSLATIONS = {
 			defaultHostSlot: "호스트",
 			defaultGuestSlot: (num) => `게스트 ${num}`,
 			sessionNameLabel: "로컬 녹음 파일 접두어",
-			slotCount: (count) => `로컬 채널 ${count}개`,
+			slotCount: (count) => `${count}채널`,
 			addParticipantBtn: "인원 추가",
 			refreshDevicesBtn: "장치 검색",
 			slotsAria: "로컬 참가자 오디오 장치 목록",
@@ -13822,8 +13837,16 @@ function getDictionary(locale = activeLocale) {
 	return TRANSLATIONS[locale] || TRANSLATIONS["zh-TW"];
 }
 // src/utils/studioLogic.ts
+function generateSecureToken(prefix = "tk", byteLength = 8) {
+	const bytes = new Uint8Array(Math.max(4, Math.min(32, byteLength)));
+	if (typeof globalThis.crypto?.getRandomValues === "function") globalThis.crypto.getRandomValues(bytes);
+	else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+	let hex = "";
+	for (let i = 0; i < bytes.length; i++) hex += bytes[i].toString(16).padStart(2, "0");
+	return prefix ? `${prefix}_${hex}` : hex;
+}
 function sanitizeFileName(name) {
-	return (name || "user").trim().replace(/[\\/:*?"<>|\s]+/g, "_") || "user";
+	return (name || "user").trim().replace(/^\.+/, "").replace(/[\\/:*?"<>|\x00-\x1F\x7F\s]+/g, "_") || "user";
 }
 function sanitizeDisplayName(name, fallback) {
 	const defaultFallback = fallback || getDictionary().logic.defaultUser;
@@ -13857,9 +13880,23 @@ function float32ToInt16Pcm(samples) {
 	}
 	return out;
 }
+function float32ToInt24Pcm(samples) {
+	const out = new Uint8Array(samples.length * 3);
+	for (let i = 0; i < samples.length; i++) {
+		const clamped = Math.max(-1, Math.min(1, samples[i]));
+		const scaled = clamped < 0 ? Math.round(clamped * 8388608) : Math.round(clamped * 8388607);
+		const u = Math.max(-8388608, Math.min(8388607, scaled)) & 0xffffff;
+		const j = i * 3;
+		out[j] = u & 255;
+		out[j + 1] = u >>> 8 & 255;
+		out[j + 2] = u >>> 16 & 255;
+	}
+	return out;
+}
 function encodeWavHeader(pcmByteLength, sampleRate, numChannels = 1, bitsPerSample = 16) {
 	const safeRate = Math.max(8e3, Math.round(sampleRate || 48e3));
-	const blockAlign = numChannels * bitsPerSample / 8;
+	const safeBits = bitsPerSample === 24 ? 24 : 16;
+	const blockAlign = numChannels * safeBits / 8;
 	const byteRate = safeRate * blockAlign;
 	const buffer = /* @__PURE__ */ new ArrayBuffer(44);
 	const view = new DataView(buffer);
@@ -13876,17 +13913,17 @@ function encodeWavHeader(pcmByteLength, sampleRate, numChannels = 1, bitsPerSamp
 	view.setUint32(24, safeRate, true);
 	view.setUint32(28, byteRate, true);
 	view.setUint16(32, blockAlign, true);
-	view.setUint16(34, bitsPerSample, true);
+	view.setUint16(34, safeBits, true);
 	writeStr(36, "data");
 	view.setUint32(40, pcmByteLength, true);
 	return new Uint8Array(buffer);
 }
-function buildWavBlobFromChunks(pcmBlobsOrBuffers, sampleRate) {
+function buildWavBlobFromChunks(pcmBlobsOrBuffers, sampleRate, bitDepth = 16) {
 	let pcmByteLength = 0;
 	for (const part of pcmBlobsOrBuffers) if (part instanceof Blob) pcmByteLength += part.size;
 	else if (part instanceof Uint8Array) pcmByteLength += part.byteLength;
 	else pcmByteLength += part.byteLength;
-	const header = encodeWavHeader(pcmByteLength, sampleRate, 1, 16);
+	const header = encodeWavHeader(pcmByteLength, sampleRate, 1, bitDepth === 24 ? 24 : 16);
 	const parts = [header.buffer.slice(header.byteOffset, header.byteOffset + header.byteLength)];
 	for (const part of pcmBlobsOrBuffers) if (part instanceof Uint8Array) parts.push(part.slice().buffer);
 	else parts.push(part);
@@ -14067,21 +14104,30 @@ function buildRoomInviteText(roomId, currentLocationHref, locale = getActiveLoca
 		text: cleanRoom ? d.inviteFallbackWithRoom(cleanRoom) : d.inviteFallbackNoRoom
 	};
 }
-function isValidWavBytes(bytes) {
-	if (bytes.byteLength < 44) return false;
-	const riff = bytes[0] === 82 && bytes[1] === 73 && bytes[2] === 70 && bytes[3] === 70;
-	const wave = bytes[8] === 87 && bytes[9] === 65 && bytes[10] === 86 && bytes[11] === 69;
-	if (!riff || !wave) return false;
-	const declaredRiffSize = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(4, true);
-	return declaredRiffSize >= 36 && bytes.byteLength >= declaredRiffSize + 8;
-}
-function splitArrayBuffer(buffer, chunkSize = 49152) {
-	const safeSize = Math.max(1024, Math.floor(chunkSize));
-	const bytes = new Uint8Array(buffer);
-	if (bytes.byteLength === 0) return [];
-	const chunks = [];
-	for (let offset = 0; offset < bytes.byteLength; offset += safeSize) chunks.push(bytes.slice(offset, Math.min(bytes.byteLength, offset + safeSize)));
-	return chunks;
+function isValidWavHeader(headerBytes, totalByteLength) {
+	if (headerBytes.byteLength < 44 || !Number.isFinite(totalByteLength) || totalByteLength < 44) return false;
+	const riff = headerBytes[0] === 82 && headerBytes[1] === 73 && headerBytes[2] === 70 && headerBytes[3] === 70;
+	const wave = headerBytes[8] === 87 && headerBytes[9] === 65 && headerBytes[10] === 86 && headerBytes[11] === 69;
+	const fmtChunk = headerBytes[12] === 102 && headerBytes[13] === 109 && headerBytes[14] === 116 && headerBytes[15] === 32;
+	const dataChunk = headerBytes[36] === 100 && headerBytes[37] === 97 && headerBytes[38] === 116 && headerBytes[39] === 97;
+	if (!riff || !wave || !fmtChunk || !dataChunk) return false;
+	const view = new DataView(headerBytes.buffer, headerBytes.byteOffset, 44);
+	const declaredRiffSize = view.getUint32(4, true);
+	const fmtSize = view.getUint32(16, true);
+	const audioFormat = view.getUint16(20, true);
+	const numChannels = view.getUint16(22, true);
+	const sampleRate = view.getUint32(24, true);
+	const blockAlign = view.getUint16(32, true);
+	const bitsPerSample = view.getUint16(34, true);
+	const declaredDataSize = view.getUint32(40, true);
+	if (declaredRiffSize < 36 || totalByteLength < declaredRiffSize + 8) return false;
+	if (fmtSize !== 16 || audioFormat !== 1) return false;
+	if (numChannels < 1 || numChannels > 2) return false;
+	if (sampleRate < 8e3 || sampleRate > 192e3) return false;
+	if (bitsPerSample !== 16 && bitsPerSample !== 24) return false;
+	if (blockAlign !== numChannels * bitsPerSample / 8) return false;
+	if (declaredDataSize === 0 || totalByteLength < 44 + declaredDataSize) return false;
+	return true;
 }
 function computeTransferPercent(doneBytes, totalBytes) {
 	if (!Number.isFinite(totalBytes) || totalBytes <= 0) return 0;
@@ -14569,6 +14615,7 @@ async function writeSegmentIDB(sessionId, meta, blob) {
 				kind: meta.kind,
 				mime: blob.type || "audio/pcm",
 				sampleRate: meta.sampleRate || 48e3,
+				bitDepth: meta.bitDepth === 24 ? 24 : 16,
 				createdAt: Date.now(),
 				blob
 			};
@@ -14623,6 +14670,7 @@ async function loadUnfinishedSessionsIDB() {
 				kind: first.kind,
 				mime: first.mime || "audio/pcm",
 				sampleRate: first.sampleRate || 48e3,
+				bitDepth: first.bitDepth === 24 ? 24 : 16,
 				segmentCount: list.length,
 				totalBytes,
 				blobs: list.map((item) => item.blob)
@@ -14739,19 +14787,20 @@ async function ensureWorkletLoaded(ctx) {
 	return promise;
 }
 var WavStreamRecorder = class {
-	constructor(ctx, stream, onSegment, onDone) {
+	constructor(ctx, stream, onSegment, onDone, bitDepth = 16) {
 		this.state = "inactive";
 		this.source = null;
 		this.workletNode = null;
 		this.scriptNode = null;
 		this.zeroGain = null;
-		this.pendingSamples = [];
-		this.pendingSampleCount = 0;
+		this.pendingChunks = [];
+		this.pendingByteLength = 0;
 		this.allPcmBlobs = [];
 		this.flushTimer = null;
 		this.ctx = ctx;
 		this.stream = stream;
 		this.sampleRate = ctx.sampleRate || 48e3;
+		this.bitDepth = bitDepth === 24 ? 24 : 16;
 		this.onSegment = onSegment;
 		this.onDone = onDone;
 	}
@@ -14766,9 +14815,16 @@ var WavStreamRecorder = class {
 		this.zeroGain = zeroGain;
 		const pushSamples = (floatData) => {
 			if (this.state !== "recording") return;
-			const pcm16 = float32ToInt16Pcm(floatData);
-			this.pendingSamples.push(pcm16);
-			this.pendingSampleCount += pcm16.length;
+			if (this.bitDepth === 24) {
+				const pcm24 = float32ToInt24Pcm(floatData);
+				this.pendingChunks.push(pcm24);
+				this.pendingByteLength += pcm24.byteLength;
+			} else {
+				const pcm16 = float32ToInt16Pcm(floatData);
+				const bytes = new Uint8Array(pcm16.buffer, pcm16.byteOffset, pcm16.byteLength);
+				this.pendingChunks.push(bytes);
+				this.pendingByteLength += bytes.byteLength;
+			}
 		};
 		const workletReady = await ensureWorkletLoaded(this.ctx);
 		if (this.state !== "recording") {
@@ -14812,15 +14868,15 @@ var WavStreamRecorder = class {
 		this.flushPendingSegment();
 	}
 	flushPendingSegment() {
-		if (this.pendingSampleCount === 0) return;
-		const merged = new Int16Array(this.pendingSampleCount);
+		if (this.pendingByteLength === 0) return;
+		const merged = new Uint8Array(this.pendingByteLength);
 		let offset = 0;
-		for (const chunk of this.pendingSamples) {
+		for (const chunk of this.pendingChunks) {
 			merged.set(chunk, offset);
-			offset += chunk.length;
+			offset += chunk.byteLength;
 		}
-		this.pendingSamples = [];
-		this.pendingSampleCount = 0;
+		this.pendingChunks = [];
+		this.pendingByteLength = 0;
 		const pcmBlob = new Blob([merged.buffer], { type: "audio/pcm" });
 		this.allPcmBlobs.push(pcmBlob);
 		this.onSegment(pcmBlob, this.sampleRate);
@@ -14850,7 +14906,7 @@ var WavStreamRecorder = class {
 		this.flushPendingSegment();
 		this.teardownNodes();
 		if (this.allPcmBlobs.length === 0) return;
-		const wavBlob = buildWavBlobFromChunks(this.allPcmBlobs, this.sampleRate);
+		const wavBlob = buildWavBlobFromChunks(this.allPcmBlobs, this.sampleRate, this.bitDepth);
 		this.allPcmBlobs = [];
 		await this.onDone(wavBlob);
 	}
@@ -15176,8 +15232,9 @@ var LocalStudioAudioEngine = class {
 		if (!ctx || !this.mixDest) return null;
 		this.unlockAudioSync();
 		const startedAtMs = Date.now();
-		const sessionId = `local_${startedAtMs}_${Math.random().toString(36).slice(2, 6)}`;
+		const sessionId = generateSecureToken(`local_${startedAtMs}`, 4);
 		const cleanRoom = sanitizeLocalSessionName(params.sessionName);
+		const bitDepth = params.bitDepth === 24 ? 24 : 16;
 		this.isRecording = true;
 		this.activeSessionId = sessionId;
 		this.recorders = [];
@@ -15191,7 +15248,8 @@ var LocalStudioAudioEngine = class {
 					room: cleanRoom,
 					userName: slotMeta.name,
 					kind,
-					sampleRate
+					sampleRate,
+					bitDepth
 				}, pcmBlob);
 			}, async (wavBlob) => {
 				const filename = buildTrackFilename(cleanRoom, slotMeta.name, kind, /* @__PURE__ */ new Date(), "wav");
@@ -15203,7 +15261,7 @@ var LocalStudioAudioEngine = class {
 					autoDownload: true
 				});
 				await clearSessionIDB(sessionKey);
-			});
+			}, bitDepth);
 			this.recorders.push({
 				key: slotMeta.slotId,
 				name: slotMeta.name,
@@ -15218,7 +15276,8 @@ var LocalStudioAudioEngine = class {
 				room: cleanRoom,
 				userName: params.mixLabel,
 				kind: "mix",
-				sampleRate
+				sampleRate,
+				bitDepth
 			}, pcmBlob);
 		}, async (wavBlob) => {
 			const filename = buildTrackFilename(cleanRoom, params.mixLabel, "mix", /* @__PURE__ */ new Date(), "wav");
@@ -15230,7 +15289,7 @@ var LocalStudioAudioEngine = class {
 				autoDownload: true
 			});
 			await clearSessionIDB(mixSessionKey);
-		});
+		}, bitDepth);
 		this.recorders.push({
 			key: "mix",
 			name: params.mixLabel,
@@ -15241,7 +15300,8 @@ var LocalStudioAudioEngine = class {
 		await Promise.all(this.recorders.map((item) => item.recorder.start()));
 		return {
 			sessionId,
-			startedAtMs
+			startedAtMs,
+			bitDepth
 		};
 	}
 	async stopRecording() {
@@ -19593,12 +19653,27 @@ var $dd0187d7f28e386f$export$2e2bcd8739ae039 = class $416260bce337df90$export$ec
 	}
 };
 // src/utils/webrtcClient.ts
-var MAX_TRANSFER_BYTES = 262144e3;
-var MAX_TRANSFER_CHUNKS = 2e4;
+var MAX_TRANSFER_BYTES = 0x80000000;
+var MAX_TRANSFER_CHUNKS = 6e4;
 var TRANSFER_CHUNK_BYTES = 49152;
 var TRANSFER_WINDOW_SIZE = 16;
 var TRANSFER_MAX_BUFFERED_BYTES = 1048576;
 var TRANSFER_ACK_TIMEOUT_MS = 1e4;
+var TRANSFER_GRANT_TIMEOUT_MS = 25e3;
+var TRANSFER_QUEUE_HEARTBEAT_MS = 4e3;
+var BLOB_BATCH_FLUSH_BYTES = 4194304;
+var MAX_ROOM_PARTICIPANTS = 16;
+var MAX_PENDING_GUESTS = 30;
+var GLOBAL_HELLO_WINDOW_MS = 15e3;
+var GLOBAL_HELLO_MAX = 36;
+var MAX_HELLO_TRACKER_ENTRIES = 200;
+var MAX_CONCURRENT_INCOMING_TRANSFERS = 24;
+var MAX_INCOMING_TOTAL_BYTES = 0x400000000;
+var MAX_CONCURRENT_TRANSFERS_PER_SENDER = 2;
+var MAX_CHUNK_WIRE_BYTES = 131072;
+var STALE_TRANSFER_TIMEOUT_MS = 9e4;
+var UNAUTH_CONN_TIMEOUT_MS = 8e3;
+var METER_MIN_INTERVAL_MS = 40;
 var RTC_CONFIG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] };
 function sanitizePeerToken(val) {
 	return (val || "u").replace(/[^a-zA-Z0-9_-]/g, "");
@@ -19633,13 +19708,22 @@ var StudioClient = class {
 		this.pendingGuests = /* @__PURE__ */ new Map();
 		this.helloRateTracker = /* @__PURE__ */ new Map();
 		this.dataConns = /* @__PURE__ */ new Map();
+		this.connBoundClientKey = /* @__PURE__ */ new WeakMap();
+		this.connInvalidCount = /* @__PURE__ */ new WeakMap();
+		this.unauthConnTimers = /* @__PURE__ */ new WeakMap();
 		this.mediaConns = /* @__PURE__ */ new Map();
 		this.nativePeers = /* @__PURE__ */ new Map();
 		this.remoteStreams = /* @__PURE__ */ new Map();
 		this.seenMsgIds = /* @__PURE__ */ new Set();
+		this.globalHelloTracker = {
+			windowStart: 0,
+			count: 0
+		};
+		this.remoteMeterTimestamps = /* @__PURE__ */ new Map();
 		this.isRecording = false;
 		this.activeSessionId = "";
 		this.startedAtMs = 0;
+		this.activeBitDepth = 16;
 		this.localRecorder = null;
 		this.hostTrackRecorders = /* @__PURE__ */ new Map();
 		this.hostMixRecorder = null;
@@ -19652,6 +19736,10 @@ var StudioClient = class {
 		this.lastMeterSentAt = 0;
 		this.lastMeterLevel = -1;
 		this.ackWaiters = /* @__PURE__ */ new Map();
+		this.grantWaiters = /* @__PURE__ */ new Map();
+		this.activeIncomingTransferId = null;
+		this.incomingTransferQueue = [];
+		this.queueHeartbeatTimer = null;
 		this.outboundQueue = [];
 		this.outboundRunning = false;
 		this.outboundBatchTotalFiles = 0;
@@ -19845,6 +19933,13 @@ var StudioClient = class {
 			});
 			peer.on("call", (call) => {
 				if (this.peer !== peer) return;
+				const callerPeerId = call.peer || "";
+				if (!(this.joined && (this.role === "host" ? Array.from(this.participants.values()).some((p) => p.peerId === callerPeerId) : callerPeerId === this.hostPeerId || Array.from(this.participants.values()).some((p) => p.peerId === callerPeerId) || this.participants.size > 0 && callerPeerId.startsWith(`podguest_${this.roomKey}_`)))) {
+					try {
+						call.close();
+					} catch {}
+					return;
+				}
 				const streamToSend = this.getOutgoingMediaStream();
 				try {
 					call.answer(streamToSend || void 0);
@@ -19876,18 +19971,84 @@ var StudioClient = class {
 			});
 		} catch {}
 	}
+	recordInvalidConnMsg(conn) {
+		const count = (this.connInvalidCount.get(conn) || 0) + 1;
+		this.connInvalidCount.set(conn, count);
+		if (count >= 3) try {
+			conn.close();
+		} catch {}
+	}
 	attachDataConnection(conn, onOpenCb) {
+		if (!onOpenCb) {
+			const authTimer = setTimeout(() => {
+				if (!this.connBoundClientKey.has(conn)) try {
+					conn.close();
+				} catch {}
+			}, UNAUTH_CONN_TIMEOUT_MS);
+			this.unauthConnTimers.set(conn, authTimer);
+		}
 		conn.on("open", () => {
 			onOpenCb?.();
 		});
 		conn.on("data", (raw) => {
 			const msg = raw;
-			if (!msg || typeof msg !== "object" || !msg.type) return;
-			if (msg.roomKey !== this.roomKey) return;
-			if (msg.clientKey && !this.dataConns.has(msg.clientKey)) this.dataConns.set(msg.clientKey, conn);
+			if (!msg || typeof msg !== "object" || typeof msg.type !== "string" || typeof msg.clientKey !== "string" || !msg.clientKey || msg.clientKey.length > 64 || msg.roomKey !== this.roomKey || msg.senderPeerId !== conn.peer) {
+				this.recordInvalidConnMsg(conn);
+				return;
+			}
+			const boundKey = this.connBoundClientKey.get(conn);
+			if (boundKey) {
+				if (boundKey !== msg.clientKey) {
+					try {
+						conn.close();
+					} catch {}
+					return;
+				}
+			} else {
+				if (msg.clientKey === this.clientKey) {
+					try {
+						conn.close();
+					} catch {}
+					return;
+				}
+				if (this.role === "host") {
+					if (msg.type !== "HELLO") {
+						this.recordInvalidConnMsg(conn);
+						return;
+					}
+					const existingParticipant = this.participants.get(msg.clientKey);
+					if (existingParticipant && existingParticipant.peerId !== conn.peer) {
+						try {
+							conn.close();
+						} catch {}
+						return;
+					}
+					const existingPending = this.pendingGuests.get(msg.clientKey);
+					if (existingPending && existingPending.peerId !== conn.peer) {
+						try {
+							conn.close();
+						} catch {}
+						return;
+					}
+				} else if (conn.peer !== this.hostPeerId) {
+					this.recordInvalidConnMsg(conn);
+					return;
+				}
+				this.connBoundClientKey.set(conn, msg.clientKey);
+				const timer = this.unauthConnTimers.get(conn);
+				if (timer) {
+					clearTimeout(timer);
+					this.unauthConnTimers.delete(conn);
+				}
+			}
 			this.handleWireMessage(msg, conn);
 		});
 		conn.on("close", () => {
+			const timer = this.unauthConnTimers.get(conn);
+			if (timer) {
+				clearTimeout(timer);
+				this.unauthConnTimers.delete(conn);
+			}
 			let closedKey = "";
 			for (const [k, c] of Array.from(this.dataConns.entries())) if (c === conn) {
 				closedKey = k;
@@ -19902,7 +20063,12 @@ var StudioClient = class {
 		if (keyHint) this.mediaConns.set(keyHint, call);
 		call.on("stream", (stream) => {
 			const resolvedKey = keyHint || Array.from(this.participants.values()).find((p) => p.peerId === remotePeerId)?.clientKey;
-			if (!resolvedKey) return;
+			if (!resolvedKey) {
+				try {
+					call.close();
+				} catch {}
+				return;
+			}
 			this.mediaConns.set(resolvedKey, call);
 			this.registerRemoteStream(resolvedKey, stream);
 		});
@@ -19996,6 +20162,11 @@ var StudioClient = class {
 		}
 		for (const resolver of this.ackWaiters.values()) resolver(false);
 		this.ackWaiters.clear();
+		for (const waiter of Array.from(this.grantWaiters.values())) waiter.resolve(false);
+		this.grantWaiters.clear();
+		this.stopQueueHeartbeatTimer();
+		this.activeIncomingTransferId = null;
+		this.incomingTransferQueue = [];
 		this.outboundQueue = [];
 		this.outboundRunning = false;
 		this.outboundBatchTotalFiles = 0;
@@ -20041,6 +20212,11 @@ var StudioClient = class {
 		this.participants.clear();
 		this.pendingGuests.clear();
 		this.helloRateTracker.clear();
+		this.globalHelloTracker = {
+			windowStart: 0,
+			count: 0
+		};
+		this.remoteMeterTimestamps.clear();
 		this.isLocked = false;
 		this.requireApproval = false;
 		this.remoteStreams.clear();
@@ -20113,7 +20289,8 @@ var StudioClient = class {
 			recording: {
 				isRecording: this.isRecording,
 				sessionId: this.activeSessionId,
-				startedAtMs: this.startedAtMs
+				startedAtMs: this.startedAtMs,
+				bitDepth: this.activeBitDepth
 			}
 		};
 		this.sendToPeer(guest.clientKey, welcome);
@@ -20179,13 +20356,15 @@ var StudioClient = class {
 		this.removeRemoteParticipant(targetKey);
 		this.broadcastRoster();
 	}
-	async hostStartRecording() {
+	async hostStartRecording(bitDepth = 16) {
 		if (this.role !== "host" || this.isRecording) return null;
-		const sessionId = `rec_${Date.now()}`;
 		const startedAtMs = Date.now();
+		const sessionId = generateSecureToken(`rec_${startedAtMs}`, 4);
+		const resolvedBitDepth = bitDepth === 24 ? 24 : 16;
 		this.isRecording = true;
 		this.activeSessionId = sessionId;
 		this.startedAtMs = startedAtMs;
+		this.activeBitDepth = resolvedBitDepth;
 		this.uploadedGuestsForActiveSession.clear();
 		for (const key of Array.from(this.pendingTrackFallbacks.keys())) this.discardFallbackTrack(key);
 		this.broadcastWire({
@@ -20194,13 +20373,15 @@ var StudioClient = class {
 			clientKey: this.clientKey,
 			roomKey: this.roomKey,
 			sessionId,
-			startedAtMs
+			startedAtMs,
+			bitDepth: resolvedBitDepth
 		});
 		this.startLocalTrackRecording(sessionId);
 		this.startHostRemoteAndMixRecording(sessionId);
 		return {
 			sessionId,
-			startedAtMs
+			startedAtMs,
+			bitDepth: resolvedBitDepth
 		};
 	}
 	hostStopRecording() {
@@ -20234,7 +20415,7 @@ var StudioClient = class {
 		this.postBc(msg);
 	}
 	newMsgId() {
-		return `${this.clientKey}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+		return generateSecureToken(this.clientKey, 6);
 	}
 	sendOnDataConn(conn, msg) {
 		if (!conn.open) return false;
@@ -20285,6 +20466,7 @@ var StudioClient = class {
 		}
 		if (env.kind === "LOCAL_RTC_SIGNAL") {
 			if (env.roomKey !== this.roomKey || env.toKey !== this.clientKey) return;
+			if (!this.joined || !this.participants.has(env.fromKey)) return;
 			this.handleNativeRtcSignal(env.fromKey, env.signalType, env.payload);
 			return;
 		}
@@ -20301,29 +20483,70 @@ var StudioClient = class {
 			this.handleWireMessage(env.payload);
 		}
 	}
+	isHostOrigin(msg, viaConn) {
+		if (msg.senderPeerId !== this.hostPeerId) return false;
+		if (this.hostClientKey && msg.clientKey !== this.hostClientKey) return false;
+		if (viaConn && viaConn.peer !== this.hostPeerId) return false;
+		return true;
+	}
+	replyDirectOrViaPeer(targetKey, msg, viaConn) {
+		if (viaConn && this.sendOnDataConn(viaConn, msg)) return;
+		this.sendToPeer(targetKey, msg);
+	}
+	purgeStaleTransfers(now = Date.now()) {
+		let removedActive = false;
+		for (const [txId, tx] of Array.from(this.incomingTransfers.entries())) {
+			if (this.incomingTransferQueue.includes(txId) && txId !== this.activeIncomingTransferId) continue;
+			if (now - tx.lastActivityAt > STALE_TRANSFER_TIMEOUT_MS) {
+				this.cleanupIncomingTransfer(txId);
+				if (this.activeIncomingTransferId === txId) {
+					this.activeIncomingTransferId = null;
+					removedActive = true;
+				}
+			}
+		}
+		if (removedActive) this.pumpIncomingTransferQueue();
+	}
 	handleWireMessage(msg, viaConn) {
 		if (msg.clientKey === this.clientKey) return;
 		if (msg.roomKey !== this.roomKey) return;
 		if (msg.type === "HELLO" && this.role === "host") {
 			const now = Date.now();
-			if (viaConn) this.dataConns.set(msg.clientKey, viaConn);
+			const alreadyParticipant = this.participants.has(msg.clientKey);
+			const alreadyPending = this.pendingGuests.has(msg.clientKey);
+			const existingParticipant = this.participants.get(msg.clientKey);
+			if (existingParticipant && existingParticipant.peerId !== msg.senderPeerId) return;
+			const existingPending = this.pendingGuests.get(msg.clientKey);
+			if (existingPending && existingPending.peerId !== msg.senderPeerId) return;
+			if (!alreadyParticipant && !alreadyPending) {
+				if (now - this.globalHelloTracker.windowStart > GLOBAL_HELLO_WINDOW_MS) {
+					this.globalHelloTracker.windowStart = now;
+					this.globalHelloTracker.count = 1;
+				} else {
+					this.globalHelloTracker.count += 1;
+					if (this.globalHelloTracker.count > GLOBAL_HELLO_MAX) return;
+				}
+			}
+			if (this.helloRateTracker.size > MAX_HELLO_TRACKER_ENTRIES) {
+				for (const [k, t] of Array.from(this.helloRateTracker.entries())) if (now - t.windowStart > GLOBAL_HELLO_WINDOW_MS && now >= t.blockedUntil) this.helloRateTracker.delete(k);
+			}
 			const tracker = this.helloRateTracker.get(msg.clientKey) || {
 				count: 0,
 				windowStart: now,
 				blockedUntil: 0
 			};
 			if (now < tracker.blockedUntil) {
-				this.sendToPeer(msg.clientKey, {
+				this.replyDirectOrViaPeer(msg.clientKey, {
 					type: "JOIN_REJECTED",
 					senderPeerId: this.myPeerId,
 					clientKey: this.clientKey,
 					roomKey: this.roomKey,
 					targetKey: msg.clientKey,
 					reason: getDictionary().logic.cooldownError
-				});
+				}, viaConn);
 				return;
 			}
-			if (!this.pendingGuests.has(msg.clientKey) && !this.participants.has(msg.clientKey)) {
+			if (!alreadyPending && !alreadyParticipant) {
 				if (now - tracker.windowStart > 15e3) {
 					tracker.windowStart = now;
 					tracker.count = 1;
@@ -20332,34 +20555,45 @@ var StudioClient = class {
 					if (tracker.count > 12) {
 						tracker.blockedUntil = now + 3e4;
 						this.helloRateTracker.set(msg.clientKey, tracker);
-						this.sendToPeer(msg.clientKey, {
+						this.replyDirectOrViaPeer(msg.clientKey, {
 							type: "JOIN_REJECTED",
 							senderPeerId: this.myPeerId,
 							clientKey: this.clientKey,
 							roomKey: this.roomKey,
 							targetKey: msg.clientKey,
 							reason: getDictionary().logic.rateLimitError
-						});
+						}, viaConn);
 						return;
 					}
 				}
 				this.helloRateTracker.set(msg.clientKey, tracker);
 			}
-			if (this.isLocked && !this.participants.has(msg.clientKey)) {
-				this.sendToPeer(msg.clientKey, {
+			if (this.isLocked && !alreadyParticipant || !alreadyParticipant && this.participants.size >= MAX_ROOM_PARTICIPANTS) {
+				this.replyDirectOrViaPeer(msg.clientKey, {
 					type: "JOIN_REJECTED",
 					senderPeerId: this.myPeerId,
 					clientKey: this.clientKey,
 					roomKey: this.roomKey,
 					targetKey: msg.clientKey,
 					reason: getDictionary().logic.roomLockedError
-				});
+				}, viaConn);
 				return;
 			}
 			const dict = getDictionary();
 			const safeGuestName = sanitizeDisplayName(msg.name, dict.lobby.defaultGuestName);
-			if (this.requireApproval && !this.participants.has(msg.clientKey)) {
-				const existingPending = this.pendingGuests.get(msg.clientKey);
+			if (this.requireApproval && !alreadyParticipant) {
+				if (!alreadyPending && this.pendingGuests.size >= MAX_PENDING_GUESTS) {
+					this.replyDirectOrViaPeer(msg.clientKey, {
+						type: "JOIN_REJECTED",
+						senderPeerId: this.myPeerId,
+						clientKey: this.clientKey,
+						roomKey: this.roomKey,
+						targetKey: msg.clientKey,
+						reason: dict.logic.rateLimitError
+					}, viaConn);
+					return;
+				}
+				if (viaConn) this.dataConns.set(msg.clientKey, viaConn);
 				this.pendingGuests.set(msg.clientKey, {
 					clientKey: msg.clientKey,
 					peerId: msg.senderPeerId,
@@ -20370,14 +20604,14 @@ var StudioClient = class {
 					viaConn
 				});
 				if (!existingPending) this.emitPendingGuests();
-				this.sendToPeer(msg.clientKey, {
+				this.replyDirectOrViaPeer(msg.clientKey, {
 					type: "JOIN_PENDING",
 					senderPeerId: this.myPeerId,
 					clientKey: this.clientKey,
 					roomKey: this.roomKey,
 					targetKey: msg.clientKey,
 					reason: dict.logic.waitingApprovalStatus
-				});
+				}, viaConn);
 				return;
 			}
 			this.admitGuestParticipant({
@@ -20390,6 +20624,7 @@ var StudioClient = class {
 			return;
 		}
 		if (msg.type === "JOIN_PENDING" && this.role === "guest" && msg.targetKey === this.clientKey) {
+			if (!this.isHostOrigin(msg, viaConn)) return;
 			if (this.guestTimeoutTimer) {
 				clearTimeout(this.guestTimeoutTimer);
 				this.guestTimeoutTimer = setTimeout(() => {
@@ -20405,12 +20640,14 @@ var StudioClient = class {
 			return;
 		}
 		if (msg.type === "JOIN_REJECTED" && this.role === "guest" && msg.targetKey === this.clientKey) {
+			if (!this.isHostOrigin(msg, viaConn)) return;
 			this.callbacks.onWaitingForApproval?.(null);
 			this.callbacks.onRoomError("REJECTED", msg.reason);
 			this.disconnect();
 			return;
 		}
 		if (msg.type === "WELCOME" && this.role === "guest") {
+			if (!this.isHostOrigin(msg, viaConn)) return;
 			this.hostClientKey = msg.clientKey;
 			if (viaConn) this.dataConns.set(msg.clientKey, viaConn);
 			if (!this.joined) {
@@ -20442,6 +20679,7 @@ var StudioClient = class {
 					this.isRecording = true;
 					this.activeSessionId = msg.recording.sessionId;
 					this.startedAtMs = msg.recording.startedAtMs;
+					this.activeBitDepth = msg.recording.bitDepth === 24 ? 24 : 16;
 					this.startLocalTrackRecording(msg.recording.sessionId);
 				}
 			} else {
@@ -20450,11 +20688,58 @@ var StudioClient = class {
 			}
 			return;
 		}
-		if (msg.type === "ROSTER_SYNC") {
+		if (msg.type === "ROSTER_SYNC" && this.role === "guest") {
+			if (!this.joined || !this.isHostOrigin(msg, viaConn)) return;
 			this.syncParticipants(msg.participants);
 			this.callbacks.onRosterSync(this.getOrderedParticipants());
 			return;
 		}
+		if (msg.type === "ROOM_CLOSED" && this.role === "guest") {
+			if (!this.isHostOrigin(msg, viaConn)) return;
+			this.handleHostClosedRoom(msg.reason);
+			return;
+		}
+		if (msg.type === "USER_KICK" && this.role === "guest" && (msg.targetKey === this.clientKey || msg.targetKey === "*")) {
+			if (!this.joined || !this.isHostOrigin(msg, viaConn)) return;
+			this.stopAllRecording();
+			this.callbacks.onKicked(msg.reason);
+			this.disconnect({ immediate: true });
+			return;
+		}
+		if (msg.type === "REC_START" && this.role === "guest") {
+			if (!this.joined || !this.isHostOrigin(msg, viaConn)) return;
+			if (!this.isRecording) {
+				const bitDepth = msg.bitDepth === 24 ? 24 : 16;
+				this.isRecording = true;
+				this.activeSessionId = msg.sessionId;
+				this.startedAtMs = msg.startedAtMs;
+				this.activeBitDepth = bitDepth;
+				this.callbacks.onRecordingStateSync({
+					isRecording: true,
+					sessionId: msg.sessionId,
+					startedAtMs: msg.startedAtMs,
+					bitDepth
+				});
+				this.startLocalTrackRecording(msg.sessionId);
+			}
+			return;
+		}
+		if (msg.type === "REC_STOP" && this.role === "guest") {
+			if (!this.joined || !this.isHostOrigin(msg, viaConn)) return;
+			if (this.isRecording) {
+				this.isRecording = false;
+				this.activeSessionId = "";
+				this.startedAtMs = 0;
+				this.callbacks.onRecordingStateSync({
+					isRecording: false,
+					sessionId: "",
+					startedAtMs: 0
+				});
+				this.stopAllRecording();
+			}
+			return;
+		}
+		if (!(this.joined && (this.participants.has(msg.clientKey) || this.role === "guest" && msg.clientKey === this.hostClientKey))) return;
 		if (msg.type === "USER_UPDATE") {
 			const existing = this.participants.get(msg.clientKey);
 			if (existing) {
@@ -20470,67 +20755,46 @@ var StudioClient = class {
 			}
 			return;
 		}
-		if (msg.type === "ROOM_CLOSED" && this.role === "guest") {
-			this.handleHostClosedRoom(msg.reason);
-			return;
-		}
 		if (msg.type === "USER_LEAVE") {
 			const leavingParticipant = this.participants.get(msg.clientKey);
 			if (this.role === "guest" && (msg.clientKey === this.hostClientKey || leavingParticipant?.role === "host")) {
+				if (!this.isHostOrigin(msg, viaConn)) return;
 				this.handleHostClosedRoom(getDictionary().logic.hostClosedRoom);
 				return;
 			}
+			if (this.role === "guest" && viaConn && !this.isHostOrigin(msg, viaConn)) return;
 			this.removeRemoteParticipant(msg.clientKey);
 			this.callbacks.onRosterSync(this.getOrderedParticipants());
 			if (this.role === "host") this.broadcastRoster();
 			return;
 		}
-		if (msg.type === "USER_KICK" && (msg.targetKey === this.clientKey || msg.targetKey === "*")) {
-			this.stopAllRecording();
-			this.callbacks.onKicked(msg.reason);
-			this.disconnect({ immediate: true });
-			return;
-		}
-		if (msg.type === "REC_START" && this.role === "guest") {
-			if (!this.isRecording) {
-				this.isRecording = true;
-				this.activeSessionId = msg.sessionId;
-				this.startedAtMs = msg.startedAtMs;
-				this.callbacks.onRecordingStateSync({
-					isRecording: true,
-					sessionId: msg.sessionId,
-					startedAtMs: msg.startedAtMs
-				});
-				this.startLocalTrackRecording(msg.sessionId);
-			}
-			return;
-		}
-		if (msg.type === "REC_STOP" && this.role === "guest") {
-			if (this.isRecording) {
-				this.isRecording = false;
-				this.activeSessionId = "";
-				this.startedAtMs = 0;
-				this.callbacks.onRecordingStateSync({
-					isRecording: false,
-					sessionId: "",
-					startedAtMs: 0
-				});
-				this.stopAllRecording();
-			}
-			return;
-		}
 		if (msg.type === "METER_SYNC") {
+			const now = Date.now();
+			if (now - (this.remoteMeterTimestamps.get(msg.clientKey) || 0) < METER_MIN_INTERVAL_MS) return;
+			this.remoteMeterTimestamps.set(msg.clientKey, now);
+			const safeLevelPct = Number.isFinite(msg.levelPct) ? Math.max(0, Math.min(100, msg.levelPct)) : 0;
+			const safeDbfs = Number.isFinite(msg.dbfs) ? Math.max(-60, Math.min(0, msg.dbfs)) : -60;
 			this.callbacks.onRemoteMeterTelemetry(msg.clientKey, {
-				levelPct: msg.levelPct,
-				dbfs: msg.dbfs,
-				isTalking: msg.isTalking,
-				isClipping: msg.isClipping,
-				updatedAt: Date.now()
+				levelPct: safeLevelPct,
+				dbfs: safeDbfs,
+				isTalking: Boolean(msg.isTalking),
+				isClipping: Boolean(msg.isClipping),
+				updatedAt: now
 			});
 			return;
 		}
 		if (msg.type === "FILE_INIT") {
-			if (!Number.isFinite(msg.totalChunks) || !Number.isFinite(msg.totalBytes) || msg.totalChunks <= 0 || msg.totalChunks > MAX_TRANSFER_CHUNKS || msg.totalBytes <= 44 || msg.totalBytes > MAX_TRANSFER_BYTES) return;
+			if (this.role === "guest" && (!this.isHostOrigin(msg, viaConn) || msg.kind !== "mix")) return;
+			const now = Date.now();
+			this.purgeStaleTransfers(now);
+			if (!msg.transferId || typeof msg.transferId !== "string" || this.incomingTransfers.has(msg.transferId) || msg.mime !== "audio/wav" || !Number.isInteger(msg.totalChunks) || !Number.isFinite(msg.totalBytes) || msg.totalChunks <= 0 || msg.totalChunks > MAX_TRANSFER_CHUNKS || msg.totalBytes <= 44 || msg.totalBytes > MAX_TRANSFER_BYTES || msg.totalBytes < msg.totalChunks || this.incomingTransfers.size >= MAX_CONCURRENT_INCOMING_TRANSFERS) return;
+			let activeSenderTransfers = 0;
+			let activeTotalBytes = 0;
+			for (const tx of this.incomingTransfers.values()) {
+				if (tx.fromKey === msg.clientKey) activeSenderTransfers += 1;
+				activeTotalBytes += tx.totalBytes;
+			}
+			if (activeSenderTransfers >= MAX_CONCURRENT_TRANSFERS_PER_SENDER || activeTotalBytes + msg.totalBytes > MAX_INCOMING_TOTAL_BYTES) return;
 			const dict = getDictionary();
 			const safeFrom = sanitizeDisplayName(msg.fromName, this.role === "host" ? dict.lobby.defaultGuestName : dict.lobby.defaultHostName);
 			const cleanName = sanitizeFileName(msg.filename);
@@ -20540,16 +20804,25 @@ var StudioClient = class {
 				fromKey: msg.clientKey,
 				fromName: safeFrom,
 				filename: safeFile,
-				mime: msg.mime || "audio/wav",
+				mime: "audio/wav",
 				kind: inferredKind,
 				total: msg.totalChunks,
 				totalBytes: msg.totalBytes,
 				receivedCount: 0,
 				receivedBytes: 0,
-				chunks: new Array(msg.totalChunks)
+				lastActivityAt: now,
+				chunks: new Array(msg.totalChunks),
+				nextBlobIndex: 0,
+				pendingBlobBatch: [],
+				pendingBlobBatchBytes: 0,
+				blobParts: [],
+				headerBytes: /* @__PURE__ */ new Uint8Array(44),
+				headerBytesFilled: 0,
+				headerValid: null
 			});
+			this.incomingTransferQueue.push(msg.transferId);
 			if (this.role === "host") this.markFallbackTransferActive(msg.clientKey);
-			this.updateReceivingBatchProgress(safeFrom);
+			this.pumpIncomingTransferQueue();
 			return;
 		}
 		if (msg.type === "FILE_CHUNK") {
@@ -20557,6 +20830,16 @@ var StudioClient = class {
 			return;
 		}
 		if (msg.type === "FILE_ACK") {
+			if (msg.index === -1) {
+				const waiter = this.grantWaiters.get(msg.transferId);
+				if (waiter) waiter.resolve(true);
+				return;
+			}
+			if (msg.index === -2) {
+				const waiter = this.grantWaiters.get(msg.transferId);
+				if (waiter) waiter.resetTimer();
+				return;
+			}
 			const key = `${msg.transferId}_${msg.index}`;
 			const resolve = this.ackWaiters.get(key);
 			if (resolve) {
@@ -20565,7 +20848,14 @@ var StudioClient = class {
 			}
 			return;
 		}
-		if (msg.type === "FILE_DONE") return;
+		if (msg.type === "FILE_DONE") {
+			if (!msg.ok) {
+				const waiter = this.grantWaiters.get(msg.transferId);
+				if (waiter) waiter.resolve(false);
+				this.clearTransferAckWaiters(msg.transferId);
+			}
+			return;
+		}
 	}
 	getOrderedParticipants() {
 		return Array.from(this.participants.values()).sort((a, b) => {
@@ -20609,6 +20899,18 @@ var StudioClient = class {
 	removeRemoteParticipant(remoteKey) {
 		this.participants.delete(remoteKey);
 		this.dataConns.delete(remoteKey);
+		this.remoteMeterTimestamps.delete(remoteKey);
+		let clearedActiveTransfer = false;
+		for (const [txId, tx] of Array.from(this.incomingTransfers.entries())) if (tx.fromKey === remoteKey) {
+			this.cleanupIncomingTransfer(txId);
+			if (this.activeIncomingTransferId === txId) {
+				this.activeIncomingTransferId = null;
+				clearedActiveTransfer = true;
+			}
+		}
+		this.incomingTransferQueue = this.incomingTransferQueue.filter((txId) => this.incomingTransfers.has(txId));
+		if (clearedActiveTransfer) this.pumpIncomingTransferQueue();
+		else if (this.incomingTransferQueue.length === 0 && !this.activeIncomingTransferId) this.stopQueueHeartbeatTimer();
 		const call = this.mediaConns.get(remoteKey);
 		if (call) {
 			try {
@@ -20790,17 +21092,19 @@ var StudioClient = class {
 	createSegmentRecorder(stream, idbSessionId, userName, kind, onDone) {
 		const ctx = this.callbacks.getAudioContext();
 		if (!ctx) return null;
+		const bitDepth = this.activeBitDepth;
 		const recorder = new WavStreamRecorder(ctx, stream, (pcmBlob, sampleRate) => {
 			writeSegmentIDB(idbSessionId, {
 				room: this.roomId,
 				userName,
 				kind,
-				sampleRate
+				sampleRate,
+				bitDepth
 			}, pcmBlob);
 		}, async (wavBlob) => {
 			await onDone(wavBlob);
 			await clearSessionIDB(idbSessionId);
-		});
+		}, bitDepth);
 		recorder.start();
 		return recorder;
 	}
@@ -20829,16 +21133,6 @@ var StudioClient = class {
 				blob,
 				progressLabel: getDictionary().logic.sendingLocalTrack
 			});
-			else if (this.role === "host") {
-				const hostShareName = filename.replace(/_local\.(wav|webm)$/i, "_host.wav");
-				this.distributeTrackToGuests({
-					filename: hostShareName,
-					fromName: `${myName}${getDictionary().logic.hostLabelSuffix}`,
-					kind: "local",
-					blob,
-					excludeKey: this.clientKey
-				});
-			}
 		});
 	}
 	startHostRemoteAndMixRecording(sessionId) {
@@ -20906,13 +21200,6 @@ var StudioClient = class {
 			kind: "track",
 			participantName: labelName,
 			autoDownload: true
-		});
-		if (this.role === "host") this.distributeTrackToGuests({
-			filename: entry.filename,
-			fromName: labelName,
-			kind: "track",
-			blob: entry.blob,
-			excludeKey: remoteKey
 		});
 	}
 	markFallbackTransferActive(remoteKey) {
@@ -21004,12 +21291,103 @@ var StudioClient = class {
 			});
 		});
 	}
+	waitForTransferGrant(transferId, timeoutMs = TRANSFER_GRANT_TIMEOUT_MS) {
+		return new Promise((resolve) => {
+			let settled = false;
+			let timer;
+			const finish = (granted) => {
+				if (settled) return;
+				settled = true;
+				clearTimeout(timer);
+				this.grantWaiters.delete(transferId);
+				resolve(granted);
+			};
+			const resetTimer = () => {
+				if (settled) return;
+				clearTimeout(timer);
+				timer = setTimeout(() => finish(false), timeoutMs);
+			};
+			timer = setTimeout(() => finish(false), timeoutMs);
+			this.grantWaiters.set(transferId, {
+				resetTimer,
+				resolve: finish
+			});
+		});
+	}
 	clearTransferAckWaiters(transferId) {
 		const prefix = `${transferId}_`;
 		for (const [key, resolver] of Array.from(this.ackWaiters.entries())) if (key.startsWith(prefix)) {
 			this.ackWaiters.delete(key);
 			resolver(false);
 		}
+	}
+	cleanupIncomingTransfer(transferId) {
+		const entry = this.incomingTransfers.get(transferId);
+		if (entry) {
+			entry.chunks = [];
+			entry.pendingBlobBatch = [];
+			entry.pendingBlobBatchBytes = 0;
+			entry.blobParts = [];
+			this.incomingTransfers.delete(transferId);
+		}
+		this.incomingTransferQueue = this.incomingTransferQueue.filter((id) => id !== transferId);
+	}
+	ensureQueueHeartbeatTimer() {
+		if (this.queueHeartbeatTimer) return;
+		this.queueHeartbeatTimer = setInterval(() => {
+			if (!this.joined) {
+				this.stopQueueHeartbeatTimer();
+				return;
+			}
+			const now = Date.now();
+			this.purgeStaleTransfers(now);
+			for (const queuedId of this.incomingTransferQueue) {
+				if (queuedId === this.activeIncomingTransferId) continue;
+				const tx = this.incomingTransfers.get(queuedId);
+				if (!tx) continue;
+				tx.lastActivityAt = now;
+				if (this.role === "host") this.markFallbackTransferActive(tx.fromKey);
+				this.sendToPeer(tx.fromKey, {
+					type: "FILE_ACK",
+					senderPeerId: this.myPeerId,
+					clientKey: this.clientKey,
+					roomKey: this.roomKey,
+					transferId: queuedId,
+					index: -2
+				});
+			}
+			if (!this.activeIncomingTransferId && this.incomingTransferQueue.length === 0) this.stopQueueHeartbeatTimer();
+		}, TRANSFER_QUEUE_HEARTBEAT_MS);
+	}
+	stopQueueHeartbeatTimer() {
+		if (this.queueHeartbeatTimer) {
+			clearInterval(this.queueHeartbeatTimer);
+			this.queueHeartbeatTimer = null;
+		}
+	}
+	pumpIncomingTransferQueue() {
+		while (this.incomingTransferQueue.length > 0 && !this.incomingTransfers.has(this.incomingTransferQueue[0])) this.incomingTransferQueue.shift();
+		if (this.activeIncomingTransferId && !this.incomingTransfers.has(this.activeIncomingTransferId)) this.activeIncomingTransferId = null;
+		if (!this.activeIncomingTransferId && this.incomingTransferQueue.length > 0) {
+			const nextId = this.incomingTransferQueue.shift();
+			const entry = this.incomingTransfers.get(nextId);
+			if (entry) {
+				this.activeIncomingTransferId = nextId;
+				entry.lastActivityAt = Date.now();
+				if (this.role === "host") this.markFallbackTransferActive(entry.fromKey);
+				this.sendToPeer(entry.fromKey, {
+					type: "FILE_ACK",
+					senderPeerId: this.myPeerId,
+					clientKey: this.clientKey,
+					roomKey: this.roomKey,
+					transferId: nextId,
+					index: -1
+				});
+				this.updateReceivingBatchProgress(entry.fromName);
+			}
+		}
+		if (this.activeIncomingTransferId || this.incomingTransferQueue.length > 0) this.ensureQueueHeartbeatTimer();
+		else this.stopQueueHeartbeatTimer();
 	}
 	async waitForDataChannelDrain(targetKey) {
 		const dc = this.dataConns.get(targetKey)?.dataChannel;
@@ -21095,25 +21473,27 @@ var StudioClient = class {
 		const { targetKey } = task;
 		if (!this.joined || !targetKey) return true;
 		if (targetKey !== this.hostClientKey && !this.participants.has(targetKey)) return true;
-		const buffer = await task.blob.arrayBuffer();
-		if (!isValidWavBytes(new Uint8Array(buffer))) return true;
-		const chunks = splitArrayBuffer(buffer, TRANSFER_CHUNK_BYTES);
-		const total = chunks.length;
-		if (total === 0) return true;
-		const transferId = `tx_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+		const totalBytes = task.blob.size;
+		if (totalBytes <= 44 || totalBytes > MAX_TRANSFER_BYTES) return true;
+		const headerBuf = await task.blob.slice(0, 44).arrayBuffer();
+		if (!isValidWavHeader(new Uint8Array(headerBuf), totalBytes)) return true;
+		const total = Math.ceil(totalBytes / TRANSFER_CHUNK_BYTES);
+		if (total === 0 || total > MAX_TRANSFER_CHUNKS) return true;
+		const transferId = generateSecureToken("tx", 8);
 		const currentFileNumber = this.outboundBatchCompletedFiles + 1;
 		const emitSendPct = (fileBytesAcked) => {
 			const doneTotal = this.outboundBatchCompletedBytes + fileBytesAcked;
-			const totalBytes = Math.max(this.outboundBatchTotalBytes, this.outboundBatchCompletedBytes + buffer.byteLength);
+			const batchBytes = Math.max(this.outboundBatchTotalBytes, this.outboundBatchCompletedBytes + totalBytes);
 			this.setSendingProgress({
 				label: task.progressLabel,
-				percent: computeTransferPercent(doneTotal, totalBytes),
+				percent: computeTransferPercent(doneTotal, batchBytes),
 				currentFile: currentFileNumber,
 				totalFiles: Math.max(currentFileNumber, this.outboundBatchTotalFiles),
 				status: "transferring"
 			});
 		};
 		emitSendPct(0);
+		const grantPromise = this.waitForTransferGrant(transferId, TRANSFER_GRANT_TIMEOUT_MS);
 		this.sendToPeer(targetKey, {
 			type: "FILE_INIT",
 			senderPeerId: this.myPeerId,
@@ -21125,13 +21505,18 @@ var StudioClient = class {
 			mime: "audio/wav",
 			kind: task.kind,
 			totalChunks: total,
-			totalBytes: buffer.byteLength
+			totalBytes
 		});
+		if (!await grantPromise || !this.joined) return false;
 		const inFlight = /* @__PURE__ */ new Map();
 		let nextToSend = 0;
 		let baseIndex = 0;
 		let fileBytesAcked = 0;
 		const sendChunkWithRetry = async (index) => {
+			const start = index * TRANSFER_CHUNK_BYTES;
+			const end = Math.min(totalBytes, start + TRANSFER_CHUNK_BYTES);
+			const sliceBuffer = await task.blob.slice(start, end).arrayBuffer();
+			const chunkBytes = new Uint8Array(sliceBuffer);
 			for (let attempt = 0; attempt < 3; attempt++) {
 				if (!this.joined) return false;
 				if (attempt > 0) {
@@ -21146,10 +21531,10 @@ var StudioClient = class {
 					roomKey: this.roomKey,
 					transferId,
 					index,
-					data: chunks[index]
+					data: chunkBytes
 				});
 				if (await waitPromise) {
-					fileBytesAcked += chunks[index].byteLength;
+					fileBytesAcked += chunkBytes.byteLength;
 					emitSendPct(fileBytesAcked);
 					return true;
 				}
@@ -21183,15 +21568,44 @@ var StudioClient = class {
 		return true;
 	}
 	handleIncomingFileChunk(msg) {
+		if (msg.transferId !== this.activeIncomingTransferId) return;
 		const entry = this.incomingTransfers.get(msg.transferId);
 		if (!entry) return;
+		if (msg.clientKey !== entry.fromKey) return;
+		if (!Number.isInteger(msg.index) || msg.index < 0 || msg.index >= entry.total) return;
 		const bytes = toUint8Array(msg.data);
-		if (!bytes) return;
-		if (!entry.chunks[msg.index]) {
-			entry.chunks[msg.index] = bytes;
-			entry.receivedCount += 1;
-			entry.receivedBytes += bytes.byteLength;
+		if (!bytes || bytes.byteLength === 0 || bytes.byteLength > MAX_CHUNK_WIRE_BYTES) return;
+		if (msg.index < entry.nextBlobIndex || entry.chunks[msg.index]) {
+			entry.lastActivityAt = Date.now();
+			this.sendToPeer(entry.fromKey, {
+				type: "FILE_ACK",
+				senderPeerId: this.myPeerId,
+				clientKey: this.clientKey,
+				roomKey: this.roomKey,
+				transferId: msg.transferId,
+				index: msg.index
+			});
+			return;
 		}
+		if (entry.receivedBytes + bytes.byteLength > entry.totalBytes) {
+			this.sendToPeer(entry.fromKey, {
+				type: "FILE_DONE",
+				senderPeerId: this.myPeerId,
+				clientKey: this.clientKey,
+				roomKey: this.roomKey,
+				transferId: msg.transferId,
+				ok: false
+			});
+			this.cleanupIncomingTransfer(msg.transferId);
+			this.activeIncomingTransferId = null;
+			if (this.role === "host") this.flushFallbackTrack(entry.fromKey);
+			this.pumpIncomingTransferQueue();
+			return;
+		}
+		entry.chunks[msg.index] = bytes;
+		entry.receivedCount += 1;
+		entry.receivedBytes += bytes.byteLength;
+		entry.lastActivityAt = Date.now();
 		if (this.role === "host") this.markFallbackTransferActive(entry.fromKey);
 		this.sendToPeer(entry.fromKey, {
 			type: "FILE_ACK",
@@ -21201,73 +21615,105 @@ var StudioClient = class {
 			transferId: msg.transferId,
 			index: msg.index
 		});
-		if (entry.receivedCount < entry.total) {
-			this.updateReceivingBatchProgress(entry.fromName);
-			return;
-		}
-		if (entry.receivedCount === entry.total) {
-			const merged = new Uint8Array(entry.totalBytes);
-			let offset = 0;
-			let complete = true;
-			for (let i = 0; i < entry.total; i++) {
-				const chunk = entry.chunks[i];
-				if (!chunk || offset + chunk.byteLength > entry.totalBytes) {
-					complete = false;
-					break;
+		while (entry.nextBlobIndex < entry.total) {
+			const chunk = entry.chunks[entry.nextBlobIndex];
+			if (!chunk) break;
+			if (entry.headerValid === null) {
+				const needed = 44 - entry.headerBytesFilled;
+				if (needed > 0) {
+					const take = Math.min(needed, chunk.byteLength);
+					entry.headerBytes.set(chunk.subarray(0, take), entry.headerBytesFilled);
+					entry.headerBytesFilled += take;
 				}
-				merged.set(chunk, offset);
-				offset += chunk.byteLength;
+				if (entry.headerBytesFilled === 44) entry.headerValid = isValidWavHeader(entry.headerBytes, entry.totalBytes);
 			}
-			const valid = complete && offset === entry.totalBytes && isValidWavBytes(merged);
-			this.incomingTransfers.delete(msg.transferId);
-			this.sendToPeer(entry.fromKey, {
-				type: "FILE_DONE",
-				senderPeerId: this.myPeerId,
-				clientKey: this.clientKey,
-				roomKey: this.roomKey,
-				transferId: msg.transferId,
-				ok: valid
-			});
-			if (valid) {
-				if (this.role === "host") {
-					this.uploadedGuestsForActiveSession.add(entry.fromKey);
-					this.discardFallbackTrack(entry.fromKey);
-				}
-				if (this.incomingTransfers.size > 0) {
-					const nextEntry = this.incomingTransfers.values().next().value;
-					if (nextEntry) this.updateReceivingBatchProgress(nextEntry.fromName);
-				} else this.setReceivingProgress({
-					label: getDictionary().logic.receivedTrackLabel(entry.fromName),
-					percent: 100,
-					currentFile: 1,
-					totalFiles: 1,
-					status: "done"
-				}, 2200);
-				const mergedBlob = new Blob([merged.slice().buffer], { type: "audio/wav" });
-				this.callbacks.onFileSaved({
-					filename: entry.filename,
-					blob: mergedBlob,
-					kind: entry.kind,
-					participantName: entry.fromName,
-					autoDownload: true
+			entry.chunks[entry.nextBlobIndex] = void 0;
+			entry.pendingBlobBatch.push(chunk.slice().buffer);
+			entry.pendingBlobBatchBytes += chunk.byteLength;
+			entry.nextBlobIndex += 1;
+			if (entry.headerValid === false) {
+				this.sendToPeer(entry.fromKey, {
+					type: "FILE_DONE",
+					senderPeerId: this.myPeerId,
+					clientKey: this.clientKey,
+					roomKey: this.roomKey,
+					transferId: msg.transferId,
+					ok: false
 				});
-				if (this.role === "host") this.distributeTrackToGuests({
-					filename: entry.filename,
-					fromName: entry.fromName,
-					kind: entry.kind,
-					blob: mergedBlob,
-					excludeKey: entry.fromKey
-				});
-			} else {
+				this.cleanupIncomingTransfer(msg.transferId);
+				this.activeIncomingTransferId = null;
 				if (this.role === "host") this.flushFallbackTrack(entry.fromKey);
-				this.setReceivingProgress({
+				this.pumpIncomingTransferQueue();
+				if (this.incomingTransfers.size === 0) this.setReceivingProgress({
 					label: this.role === "host" ? getDictionary().logic.trackVerifyFallback : getDictionary().logic.trackVerifyFailed,
 					percent: 100,
 					currentFile: 1,
 					totalFiles: 1,
 					status: "error"
 				}, 4e3);
+				return;
 			}
+			if (entry.pendingBlobBatchBytes >= BLOB_BATCH_FLUSH_BYTES) {
+				entry.blobParts.push(new Blob(entry.pendingBlobBatch, { type: "application/octet-stream" }));
+				entry.pendingBlobBatch = [];
+				entry.pendingBlobBatchBytes = 0;
+			}
+		}
+		if (entry.receivedCount < entry.total) {
+			this.updateReceivingBatchProgress(entry.fromName);
+			return;
+		}
+		if (entry.pendingBlobBatch.length > 0) {
+			entry.blobParts.push(new Blob(entry.pendingBlobBatch, { type: "application/octet-stream" }));
+			entry.pendingBlobBatch = [];
+			entry.pendingBlobBatchBytes = 0;
+		}
+		const mergedBlob = new Blob(entry.blobParts, { type: "audio/wav" });
+		const valid = entry.nextBlobIndex === entry.total && entry.headerValid === true && mergedBlob.size === entry.totalBytes;
+		const savedFilename = entry.filename;
+		const savedKind = entry.kind;
+		const savedFromName = entry.fromName;
+		const savedFromKey = entry.fromKey;
+		this.cleanupIncomingTransfer(msg.transferId);
+		this.activeIncomingTransferId = null;
+		this.sendToPeer(savedFromKey, {
+			type: "FILE_DONE",
+			senderPeerId: this.myPeerId,
+			clientKey: this.clientKey,
+			roomKey: this.roomKey,
+			transferId: msg.transferId,
+			ok: valid
+		});
+		if (valid) {
+			if (this.role === "host") {
+				this.uploadedGuestsForActiveSession.add(savedFromKey);
+				this.discardFallbackTrack(savedFromKey);
+			}
+			this.callbacks.onFileSaved({
+				filename: savedFilename,
+				blob: mergedBlob,
+				kind: savedKind,
+				participantName: savedFromName,
+				autoDownload: true
+			});
+			this.pumpIncomingTransferQueue();
+			if (this.incomingTransfers.size === 0) this.setReceivingProgress({
+				label: getDictionary().logic.receivedTrackLabel(savedFromName),
+				percent: 100,
+				currentFile: 1,
+				totalFiles: 1,
+				status: "done"
+			}, 2200);
+		} else {
+			if (this.role === "host") this.flushFallbackTrack(savedFromKey);
+			this.pumpIncomingTransferQueue();
+			if (this.incomingTransfers.size === 0) this.setReceivingProgress({
+				label: this.role === "host" ? getDictionary().logic.trackVerifyFallback : getDictionary().logic.trackVerifyFailed,
+				percent: 100,
+				currentFile: 1,
+				totalFiles: 1,
+				status: "error"
+			}, 4e3);
 		}
 	}
 };
@@ -22771,7 +23217,7 @@ function ThemePicker({ currentTheme, onSelectTheme }) {
 	});
 }
 // src/components/TopBar.tsx
-function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme, onNavigate, onLeaveRoom, onTriggerMicSetup, onOpenGuide }) {
+function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme, onNavigate, onTriggerMicSetup, onOpenGuide }) {
 	const { t } = useLanguage();
 	const isOnlineActive = activeSection === "lobby" || activeSection === "studio";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
@@ -22842,15 +23288,7 @@ function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme,
 							currentTheme,
 							onSelectTheme
 						}),
-						inRoom ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: onLeaveRoom,
-							className: "inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl border border-red-500/40 bg-red-500/12 px-2 py-1 text-[11px] font-semibold text-red-700 dark:text-red-300 transition-colors hover:bg-red-500/20 cursor-pointer sm:min-h-[40px] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, {
-								className: "h-3.5 w-3.5",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.brand.leaveRoom })]
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: onTriggerMicSetup,
 							className: "inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl bg-[var(--studio-accent)] px-2 py-1 text-[11px] font-semibold text-[var(--studio-accent-text)] transition-colors hover:bg-[var(--studio-accent-hover)] cursor-pointer sm:min-h-[40px] sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs",
@@ -23924,29 +24362,36 @@ function HostMusicPlayer({ mixer, tracks, activeTrackId, isPlaying, isLooping, m
 	});
 }
 // src/components/MetallicRecordButton.tsx
-function MetallicRecordButton({ isRecording, disabled = false, onToggle }) {
+function MetallicRecordButton({ isRecording, disabled = false, inline = false, onToggle }) {
 	const { t } = useLanguage();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "flex flex-col items-center gap-1.5 shrink-0",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-			type: "button",
-			onClick: onToggle,
-			disabled,
-			"aria-pressed": isRecording,
-			"aria-label": isRecording ? t.studio.recBtnAriaStop : t.studio.recBtnAriaStart,
-			className: `metal-rec-bezel relative grid h-16 w-16 place-items-center rounded-full p-1 transition-transform duration-150 ease-out cursor-pointer hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-400 sm:h-20 sm:w-20 ${isRecording ? "ring-2 ring-amber-400 ring-offset-2 ring-offset-[var(--studio-surface)]" : ""}`,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: `grid h-full w-full place-items-center rounded-full border border-white/20 transition-all duration-150 ${isRecording ? "metal-rec-dome-active" : "metal-rec-dome"}`,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `block bg-white shadow-[0_0_10px_rgba(255,255,255,0.75)] transition-all duration-150 ${isRecording ? "h-4 w-4 rounded-[4px] sm:h-5 sm:w-5" : "h-5 w-5 rounded-full sm:h-6 sm:w-6"}` })
+		className: inline ? "flex items-center gap-2.5 shrink-0" : "flex flex-col items-center gap-1.5 shrink-0",
+		children: [
+			inline && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "text-xs font-bold tracking-wide whitespace-nowrap text-[var(--studio-text)]",
+				children: isRecording ? t.studio.recBtnStop : t.studio.recBtnStart
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				onClick: onToggle,
+				disabled,
+				"aria-pressed": isRecording,
+				"aria-label": isRecording ? t.studio.recBtnAriaStop : t.studio.recBtnAriaStart,
+				className: `metal-rec-bezel relative grid place-items-center rounded-full p-1 transition-transform duration-150 ease-out cursor-pointer hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-400 ${inline ? "h-12 w-12 sm:h-13 sm:w-13" : "h-16 w-16 sm:h-20 sm:w-20"} ${isRecording ? "ring-2 ring-amber-400 ring-offset-2 ring-offset-[var(--studio-surface)]" : ""}`,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: `grid h-full w-full place-items-center rounded-full border border-white/20 transition-all duration-150 ${isRecording ? "metal-rec-dome-active" : "metal-rec-dome"}`,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `block bg-white shadow-[0_0_10px_rgba(255,255,255,0.75)] transition-all duration-150 ${inline ? isRecording ? "h-3.5 w-3.5 rounded-[3px]" : "h-4 w-4 rounded-full" : isRecording ? "h-4 w-4 rounded-[4px] sm:h-5 sm:w-5" : "h-5 w-5 rounded-full sm:h-6 sm:w-6"}` })
+				})
+			}),
+			!inline && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "text-[11px] font-semibold tracking-wide whitespace-nowrap text-[var(--studio-text)] sm:text-xs",
+				children: isRecording ? t.studio.recBtnStop : t.studio.recBtnStart
 			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-			className: "text-[11px] font-semibold tracking-wide text-[var(--studio-text)] sm:text-xs",
-			children: isRecording ? t.studio.recBtnStop : t.studio.recBtnStart
-		})]
+		]
 	});
 }
 // src/components/StudioWorkspace.tsx
-function StudioWorkspace({ roomId, role, clientKey, participants, recording, securityPolicy, pendingGuests, remoteStreamKeys, remoteTelemetries, gains, micStatus, micLabel, micError, audioPlaybackBlocked, devices, selectedDeviceId, isMuted, transferProgress, mixer, onToggleRecording, onRenameSelf, onChangeGain, onToggleMute, onKickGuest, onToggleRoomLock, onToggleRequireApproval, onApprovePendingGuest, onRejectPendingGuest, onSelectDevice, onRetryMic, onUnlockAudioAndMic, onUseFallback, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume }) {
+function StudioWorkspace({ roomId, role, clientKey, participants, recording, securityPolicy, pendingGuests, remoteStreamKeys, remoteTelemetries, gains, micStatus, micLabel, micError, audioPlaybackBlocked, devices, selectedDeviceId, isMuted, bitDepth, transferProgress, mixer, onChangeBitDepth, onLeaveRoom, onToggleRecording, onRenameSelf, onChangeGain, onToggleMute, onKickGuest, onToggleRoomLock, onToggleRequireApproval, onApprovePendingGuest, onRejectPendingGuest, onSelectDevice, onRetryMic, onUnlockAudioAndMic, onUseFallback, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume }) {
 	const { locale, t } = useLanguage();
 	const [elapsedMs, setElapsedMs] = (0, import_react.useState)(0);
 	const [copiedInvite, setCopiedInvite] = (0, import_react.useState)(false);
@@ -24000,85 +24445,135 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 shadow-sm sm:p-4",
+				className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-2.5 shadow-sm sm:p-3.5",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between gap-4",
+						className: "flex items-center justify-between gap-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0 flex-1 space-y-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center gap-2 text-xs text-[var(--studio-text-muted)]",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "font-mono font-bold text-[var(--studio-text)]",
-										children: t.studio.roomNumber(roomId)
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"aria-hidden": "true",
-										children: "·"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.studio.onlineCount(participants.length) }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										"aria-hidden": "true",
-										children: "·"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "inline-flex items-center gap-1.5 font-semibold text-[var(--studio-text)]",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-2.5 w-2.5 rounded-full ${recording.isRecording ? "bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.85)]" : "bg-[var(--studio-border)]"}` }), recording.isRecording ? t.studio.recordingActive : t.studio.recordingStandby]
-									})
-								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex flex-wrap items-center gap-2 sm:gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									"data-testid": "recording-timer",
-									className: "rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3.5 py-1.5 font-mono text-xl font-bold tracking-wider text-[var(--studio-text)] sm:px-4 sm:py-2 sm:text-2xl",
-									style: { fontVariantNumeric: "tabular-nums" },
-									children: formatTimecode(elapsedMs)
-								}), inviteInfo.isUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: handleCopyInvite,
-									className: "inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3.5 py-2 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
-									children: copiedInvite ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
-										className: "h-4 w-4 text-emerald-600 dark:text-emerald-400",
-										"aria-hidden": "true"
-									}), t.studio.copiedInvite] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, {
-										className: "h-4 w-4 text-[var(--studio-accent)]",
-										"aria-hidden": "true"
-									}), t.studio.copyInvite] })
-								})]
-							})]
-						}), role === "host" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MetallicRecordButton, {
-							isRecording: recording.isRecording,
-							onToggle: onToggleRecording
-						})]
-					}),
-					role === "guest" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "mt-3 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)]/65 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--studio-text)]",
-						children: recording.isRecording ? t.studio.guestBannerRecording : t.studio.guestBannerStandby
-					}),
-					role === "host" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-3.5 flex flex-wrap items-center gap-2 border-t border-[var(--studio-border)] pt-3",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: onToggleRoomLock,
-							"aria-pressed": securityPolicy.isLocked,
-							className: `inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${securityPolicy.isLocked ? "border-red-500/45 bg-red-500/12 text-red-700 dark:text-red-300" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
-							children: [securityPolicy.isLocked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
-								className: "h-3.5 w-3.5",
-								"aria-hidden": "true"
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LockOpen, {
-								className: "h-3.5 w-3.5 text-[var(--studio-accent)]",
-								"aria-hidden": "true"
-							}), securityPolicy.isLocked ? t.studio.lockBtnLocked : t.studio.lockBtnUnlocked]
+							className: "min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--studio-text-muted)]",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-mono font-bold text-[var(--studio-text)]",
+									children: t.studio.roomNumber(roomId)
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"aria-hidden": "true",
+									children: "·"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.studio.onlineCount(participants.length) }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									"aria-hidden": "true",
+									children: "·"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1.5 font-semibold text-[var(--studio-text)]",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-2 w-2 rounded-full ${recording.isRecording ? "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.85)]" : "bg-[var(--studio-border)]"}` }), recording.isRecording ? `${t.studio.recordingActive} · ${recording.bitDepth === 24 ? "24-bit" : "16-bit"}` : t.studio.recordingStandby]
+								})
+							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
-							onClick: onToggleRequireApproval,
-							"aria-pressed": securityPolicy.requireApproval,
-							className: `inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${securityPolicy.requireApproval ? "border-emerald-500/45 bg-emerald-500/12 text-emerald-800 dark:text-emerald-200" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {
+							onClick: onLeaveRoom,
+							className: "inline-flex min-h-[34px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl border border-red-500/40 bg-red-500/12 px-2.5 py-1 text-xs font-semibold text-red-700 dark:text-red-300 transition-colors hover:bg-red-500/20 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
-							}), securityPolicy.requireApproval ? t.studio.approvalBtnOn : t.studio.approvalBtnOff]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.brand.leaveRoom })]
+						})]
+					}),
+					role === "host" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-2 grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2",
+						children: [
+							inviteInfo.isUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: handleCopyInvite,
+								className: "inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2.5 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] sm:justify-start sm:px-3 cursor-pointer",
+								children: copiedInvite ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+									className: "h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: t.studio.copiedInvite
+								})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, {
+									className: "h-3.5 w-3.5 shrink-0 text-[var(--studio-accent)]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: t.studio.copyInvite
+								})] })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onToggleRoomLock,
+								"aria-pressed": securityPolicy.isLocked,
+								className: `inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors sm:justify-start sm:px-3 cursor-pointer ${securityPolicy.isLocked ? "border-red-500/45 bg-red-500/12 text-red-700 dark:text-red-300" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
+								children: [securityPolicy.isLocked ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lock, {
+									className: "h-3.5 w-3.5 shrink-0",
+									"aria-hidden": "true"
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LockOpen, {
+									className: "h-3.5 w-3.5 shrink-0 text-[var(--studio-accent)]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: securityPolicy.isLocked ? t.studio.lockBtnLocked : t.studio.lockBtnUnlocked
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onToggleRequireApproval,
+								"aria-pressed": securityPolicy.requireApproval,
+								className: `inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors sm:justify-start sm:px-3 cursor-pointer ${securityPolicy.requireApproval ? "border-emerald-500/45 bg-emerald-500/12 text-emerald-800 dark:text-emerald-200" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, {
+									className: "h-3.5 w-3.5 shrink-0",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: securityPolicy.requireApproval ? t.studio.approvalBtnOn : t.studio.approvalBtnOff
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+								"aria-label": t.studio.bitDepthAria,
+								value: bitDepth,
+								disabled: recording.isRecording,
+								onChange: (e) => onChangeBitDepth(Number(e.target.value) === 24 ? 24 : 16),
+								className: "min-h-[40px] min-w-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2.5 py-1.5 text-xs font-semibold text-[var(--studio-text)] outline-none transition-colors hover:border-[var(--studio-accent)] focus:border-[var(--studio-accent)] disabled:opacity-50 disabled:cursor-not-allowed sm:px-3 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+									value: 16,
+									children: t.studio.bitDepth16
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+									value: 24,
+									children: t.studio.bitDepth24
+								})]
+							})
+						]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-2 flex flex-wrap items-center gap-2",
+						children: [inviteInfo.isUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: handleCopyInvite,
+							className: "inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
+							children: copiedInvite ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+								className: "h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400",
+								"aria-hidden": "true"
+							}), t.studio.copiedInvite] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, {
+								className: "h-3.5 w-3.5 text-[var(--studio-accent)]",
+								"aria-hidden": "true"
+							}), t.studio.copyInvite] })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "min-w-0 flex-1 text-xs leading-snug text-[var(--studio-text-muted)]",
+							children: recording.isRecording ? t.studio.guestBannerRecording : t.studio.guestBannerStandby
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-2 flex items-center justify-between gap-3 border-t border-[var(--studio-border)] pt-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							"data-testid": "recording-timer",
+							className: "rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3 py-1.5 font-mono text-xl font-bold tracking-wider text-[var(--studio-text)] sm:px-3.5 sm:text-2xl",
+							style: { fontVariantNumeric: "tabular-nums" },
+							children: formatTimecode(elapsedMs)
+						}), role === "host" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MetallicRecordButton, {
+							isRecording: recording.isRecording,
+							onToggle: onToggleRecording,
+							inline: true
 						})]
 					}),
 					transferProgress && (transferProgress.sending || transferProgress.receiving) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -24557,86 +25052,102 @@ function LocalSlotCard({ index, slot, canRemove, isRecording, inputDevices, outp
 		]
 	});
 }
-function LocalStudioWorkspace({ sessionName, onChangeSessionName, slots, inputDevices, outputDevices, outputSelectionSupported, isRecording, elapsedMs, localMixer, onAddSlot, onRemoveSlot, onRenameSlot, onSelectInputDevice, onSelectOutputDevice, onToggleSlotMute, onToggleSlotSelfMonitor, onChangeSlotOutputVolume, onRetrySlotMic, onUseSlotFallback, onTestSlotOutput, onRefreshDevices, onToggleRecording, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume }) {
+function LocalStudioWorkspace({ sessionName, onChangeSessionName, slots, inputDevices, outputDevices, outputSelectionSupported, isRecording, bitDepth, elapsedMs, localMixer, onChangeBitDepth, onAddSlot, onRemoveSlot, onRenameSlot, onSelectInputDevice, onSelectOutputDevice, onToggleSlotMute, onToggleSlotSelfMonitor, onChangeSlotOutputVolume, onRetrySlotMic, onUseSlotFallback, onTestSlotOutput, onRefreshDevices, onToggleRecording, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume }) {
 	const { t } = useLanguage();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-3",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-			className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 shadow-sm sm:p-4",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center justify-between gap-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "min-w-0 flex-1 space-y-2.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap items-center gap-2 text-xs text-[var(--studio-text-muted)]",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "local-session-name",
-								className: "sr-only",
-								children: t.local.sessionNameLabel
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								id: "local-session-name",
-								type: "text",
-								value: sessionName,
-								disabled: isRecording,
-								onChange: (e) => onChangeSessionName(e.target.value),
-								placeholder: "LOCAL",
-								maxLength: 32,
-								className: "w-28 rounded-lg border border-[var(--studio-border)] bg-[var(--studio-bg)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--studio-text)] outline-none focus:border-[var(--studio-accent)] disabled:opacity-65 sm:w-36"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								"aria-hidden": "true",
-								children: "·"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.local.slotCount(slots.length) }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								"aria-hidden": "true",
-								children: "·"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "inline-flex items-center gap-1.5 font-semibold text-[var(--studio-text)]",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-2.5 w-2.5 rounded-full ${isRecording ? "bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.85)]" : "bg-[var(--studio-border)]"}` }), isRecording ? t.studio.recordingActive : t.studio.recordingStandby]
-							})
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap items-center gap-2 sm:gap-2.5",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								"data-testid": "local-recording-timer",
-								className: "rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3.5 py-1.5 font-mono text-xl font-bold tracking-wider text-[var(--studio-text)] sm:px-4 sm:py-2 sm:text-2xl",
-								style: { fontVariantNumeric: "tabular-nums" },
-								children: formatTimecode(elapsedMs)
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: onAddSlot,
-								disabled: isRecording || slots.length >= 6,
-								className: "inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
-									className: "h-4 w-4 text-[var(--studio-accent)]",
-									"aria-hidden": "true"
-								}), t.local.addParticipantBtn]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: onRefreshDevices,
-								className: "inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, {
-									className: "h-3.5 w-3.5",
-									"aria-hidden": "true"
-								}), t.local.refreshDevicesBtn]
-							})
-						]
+			className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-2.5 shadow-sm sm:p-3.5",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--studio-text-muted)]",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: "local-session-name",
+							className: "sr-only",
+							children: t.local.sessionNameLabel
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							id: "local-session-name",
+							type: "text",
+							value: sessionName,
+							disabled: isRecording,
+							onChange: (e) => onChangeSessionName(e.target.value),
+							placeholder: "LOCAL",
+							maxLength: 32,
+							className: "w-24 rounded-lg border border-[var(--studio-border)] bg-[var(--studio-bg)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--studio-text)] outline-none focus:border-[var(--studio-accent)] disabled:opacity-65 sm:w-28"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"aria-hidden": "true",
+							children: "·"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.local.slotCount(slots.length) }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"aria-hidden": "true",
+							children: "·"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "inline-flex items-center gap-1.5 font-semibold text-[var(--studio-text)]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-2 w-2 rounded-full ${isRecording ? "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.85)]" : "bg-[var(--studio-border)]"}` }), isRecording ? `${t.studio.recordingActive} · ${bitDepth === 24 ? "24-bit" : "16-bit"}` : t.studio.recordingStandby]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mt-2 flex flex-wrap items-center gap-1.5 sm:gap-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: onAddSlot,
+							disabled: isRecording || slots.length >= 6,
+							className: "inline-flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2.5 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] disabled:opacity-45 disabled:cursor-not-allowed sm:px-3 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
+								className: "h-3.5 w-3.5 text-[var(--studio-accent)]",
+								"aria-hidden": "true"
+							}), t.local.addParticipantBtn]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: onRefreshDevices,
+							className: "inline-flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2.5 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] sm:px-3 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, {
+								className: "h-3.5 w-3.5",
+								"aria-hidden": "true"
+							}), t.local.refreshDevicesBtn]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+							"aria-label": t.studio.bitDepthAria,
+							value: bitDepth,
+							disabled: isRecording,
+							onChange: (e) => onChangeBitDepth(Number(e.target.value) === 24 ? 24 : 16),
+							className: "min-h-[40px] min-w-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2.5 py-1.5 text-xs font-semibold text-[var(--studio-text)] outline-none transition-colors hover:border-[var(--studio-accent)] focus:border-[var(--studio-accent)] disabled:opacity-45 disabled:cursor-not-allowed sm:px-3 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: 16,
+								children: t.studio.bitDepth16
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: 24,
+								children: t.studio.bitDepth24
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mt-2 flex items-center justify-between gap-3 border-t border-[var(--studio-border)] pt-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"data-testid": "local-recording-timer",
+						className: "rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3 py-1.5 font-mono text-xl font-bold tracking-wider text-[var(--studio-text)] sm:px-3.5 sm:text-2xl",
+						style: { fontVariantNumeric: "tabular-nums" },
+						children: formatTimecode(elapsedMs)
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MetallicRecordButton, {
+						isRecording,
+						onToggle: onToggleRecording,
+						inline: true
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MetallicRecordButton, {
-					isRecording,
-					onToggle: onToggleRecording
-				})]
-			}), (!outputSelectionSupported || outputDevices.length === 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-2.5 border-t border-[var(--studio-border)] pt-2 text-[11px] leading-relaxed text-[var(--studio-text-muted)]",
-				children: t.local.outputUnsupportedNote
-			})]
+				}),
+				(!outputSelectionSupported || outputDevices.length === 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-2 border-t border-[var(--studio-border)] pt-1.5 text-[11px] leading-snug text-[var(--studio-text-muted)]",
+					children: t.local.outputUnsupportedNote
+				})
+			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "grid grid-cols-1 items-start gap-3 lg:grid-cols-12 lg:gap-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
@@ -26188,12 +26699,12 @@ function ServiceAttributionFooter({ onDownloadStandaloneHtml }) {
 function getOrCreateClientKey() {
 	try {
 		const existing = sessionStorage.getItem("podcast_session_client_key");
-		if (existing) return existing;
-		const next = `ck_${Math.random().toString(36).slice(2, 10)}`;
+		if (existing && /^ck_[a-zA-Z0-9_-]{6,32}$/.test(existing)) return existing;
+		const next = generateSecureToken("ck", 8);
 		sessionStorage.setItem("podcast_session_client_key", next);
 		return next;
 	} catch {
-		return `ck_${Math.random().toString(36).slice(2, 10)}`;
+		return generateSecureToken("ck", 8);
 	}
 }
 var downloadQueue = [];
@@ -26227,7 +26738,7 @@ function App() {
 	const localMixer = (0, import_react.useMemo)(() => new LocalStudioAudioEngine(), []);
 	const outputSelectionSupported = (0, import_react.useMemo)(() => isAudioOutputSelectionSupported(), []);
 	const initialQuery = (0, import_react.useMemo)(() => {
-		const room = new URLSearchParams(window.location.search).get("room") || "";
+		const room = (new URLSearchParams(window.location.search).get("room") || "").replace(/[\u0000-\u001F\u007F<>]/g, "").trim().slice(0, 64);
 		return {
 			room,
 			mode: room ? "guest" : "host"
@@ -26302,6 +26813,20 @@ function App() {
 	const [musicPlaying, setMusicPlaying] = (0, import_react.useState)(false);
 	const [musicLoop, setMusicLoop] = (0, import_react.useState)(false);
 	const [musicVolume, setMusicVolume] = (0, import_react.useState)(.7);
+	const [bitDepth, setBitDepth] = (0, import_react.useState)(() => {
+		try {
+			return localStorage.getItem("podcast_studio_bit_depth_v1") === "24" ? 24 : 16;
+		} catch {
+			return 16;
+		}
+	});
+	const handleChangeBitDepth = (0, import_react.useCallback)((next) => {
+		const resolved = next === 24 ? 24 : 16;
+		setBitDepth(resolved);
+		try {
+			localStorage.setItem("podcast_studio_bit_depth_v1", String(resolved));
+		} catch {}
+	}, []);
 	const [localSessionName, setLocalSessionName] = (0, import_react.useState)("LOCAL");
 	const [localSlots, setLocalSlots] = (0, import_react.useState)(() => [{
 		id: "local_slot_1",
@@ -26803,11 +27328,12 @@ function App() {
 		mixer.unlockAudioSync();
 		if (!recording.isRecording) {
 			if (!localStreamRef.current) handleUseFallback();
-			const started = await studioClient.hostStartRecording();
+			const started = await studioClient.hostStartRecording(bitDepth);
 			if (started) setRecording({
 				isRecording: true,
 				sessionId: started.sessionId,
-				startedAtMs: started.startedAtMs
+				startedAtMs: started.startedAtMs,
+				bitDepth: started.bitDepth
 			});
 		} else {
 			studioClient.hostStopRecording();
@@ -27024,6 +27550,7 @@ function App() {
 			const started = await localMixer.startRecording({
 				sessionName: localSessionName,
 				mixLabel: t.logic.mixTrackName,
+				bitDepth,
 				slots: localSlotsRef.current.map((s) => ({
 					slotId: s.id,
 					name: s.name.trim() || t.logic.defaultUser
@@ -27033,7 +27560,8 @@ function App() {
 			if (started) setLocalRecording({
 				isRecording: true,
 				sessionId: started.sessionId,
-				startedAtMs: started.startedAtMs
+				startedAtMs: started.startedAtMs,
+				bitDepth: started.bitDepth
 			});
 		} else {
 			await localMixer.stopRecording();
@@ -27113,7 +27641,7 @@ function App() {
 	const handleRescueAll = async () => {
 		for (const s of rescueSessions) {
 			const isPcm = s.mime === "audio/pcm" || !s.mime.includes("webm");
-			const blob = isPcm ? buildWavBlobFromChunks(s.blobs, s.sampleRate || 48e3) : new Blob(s.blobs, { type: s.mime || "audio/webm" });
+			const blob = isPcm ? buildWavBlobFromChunks(s.blobs, s.sampleRate || 48e3, s.bitDepth || 16) : new Blob(s.blobs, { type: s.mime || "audio/webm" });
 			const filename = buildTrackFilename(s.room, s.userName, "rescue", /* @__PURE__ */ new Date(), isPcm ? "wav" : "webm");
 			addRecordedFile({
 				filename,
@@ -27169,7 +27697,6 @@ function App() {
 					else if (section === "local") setActiveSection("local");
 					else setActiveSection(inRoom ? "studio" : "lobby");
 				},
-				onLeaveRoom: handleLeaveRoom,
 				onTriggerMicSetup: () => {
 					if (activeSection === "local") handleRefreshLocalDevices();
 					else initMicrophone(selectedDeviceId);
@@ -27204,8 +27731,10 @@ function App() {
 							outputDevices: localOutputDevices,
 							outputSelectionSupported,
 							isRecording: localRecording.isRecording,
+							bitDepth,
 							elapsedMs: localElapsedMs,
 							localMixer,
+							onChangeBitDepth: handleChangeBitDepth,
 							onAddSlot: handleAddLocalSlot,
 							onRemoveSlot: handleRemoveLocalSlot,
 							onRenameSlot: (slotId, name) => setLocalSlots((prev) => prev.map((s) => s.id === slotId ? {
@@ -27259,8 +27788,11 @@ function App() {
 							devices,
 							selectedDeviceId,
 							isMuted,
+							bitDepth,
 							transferProgress,
 							mixer,
+							onChangeBitDepth: handleChangeBitDepth,
+							onLeaveRoom: handleLeaveRoom,
 							onToggleRecording: () => void handleToggleRecording(),
 							onRenameSelf: (nextName) => {
 								studioClient.updateUserState({ name: nextName });
@@ -27937,6 +28469,10 @@ function App() {
     margin-left: calc(var(--spacing) * -2);
   }
 
+  .\!inline {
+    display: inline !important;
+  }
+
   .block {
     display: block;
   }
@@ -28019,6 +28555,10 @@ function App() {
 
   .h-11 {
     height: calc(var(--spacing) * 11);
+  }
+
+  .h-12 {
+    height: calc(var(--spacing) * 12);
   }
 
   .h-16 {
@@ -28368,10 +28908,22 @@ function App() {
     margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
   }
 
+  .gap-x-2 {
+    column-gap: calc(var(--spacing) * 2);
+  }
+
   :where(.-space-x-1 > :not(:last-child)) {
     --tw-space-x-reverse: 0;
     margin-inline-start: calc(calc(var(--spacing) * -1) * var(--tw-space-x-reverse));
     margin-inline-end: calc(calc(var(--spacing) * -1) * calc(1 - var(--tw-space-x-reverse)));
+  }
+
+  .gap-y-0\.5 {
+    row-gap: calc(var(--spacing) * .5);
+  }
+
+  .gap-y-1 {
+    row-gap: var(--spacing);
   }
 
   :where(.divide-y > :not(:last-child)) {
@@ -28402,6 +28954,10 @@ function App() {
 
   .rounded-2xl {
     border-radius: var(--radius-2xl);
+  }
+
+  .rounded-\[3px\] {
+    border-radius: 3px;
   }
 
   .rounded-\[4px\] {
@@ -28685,16 +29241,6 @@ function App() {
     }
   }
 
-  .bg-\[var\(--studio-surface-alt\)\]\/65 {
-    background-color: var(--studio-surface-alt);
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-\[var\(--studio-surface-alt\)\]\/65 {
-      background-color: color-mix(in oklab, var(--studio-surface-alt) 65%, transparent);
-    }
-  }
-
   .bg-\[var\(--studio-surface-alt\)\]\/70 {
     background-color: var(--studio-surface-alt);
   }
@@ -28880,6 +29426,10 @@ function App() {
     padding: calc(var(--spacing) * 2);
   }
 
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
@@ -29010,6 +29560,10 @@ function App() {
 
   .pt-1 {
     padding-top: var(--spacing);
+  }
+
+  .pt-1\.5 {
+    padding-top: calc(var(--spacing) * 1.5);
   }
 
   .pt-2 {
@@ -29389,13 +29943,13 @@ function App() {
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
-  .shadow-\[0_0_8px_rgba\(245\,158\,11\,0\.75\)\] {
-    --tw-shadow: 0 0 8px var(--tw-shadow-color, #f59e0bbf);
+  .shadow-\[0_0_8px_rgba\(239\,68\,68\,0\.85\)\] {
+    --tw-shadow: 0 0 8px var(--tw-shadow-color, #ef4444d9);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
-  .shadow-\[0_0_10px_rgba\(239\,68\,68\,0\.85\)\] {
-    --tw-shadow: 0 0 10px var(--tw-shadow-color, #ef4444d9);
+  .shadow-\[0_0_8px_rgba\(245\,158\,11\,0\.75\)\] {
+    --tw-shadow: 0 0 8px var(--tw-shadow-color, #f59e0bbf);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
@@ -29702,6 +30256,10 @@ function App() {
       margin-top: calc(var(--spacing) * 1.5);
     }
 
+    .sm\:flex {
+      display: flex;
+    }
+
     .sm\:hidden {
       display: none;
     }
@@ -29716,6 +30274,10 @@ function App() {
 
     .sm\:h-6 {
       height: calc(var(--spacing) * 6);
+    }
+
+    .sm\:h-13 {
+      height: calc(var(--spacing) * 13);
     }
 
     .sm\:h-20 {
@@ -29750,12 +30312,16 @@ function App() {
       width: calc(var(--spacing) * 6);
     }
 
+    .sm\:w-13 {
+      width: calc(var(--spacing) * 13);
+    }
+
     .sm\:w-20 {
       width: calc(var(--spacing) * 20);
     }
 
-    .sm\:w-36 {
-      width: calc(var(--spacing) * 36);
+    .sm\:w-28 {
+      width: calc(var(--spacing) * 28);
     }
 
     .sm\:w-52 {
@@ -29790,12 +30356,20 @@ function App() {
       flex-direction: row;
     }
 
+    .sm\:flex-wrap {
+      flex-wrap: wrap;
+    }
+
     .sm\:items-center {
       align-items: center;
     }
 
     .sm\:justify-between {
       justify-content: space-between;
+    }
+
+    .sm\:justify-start {
+      justify-content: flex-start;
     }
 
     .sm\:gap-1\.5 {
@@ -29858,20 +30432,12 @@ function App() {
       padding-inline: calc(var(--spacing) * 3.5);
     }
 
-    .sm\:px-4 {
-      padding-inline: calc(var(--spacing) * 4);
-    }
-
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
     }
 
     .sm\:py-1\.5 {
       padding-block: calc(var(--spacing) * 1.5);
-    }
-
-    .sm\:py-2 {
-      padding-block: calc(var(--spacing) * 2);
     }
 
     .sm\:py-2\.5 {
