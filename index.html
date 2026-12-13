@@ -11540,9 +11540,10 @@ var TRANSLATIONS = {
 	"zh-TW": {
 		brand: {
 			appTitle: "Podcast REC",
-			metaDescription: "Podcast REC：跨裝置同步錄製無損 WAV 分軌與混音，支援背景音樂播放、等候室審核與斷線自動救援。",
-			navLobby: "房間大廳",
-			navStudio: "錄音控制台",
+			metaDescription: "Podcast REC：支援線上跨裝置與本地同機多麥克風錄製無損 WAV 分軌與混音，含背景音樂混音與斷線救援。",
+			navLobby: "線上錄音",
+			navStudio: "線上錄音",
+			navLocal: "本地錄音",
 			navVault: "錄音檔案庫",
 			mobileNavAria: "行動版分頁切換",
 			detectMicFull: "偵測麥克風",
@@ -11744,94 +11745,146 @@ var TRANSLATIONS = {
 			rescueAllBtn: "一鍵救援匯出",
 			clearBtn: "清除暫存"
 		},
+		local: {
+			defaultHostSlot: "主持人",
+			defaultGuestSlot: (num) => `來賓 ${num}`,
+			sessionNameLabel: "本地錄音檔名前綴",
+			slotCount: (count) => `${count} 路本地裝置`,
+			addParticipantBtn: "新增成員",
+			refreshDevicesBtn: "偵測硬體",
+			slotsAria: "本地錄音成員裝置列表",
+			removeSlotAria: (name) => `移除 ${name}`,
+			removeSlotTitle: "移除成員",
+			inputLabel: "輸入麥克風",
+			defaultInput: "系統預設麥克風",
+			listenOnlyOption: "無麥克風旁聽",
+			retryShort: "重試",
+			fallbackShort: "旁聽",
+			outputLabel: "輸出耳機／喇叭",
+			defaultOutput: "系統預設輸出",
+			testOutputBtn: "試聽",
+			testOutputTitle: "發送測試音至此輸出裝置",
+			testOutputAria: (name) => `測試 ${name} 的輸出耳機`,
+			selfMonitorBtn: "自聽",
+			selfMonitorTitle: "在自己的耳機聽到自己的聲音",
+			outputVolLabel: "輸出音量",
+			outputVolAria: (name) => `調整 ${name} 的輸出音量`,
+			outputUnsupportedNote: "此瀏覽器不支援指定個別輸出裝置，監聽將由系統預設裝置播放，多支麥克風分軌與混音 WAV 仍會正常分開錄製。"
+		},
 		guide: {
-			title: "快速使用教學（4 步驟）",
-			subtitle: "依照下方 4 步即可完成雙軌同步錄音",
-			closeAria: "關閉快速使用教學",
-			tablistAria: "切換操作身份步驟",
-			tabGuest: "來賓／參與者",
-			tabHost: "主持人",
+			title: "使用教學（4 步）",
+			subtitle: "選擇模式，4 步開錄無損 WAV",
+			closeAria: "關閉使用教學",
+			tablistAria: "切換錄音模式教學",
+			tabGuest: "線上來賓",
+			tabHost: "線上主持",
+			tabLocal: "本地錄音",
 			guestSteps: [
 				{
 					num: "01",
-					title: "瀏覽器開啟並戴耳機",
-					body: "以 Chrome／Safari 開啟邀請連結（勿用 LINE／IG 內建瀏覽器），戴耳機防回音。"
+					title: "Chrome/Safari 開啟",
+					body: "勿用 LINE 內建瀏覽器，戴耳機防回音。"
 				},
 				{
 					num: "02",
-					title: "允許麥克風並試音",
-					body: "允許權限後說話確認音量條跳動；無麥克風可改選「旁聽加入」。"
+					title: "測麥克風",
+					body: "允許權限確認音量跳動；無麥克可旁聽。"
 				},
 				{
 					num: "03",
-					title: "輸入名稱密碼進房",
-					body: "填寫名稱與房密點擊進房，等候主持人核准；進房後點自己名稱可更名，滑桿僅調個人監聽音量。"
+					title: "進房與改名",
+					body: "填名密碼進房；點名改名，滑桿調自己耳機。"
 				},
 				{
 					num: "04",
-					title: "對談後自動收檔",
-					body: "主持人啟停錄音，結束後自動高速互傳並下載單軌與混音 WAV。"
+					title: "自動收 WAV",
+					body: "停錄後自動互傳下載分軌與混音 WAV。"
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
-					title: "戴耳機開加密房",
-					body: "測試麥克風後按骰子產生房號並設密碼，建議勾選「進入房間需核准」。"
+					title: "開加密房",
+					body: "測麥後設房號密碼，建議勾「需核准」。"
 				},
 				{
 					num: "02",
-					title: "邀請並核准來賓",
-					body: "點「複製邀請連結」傳給來賓，上方收到請求時按「核准進房」即可開聊。"
+					title: "邀賓與核准",
+					body: "複製連結傳給來賓，收到申請按核准。"
 				},
 				{
 					num: "03",
-					title: "錄音與播背景音樂",
-					body: "點紅鈕全員同步錄音；音樂台支援上傳最多 5 首（MP3／WAV／M4A），雙方皆聽見並混入主軌。"
+					title: "錄音與音樂台",
+					body: "紅鈕同錄；音樂台可傳 5 首同步混入。"
 				},
 				{
 					num: "04",
-					title: "停錄分發與救援",
-					body: "點名稱可改名、滑桿僅調個人耳機音量；停錄自動分發 WAV，意外關閉重開可救援音段。"
+					title: "分發與救援",
+					body: "停錄自動分發 WAV，意外關閉重開可救回。"
+				}
+			],
+			localSteps: [
+				{
+					num: "01",
+					title: "同機接好硬體",
+					body: "插好各人麥克風與耳機，點「新增成員」。"
+				},
+				{
+					num: "02",
+					title: "指定輸入與輸出",
+					body: "各卡選輸入／輸出裝置，按「試聽」確認耳機。"
+				},
+				{
+					num: "03",
+					title: "開錄與配樂",
+					body: "紅鈕同錄各路聲音；音樂台可即時混入。"
+				},
+				{
+					num: "04",
+					title: "自動存 WAV",
+					body: "停錄後自動保存各人分軌與混音 WAV。"
 				}
 			],
 			svg: {
-				micOk: "麥克風收音正常",
-				meterHint: "說話時音量條會跳動",
-				enterRoom: "進入錄音室房間",
-				waitHost: "等候核准",
-				approve: "核准進房",
+				micOk: "麥克風正常",
+				meterHint: "說話時音量條跳動",
+				enterRoom: "進入房間",
+				waitHost: "等核准",
+				approve: "核准",
 				recDone: "錄音完成",
-				autoTransfer: "自動互傳至雙方裝置",
-				openRoom: "開啟錄音室房間",
-				approvalHint: "進入房間需核准",
+				autoTransfer: "自動下載 WAV",
+				openRoom: "開啟房間",
+				approvalHint: "需核准",
 				copyInvite: "複製邀請連結",
-				inviteHint: "附房號入口",
+				inviteHint: "附房號連結",
 				guestReq: "來賓申請",
 				reject: "拒絕",
 				startRec: "開始錄音",
 				musicTitle: "音樂台（最多 5 首）",
 				musicHint: "雙方聽見並混入主軌",
-				distTitle: "雙向高速互傳",
-				distHint: "自動下載並支援斷線救援"
+				distTitle: "高速 WAV 分發",
+				distHint: "自動下載・斷線救援",
+				testOut: "試聽耳機",
+				localMixHint: "全體聽見並混入混音",
+				localWavHint: "分軌 + 混音存檔案庫"
 			},
-			faqAria: "常見狀況排解",
-			faqTitle: "常見問題排解",
+			faqAria: "常見問題",
+			faqTitle: "常見排解",
 			faqItems: [
 				{
-					q: "內建瀏覽器無麥克風：",
-					a: "點上方「複製前往 Safari / Chrome」改用系統瀏覽器。"
+					q: "無麥克風：",
+					a: "改用 Chrome / Safari 開啟連結並允許權限。"
 				},
 				{
-					q: "聽不到對方聲音：",
-					a: "調高媒體音量並點「一鍵啟用聲音與麥克風」。"
+					q: "無聲音／分耳機：",
+					a: "點「一鍵啟用」；本地分開選輸出需桌面 Chrome / Edge。"
 				},
 				{
-					q: "錄音檔在哪裡：",
-					a: "互傳 100% 後自動下載，亦可於「錄音檔案庫」補抓。"
+					q: "音檔在哪：",
+					a: "停錄自動下載，亦可至「錄音檔案庫」重抓。"
 				}
 			],
-			confirmBtn: "我知道了"
+			confirmBtn: "知道了"
 		},
 		footer: {
 			toggleBtn: "連線服務與隱私原則",
@@ -11920,9 +11973,10 @@ var TRANSLATIONS = {
 	"zh-CN": {
 		brand: {
 			appTitle: "Podcast REC",
-			metaDescription: "Podcast REC：跨设备同步录制无损 WAV 分轨与混音，支持背景音乐播放、等候室审核与断线自动救援。",
-			navLobby: "房间大厅",
-			navStudio: "录音控制台",
+			metaDescription: "Podcast REC：支持线上跨设备与本地同机多麦克风录制无损 WAV 分轨与混音，含背景音乐混音与断线救援。",
+			navLobby: "线上录音",
+			navStudio: "线上录音",
+			navLocal: "本地录音",
 			navVault: "录音文件库",
 			mobileNavAria: "移动版标签切换",
 			detectMicFull: "检测麦克风",
@@ -12124,91 +12178,143 @@ var TRANSLATIONS = {
 			rescueAllBtn: "一键救援导出",
 			clearBtn: "清除暂存"
 		},
+		local: {
+			defaultHostSlot: "主持人",
+			defaultGuestSlot: (num) => `来宾 ${num}`,
+			sessionNameLabel: "本地录音文件名前缀",
+			slotCount: (count) => `${count} 路本地设备`,
+			addParticipantBtn: "新增成员",
+			refreshDevicesBtn: "检测硬件",
+			slotsAria: "本地录音成员设备列表",
+			removeSlotAria: (name) => `移除 ${name}`,
+			removeSlotTitle: "移除成员",
+			inputLabel: "输入麦克风",
+			defaultInput: "系统默认麦克风",
+			listenOnlyOption: "无麦克风旁听",
+			retryShort: "重试",
+			fallbackShort: "旁听",
+			outputLabel: "输出耳机／扬声器",
+			defaultOutput: "系统默认输出",
+			testOutputBtn: "试听",
+			testOutputTitle: "发送测试音到此输出设备",
+			testOutputAria: (name) => `测试 ${name} 的输出耳机`,
+			selfMonitorBtn: "自听",
+			selfMonitorTitle: "在自己的耳机听到自己的声音",
+			outputVolLabel: "输出音量",
+			outputVolAria: (name) => `调整 ${name} 的输出音量`,
+			outputUnsupportedNote: "当前浏览器不支持指定独立输出设备，监听将走系统默认设备，多麦克风分轨与混音 WAV 仍正常分开录制。"
+		},
 		guide: {
-			title: "快速使用教程（4 步骤）",
-			subtitle: "按下方 4 步即可完成双轨同步录音",
-			closeAria: "关闭快速使用教程",
-			tablistAria: "切换操作身份步骤",
-			tabGuest: "来宾／参与者",
-			tabHost: "主持人",
+			title: "使用教程（4 步）",
+			subtitle: "选择模式，4 步开录无损 WAV",
+			closeAria: "关闭使用教程",
+			tablistAria: "切换录音模式教程",
+			tabGuest: "线上来宾",
+			tabHost: "线上主持",
+			tabLocal: "本地录音",
 			guestSteps: [
 				{
 					num: "01",
-					title: "浏览器打开并戴耳机",
-					body: "用 Chrome／Safari 打开邀请链接（勿用微信／微博内置浏览器），戴耳机防回音。"
+					title: "Chrome/Safari 打开",
+					body: "勿用微信内置浏览器，戴耳机防回音。"
 				},
 				{
 					num: "02",
-					title: "允许麦克风并试音",
-					body: "允许权限后说话确认音量条跳动；无麦克风可选“旁听加入”。"
+					title: "测麦克风",
+					body: "允许权限确认音量跳动；无麦可旁听。"
 				},
 				{
 					num: "03",
-					title: "输入名称密码进房",
-					body: "填好名称与房密申请进房；进房后点自己名称可改名，滑杆仅调个人监听音量。"
+					title: "进房与改名",
+					body: "填名密码进房；点名改名，滑杆调自己耳机。"
 				},
 				{
 					num: "04",
-					title: "对谈后自动收文件",
-					body: "主持人启停录音，结束后自动高速互传并下载单轨与混音 WAV。"
+					title: "自动收 WAV",
+					body: "停录后自动互传下载分轨与混音 WAV。"
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
-					title: "戴耳机建加密房",
-					body: "测试麦克风后生成房号并设密码，建议勾选“进入房间需核准”。"
+					title: "开加密房",
+					body: "测麦后设房号密码，建议勾“需核准”。"
 				},
 				{
 					num: "02",
-					title: "邀请并批准来宾",
-					body: "点“复制邀请链接”发给来宾，上方收到请求时点击“批准进房”。"
+					title: "邀宾与批准",
+					body: "复制链接发给来宾，收到申请点批准。"
 				},
 				{
 					num: "03",
-					title: "录音与播背景音乐",
-					body: "按红键全员同步录音；音乐台可传最多 5 首（MP3／WAV／M4A），双方听见并混入主轨。"
+					title: "录音与音乐台",
+					body: "红键同录；音乐台可传 5 首同步混入。"
 				},
 				{
 					num: "04",
-					title: "停录分发与救援",
-					body: "点名称可改名、滑杆仅调个人耳机音量；停录自动分发 WAV，意外关闭重开可救援。"
+					title: "分发与救援",
+					body: "停录自动分发 WAV，意外关闭重开可救回。"
+				}
+			],
+			localSteps: [
+				{
+					num: "01",
+					title: "同机接好硬件",
+					body: "插好各人麦克风与耳机，点“新增成员”。"
+				},
+				{
+					num: "02",
+					title: "指定输入与输出",
+					body: "各卡选输入／输出设备，点“试听”确认耳机。"
+				},
+				{
+					num: "03",
+					title: "开录与配乐",
+					body: "红键同录各路声音；音乐台可实时混入。"
+				},
+				{
+					num: "04",
+					title: "自动存 WAV",
+					body: "停录后自动保存各人分轨与混音 WAV。"
 				}
 			],
 			svg: {
-				micOk: "麦克风收音正常",
-				meterHint: "说话时音量条会跳动",
-				enterRoom: "进入录音室房间",
-				waitHost: "等候批准",
-				approve: "批准进房",
+				micOk: "麦克风正常",
+				meterHint: "说话时音量条跳动",
+				enterRoom: "进入房间",
+				waitHost: "等批准",
+				approve: "批准",
 				recDone: "录音完成",
-				autoTransfer: "自动互传至双方设备",
-				openRoom: "开启录音室房间",
-				approvalHint: "进入房间需核准",
+				autoTransfer: "自动下载 WAV",
+				openRoom: "开启房间",
+				approvalHint: "需核准",
 				copyInvite: "复制邀请链接",
-				inviteHint: "附房号入口",
+				inviteHint: "附房号链接",
 				guestReq: "来宾申请",
 				reject: "拒绝",
 				startRec: "开始录音",
 				musicTitle: "音乐台（最多 5 首）",
 				musicHint: "双方听见并混入主轨",
-				distTitle: "双向高速互传",
-				distHint: "自动下载并支持断线救援"
+				distTitle: "高速 WAV 分发",
+				distHint: "自动下载・断线救援",
+				testOut: "试听耳机",
+				localMixHint: "全体听见并混入混音",
+				localWavHint: "分轨 + 混音存文件库"
 			},
-			faqAria: "常见状况排查",
-			faqTitle: "常见问题排查",
+			faqAria: "常见问题",
+			faqTitle: "常见排查",
 			faqItems: [
 				{
-					q: "内置浏览器无麦克风：",
-					a: "点上方“复制前往 Safari / Chrome”改用系统浏览器打开。"
+					q: "无麦克风：",
+					a: "改用 Chrome / Safari 打开链接并允许权限。"
 				},
 				{
-					q: "听不到对方声音：",
-					a: "调大媒体音量并点击“一键启用声音与麦克风”。"
+					q: "无声音／分耳机：",
+					a: "点“一键启用”；本地分选输出需桌面 Chrome / Edge。"
 				},
 				{
-					q: "录音文件在哪里：",
-					a: "互传 100% 后自动下载，也可在“录音文件库”补下载。"
+					q: "文件在哪：",
+					a: "停录自动下载，也可去“录音文件库”重下。"
 				}
 			],
 			confirmBtn: "我知道了"
@@ -12300,9 +12406,10 @@ var TRANSLATIONS = {
 	en: {
 		brand: {
 			appTitle: "Podcast REC",
-			metaDescription: "Podcast REC: browser-based multi-track lossless WAV recording, live host music mixing, waiting-room approval, and crash recovery.",
-			navLobby: "Lobby",
-			navStudio: "Studio Console",
+			metaDescription: "Podcast REC: online cross-device & same-PC multi-mic lossless WAV recording with live music mixing and crash recovery.",
+			navLobby: "Online",
+			navStudio: "Online",
+			navLocal: "Local",
 			navVault: "Recordings",
 			mobileNavAria: "Mobile navigation",
 			detectMicFull: "Detect Mic",
@@ -12504,55 +12611,104 @@ var TRANSLATIONS = {
 			rescueAllBtn: "Recover & Export",
 			clearBtn: "Discard"
 		},
+		local: {
+			defaultHostSlot: "Host",
+			defaultGuestSlot: (num) => `Guest ${num}`,
+			sessionNameLabel: "Local session filename prefix",
+			slotCount: (count) => `${count} Local Channels`,
+			addParticipantBtn: "Add Person",
+			refreshDevicesBtn: "Scan Devices",
+			slotsAria: "Local participant hardware channels",
+			removeSlotAria: (name) => `Remove ${name}`,
+			removeSlotTitle: "Remove person",
+			inputLabel: "Input Mic",
+			defaultInput: "System Default Mic",
+			listenOnlyOption: "Listen-Only (No Mic)",
+			retryShort: "Retry",
+			fallbackShort: "Mute",
+			outputLabel: "Output Headphones / Speaker",
+			defaultOutput: "System Default Output",
+			testOutputBtn: "Test",
+			testOutputTitle: "Play test chime to this output device",
+			testOutputAria: (name) => `Test output device for ${name}`,
+			selfMonitorBtn: "Self",
+			selfMonitorTitle: "Hear your own mic in your headphones",
+			outputVolLabel: "Output",
+			outputVolAria: (name) => `Output volume for ${name}`,
+			outputUnsupportedNote: "This browser uses the system default output for monitoring; separate mics and mix WAV still record normally."
+		},
 		guide: {
 			title: "Quick Guide (4 Steps)",
-			subtitle: "4 simple steps for lossless dual-track recording",
+			subtitle: "Pick a mode and record lossless WAVs",
 			closeAria: "Close quick guide",
-			tablistAria: "Switch guide role",
+			tablistAria: "Switch recording mode guide",
 			tabGuest: "Guest",
-			tabHost: "Host",
+			tabHost: "Online Host",
+			tabLocal: "Local PC",
 			guestSteps: [
 				{
 					num: "01",
-					title: "Open in Browser & Headphones",
-					body: "Use Chrome or Safari (not LINE/IG in-app browser) and wear headphones."
+					title: "Chrome / Safari",
+					body: "Avoid in-app browsers; wear headphones."
 				},
 				{
 					num: "02",
-					title: "Allow Mic & Check Meter",
-					body: "Grant mic access and speak to verify levels; or pick \"Listen-Only\"."
+					title: "Check Mic",
+					body: "Allow mic & check meter, or join Listen-Only."
 				},
 				{
 					num: "03",
-					title: "Join, Rename & Monitor",
-					body: "Enter name & passcode; tap your own name anytime to rename—faders adjust your headphones only."
+					title: "Join & Adjust",
+					body: "Enter name & passcode. Tap name to rename; fader = own headphones."
 				},
 				{
 					num: "04",
-					title: "Auto-Receive Lossless WAVs",
-					body: "Host starts/stops recording; isolated tracks & master mix auto-deliver on stop."
+					title: "Auto-Save WAVs",
+					body: "Isolated tracks & master mix auto-download on stop."
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
-					title: "Wear Headphones & Open Room",
-					body: "Test mic, generate room code, set passcode, and keep approval enabled."
+					title: "Open Room",
+					body: "Check mic, set room code & passcode, keep approval on."
 				},
 				{
 					num: "02",
-					title: "Invite & Approve Guests",
-					body: "Share invite link, then approve incoming guests from the top alert."
+					title: "Invite & Approve",
+					body: "Share invite link and approve guests from top bar."
 				},
 				{
 					num: "03",
-					title: "Record & Play Soundboard",
-					body: "Hit Record for synced local WAV capture; upload up to 5 MP3/WAV/M4A tracks heard by all and mixed in."
+					title: "Record & Music",
+					body: "Hit Record; soundboard mixes up to 5 tracks live."
 				},
 				{
 					num: "04",
-					title: "Auto-Sync & Crash Recovery",
-					body: "Tap your name to rename (faders control own monitor). Stopping delivers WAVs; reopen recovers crashes."
+					title: "Sync & Recovery",
+					body: "WAVs auto-deliver on stop; reopen recovers crashes."
+				}
+			],
+			localSteps: [
+				{
+					num: "01",
+					title: "Plug In Gear",
+					body: "Connect mics & headphones to 1 PC; add people."
+				},
+				{
+					num: "02",
+					title: "Pick In & Out",
+					body: "Assign mic + headphone per person; tap Test to verify."
+				},
+				{
+					num: "03",
+					title: "Record & Mix",
+					body: "Hit Record to capture all mics + music deck."
+				},
+				{
+					num: "04",
+					title: "Auto-Save WAVs",
+					body: "Stop saves isolated WAVs + master mix like online."
 				}
 			],
 			svg: {
@@ -12562,33 +12718,36 @@ var TRANSLATIONS = {
 				waitHost: "Waiting",
 				approve: "Approve",
 				recDone: "Done",
-				autoTransfer: "Auto-syncing WAVs",
+				autoTransfer: "Auto-saved WAVs",
 				openRoom: "Open Room",
-				approvalHint: "Approval to join",
+				approvalHint: "Approval on",
 				copyInvite: "Copy Invite",
-				inviteHint: "Link with room code",
+				inviteHint: "Link with code",
 				guestReq: "Guest Request",
 				reject: "Decline",
 				startRec: "Record",
 				musicTitle: "Soundboard (Max 5)",
 				musicHint: "Heard by all & mixed in",
 				distTitle: "High-Speed WAV Sync",
-				distHint: "Auto-saved · Crash recovery"
+				distHint: "Auto-saved · Crash recovery",
+				testOut: "Test Audio",
+				localMixHint: "Heard by all & mixed in",
+				localWavHint: "Tracks + Mix auto-saved"
 			},
 			faqAria: "Troubleshooting",
-			faqTitle: "Troubleshooting",
+			faqTitle: "Quick Tips",
 			faqItems: [
 				{
-					q: "Mic blocked in app browser:",
-					a: "Copy link and open in Safari or Chrome."
+					q: "No mic:",
+					a: "Open link in Safari or Chrome and allow permission."
 				},
 				{
-					q: "No remote audio:",
-					a: "Raise media volume and tap \"Enable Audio & Mic\"."
+					q: "Per-headphone out:",
+					a: "Requires desktop Chrome/Edge; tap Test to verify."
 				},
 				{
-					q: "Where are files saved:",
-					a: "Auto-saved to Downloads at 100%, or replay in \"Recordings\"."
+					q: "Saved files:",
+					a: "Auto-downloaded on stop and stored in Recordings."
 				}
 			],
 			confirmBtn: "Got It"
@@ -12680,9 +12839,10 @@ var TRANSLATIONS = {
 	ja: {
 		brand: {
 			appTitle: "Podcast REC",
-			metaDescription: "Podcast REC：端末間でロスレスWAVマルチトラック録音、BGMミキシング、待機室承認、自動復旧に対応。",
-			navLobby: "ロビー",
-			navStudio: "録音コンソール",
+			metaDescription: "Podcast REC：オンライン複数端末・同一PC複数マイクのロスレスWAV録音とBGMミキシングに対応。",
+			navLobby: "オンライン録音",
+			navStudio: "オンライン録音",
+			navLocal: "ローカル録音",
 			navVault: "録音ファイル庫",
 			mobileNavAria: "モバイルナビゲーション",
 			detectMicFull: "マイク検出",
@@ -12884,94 +13044,146 @@ var TRANSLATIONS = {
 			rescueAllBtn: "今すぐ復元保存",
 			clearBtn: "破棄"
 		},
+		local: {
+			defaultHostSlot: "ホスト",
+			defaultGuestSlot: (num) => `ゲスト ${num}`,
+			sessionNameLabel: "ローカル録音ファイル名接頭辞",
+			slotCount: (count) => `${count} ローカルチャンネル`,
+			addParticipantBtn: "メンバー追加",
+			refreshDevicesBtn: "機器スキャン",
+			slotsAria: "ローカル録音デバイス一覧",
+			removeSlotAria: (name) => `${name} を削除`,
+			removeSlotTitle: "メンバー削除",
+			inputLabel: "入力マイク",
+			defaultInput: "システム既定マイク",
+			listenOnlyOption: "マイクなし（聴取のみ）",
+			retryShort: "再試行",
+			fallbackShort: "聴取",
+			outputLabel: "出力ヘッドホン",
+			defaultOutput: "システム既定出力",
+			testOutputBtn: "テスト",
+			testOutputTitle: "この出力へテスト音を再生",
+			testOutputAria: (name) => `${name} の出力をテスト`,
+			selfMonitorBtn: "返し",
+			selfMonitorTitle: "自分の声を自分のヘッドホンでモニター",
+			outputVolLabel: "出力音量",
+			outputVolAria: (name) => `${name} の出力音量`,
+			outputUnsupportedNote: "このブラウザでは出力先の個別指定に非対応のため既定出力で再生されますが、各マイクとミックスWAVは正常に個別録音されます。"
+		},
 		guide: {
-			title: "クイックガイド（4ステップ）",
-			subtitle: "以下の4ステップで高音質録音をすぐ開始できます",
+			title: "使い方ガイド（4ステップ）",
+			subtitle: "モードを選んでロスレスWAVを録音",
 			closeAria: "ガイドを閉じる",
-			tablistAria: "役割別ガイド切替",
+			tablistAria: "録音モード別ガイド切替",
 			tabGuest: "ゲスト",
-			tabHost: "ホスト",
+			tabHost: "オンライン主催",
+			tabLocal: "ローカル録音",
 			guestSteps: [
 				{
 					num: "01",
-					title: "ブラウザで開きヘッドホン着用",
-					body: "Chrome／Safariで招待リンクを開き（アプリ内ブラウザ不可）、ヘッドホンを着用。"
+					title: "Chrome/Safariで開く",
+					body: "アプリ内ブラウザ不可・ヘッドホン着用。"
 				},
 				{
 					num: "02",
-					title: "マイク許可と入力確認",
-					body: "マイクを許可しメーターが動くことを確認；無い場合は聴取参加を選択。"
+					title: "マイク確認",
+					body: "許可してメーター確認、または聴取参加。"
 				},
 				{
 					num: "03",
-					title: "入室・名前変更・モニター調整",
-					body: "名前とパスワードで入室。自分の名前クリックで変更でき、スライダーは自分の音量のみ調整。"
+					title: "入室と調整",
+					body: "入室後、名前クリックで変更・スライダーは自分用。"
 				},
 				{
 					num: "04",
-					title: "会話してWAV自動保存",
-					body: "ホストが録音操作を行い、終了後に各トラックとミックスWAVが自動保存されます。"
+					title: "WAV自動保存",
+					body: "停止後に各トラックとミックスWAVを自動受信。"
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
-					title: "ヘッドホン着用とルーム作成",
-					body: "マイク確認後、コードとパスワードを設定し「入室に承認が必要」をONにして開室。"
+					title: "開室する",
+					body: "マイク確認後コードとパス設定（承認ON推奨）。"
 				},
 				{
 					num: "02",
-					title: "招待共有と入室承認",
-					body: "招待リンクを送り、参加リクエストが届いたら「入室承認」をクリック。"
+					title: "招待と承認",
+					body: "招待リンクを送り、リクエストを承認。"
 				},
 				{
 					num: "03",
-					title: "同時録音とBGM再生",
-					body: "録音ボタンで全員同時WAV記録。BGMは最大5曲（MP3/WAV/M4A）まで再生し全員に届き録音に混合。"
+					title: "録音とBGM",
+					body: "赤ボタンで録音、BGM最大5曲を同時混合。"
 				},
 				{
 					num: "04",
-					title: "自動配布とクラッシュ復旧",
-					body: "名前変更やモニター調整可。停止でWAV自動配布、再起動で途中データも復旧可能。"
+					title: "配布と復旧",
+					body: "停止でWAV自動配布、再起動で途中復旧も可。"
+				}
+			],
+			localSteps: [
+				{
+					num: "01",
+					title: "PCに機器接続",
+					body: "人数分のマイクとヘッドホンを接続し追加。"
+				},
+				{
+					num: "02",
+					title: "入出力を指定",
+					body: "各枠で入力/出力を選び「テスト」で確認。"
+				},
+				{
+					num: "03",
+					title: "録音とBGM",
+					body: "赤ボタンで全員の音声とBGMを同時記録。"
+				},
+				{
+					num: "04",
+					title: "WAV自動保存",
+					body: "停止で各トラックとミックスWAVを自動保存。"
 				}
 			],
 			svg: {
 				micOk: "マイク正常",
-				meterHint: "話すとメーターが反応",
+				meterHint: "話すと反応",
 				enterRoom: "入室する",
 				waitHost: "承認待ち",
-				approve: "入室承認",
+				approve: "承認",
 				recDone: "録音完了",
-				autoTransfer: "全端末へ自動転送",
+				autoTransfer: "WAV自動保存",
 				openRoom: "開室する",
-				approvalHint: "入室に承認が必要",
-				copyInvite: "招待リンクコピー",
-				inviteHint: "コード付きURL",
-				guestReq: "入室リクエスト",
+				approvalHint: "要承認",
+				copyInvite: "招待コピー",
+				inviteHint: "コード付URL",
+				guestReq: "参加申請",
 				reject: "拒否",
 				startRec: "録音開始",
 				musicTitle: "BGM (最大5曲)",
-				musicHint: "双方に届きマスターへ混合",
-				distTitle: "双方向高速WAV配信",
-				distHint: "自動保存・クラッシュ復旧対応"
+				musicHint: "全員に届きマスター混合",
+				distTitle: "高速WAV配信",
+				distHint: "自動保存・クラッシュ復旧",
+				testOut: "出力テスト",
+				localMixHint: "全員に届きマスター混合",
+				localWavHint: "各トラック＋ミックス保存"
 			},
-			faqAria: "よくあるご質問",
-			faqTitle: "トラブル対処",
+			faqAria: "トラブル対処",
+			faqTitle: "クイック対処",
 			faqItems: [
 				{
-					q: "アプリ内ブラウザでマイク不可：",
-					a: "コピーしてSafari／Chromeで開いてください。"
+					q: "マイク不可：",
+					a: "Safari／Chromeで開き直し権限を許可。"
 				},
 				{
-					q: "相手の声が聞こえない：",
-					a: "メディア音量を上げ「音声とマイクを一括有効化」をタップ。"
+					q: "出力分離：",
+					a: "個別ヘッドホン指定はデスクトップChrome／Edge対応。"
 				},
 				{
-					q: "録音ファイルの保存先：",
-					a: "100%転送後に自動保存され「録音ファイル庫」でも再生できます。"
+					q: "保存先：",
+					a: "停止時に自動ダウンロード・「録音ファイル庫」に保存。"
 				}
 			],
-			confirmBtn: "理解しました"
+			confirmBtn: "了解"
 		},
 		footer: {
 			toggleBtn: "技術仕様とプライバシー",
@@ -13060,9 +13272,10 @@ var TRANSLATIONS = {
 	ko: {
 		brand: {
 			appTitle: "Podcast REC",
-			metaDescription: "Podcast REC: 기기 간 무손실 WAV 멀티트랙 녹음, 배경음악 믹싱, 대기실 승인 및 자동 복구 지원.",
-			navLobby: "대기 로비",
-			navStudio: "녹음 콘솔",
+			metaDescription: "Podcast REC: 온라인 원격 및 한 대의 PC 멀티 마이크 무손실 WAV 녹음과 배경음악 믹싱 지원.",
+			navLobby: "온라인 녹음",
+			navStudio: "온라인 녹음",
+			navLocal: "로컬 녹음",
 			navVault: "녹음 보관함",
 			mobileNavAria: "모바일 탐색",
 			detectMicFull: "마이크 확인",
@@ -13264,94 +13477,146 @@ var TRANSLATIONS = {
 			rescueAllBtn: "지금 복구 및 저장",
 			clearBtn: "삭제"
 		},
+		local: {
+			defaultHostSlot: "호스트",
+			defaultGuestSlot: (num) => `게스트 ${num}`,
+			sessionNameLabel: "로컬 녹음 파일 접두어",
+			slotCount: (count) => `로컬 채널 ${count}개`,
+			addParticipantBtn: "인원 추가",
+			refreshDevicesBtn: "장치 검색",
+			slotsAria: "로컬 참가자 오디오 장치 목록",
+			removeSlotAria: (name) => `${name} 삭제`,
+			removeSlotTitle: "인원 삭제",
+			inputLabel: "입력 마이크",
+			defaultInput: "시스템 기본 마이크",
+			listenOnlyOption: "마이크 없음(듣기 전용)",
+			retryShort: "재시도",
+			fallbackShort: "듣기",
+			outputLabel: "출력 이어폰/스피커",
+			defaultOutput: "시스템 기본 출력",
+			testOutputBtn: "테스트",
+			testOutputTitle: "이 출력 장치로 테스트음 재생",
+			testOutputAria: (name) => `${name} 출력 장치 테스트`,
+			selfMonitorBtn: "내소리",
+			selfMonitorTitle: "내 헤드폰으로 내 목소리 듣기",
+			outputVolLabel: "출력 음량",
+			outputVolAria: (name) => `${name} 출력 음량`,
+			outputUnsupportedNote: "이 브라우저는 개별 출력 장치 지정을 지원하지 않아 기본 출력으로 재생되지만, 각 마이크와 믹스 WAV는 정상 분리 녹음됩니다."
+		},
 		guide: {
-			title: "빠른 사용 가이드 (4단계)",
-			subtitle: "4단계로 간편하게 고음질 동시 녹음을 시작하세요",
+			title: "사용 안내 (4단계)",
+			subtitle: "모드를 선택하고 무손실 WAV를 녹음하세요",
 			closeAria: "가이드 닫기",
-			tablistAria: "역할별 가이드 전환",
-			tabGuest: "게스트",
-			tabHost: "호스트",
+			tablistAria: "녹음 모드별 안내 전환",
+			tabGuest: "온라인 게스트",
+			tabHost: "온라인 호스트",
+			tabLocal: "로컬 녹음",
 			guestSteps: [
 				{
 					num: "01",
-					title: "브라우저 열기 및 이어폰 착용",
-					body: "Chrome／Safari로 초대 링크를 열고(앱 내 브라우저 제외) 이어폰을 착용하세요."
+					title: "Chrome/Safari 열기",
+					body: "앱 내 브라우저 제외, 이어폰 착용."
 				},
 				{
 					num: "02",
-					title: "마이크 허용 및 게이지 확인",
-					body: "마이크 허용 후 게이지 움직임을 확인하세요. 없으면 듣기로 참여할 수 있습니다."
+					title: "마이크 확인",
+					body: "권한 허용 후 게이지 확인(또는 듣기 참여)."
 				},
 				{
 					num: "03",
-					title: "입장·이름 변경·모니터 조절",
-					body: "이름과 비밀번호로 입장 요청. 내 이름을 눌러 변경할 수 있고 슬라이더는 내 헤드폰만 조절합니다."
+					title: "입장 및 조절",
+					body: "입장 후 이름 눌러 변경, 슬라이더는 내 헤드폰만."
 				},
 				{
 					num: "04",
-					title: "대화 후 WAV 자동 저장",
-					body: "호스트가 녹음을 종료하면 개별 및 마스터 믹스 WAV가 양쪽 기기로 자동 저장됩니다."
+					title: "WAV 자동 저장",
+					body: "종료 시 개별·믹스 WAV 자동 다운로드."
 				}
 			],
 			hostSteps: [
 				{
 					num: "01",
-					title: "이어폰 착용 및 방 개설",
-					body: "마이크 확인 후 방 코드·비밀번호를 정하고 \"입장 승인 필요\"를 켜고 방을 엽니다."
+					title: "방 열기",
+					body: "마이크 확인 후 방 코드·비밀번호 설정(승인 권장)."
 				},
 				{
 					num: "02",
-					title: "초대 공유 및 입장 승인",
-					body: "초대 링크를 공유하고 상단 요청 알림에서 \"입장 승인\"을 누르세요."
+					title: "초대 및 승인",
+					body: "링크 공유 후 상단 알림에서 입장 승인."
 				},
 				{
 					num: "03",
-					title: "동시 녹음 및 배경 음악",
-					body: "녹음 버튼을 누르면 전원 동시 WAV 기록. 음악 최대 5곡(MP3/WAV/M4A)은 모두에게 들리고 마스터에 합쳐집니다."
+					title: "녹음 및 배경음악",
+					body: "녹음 버튼으로 동시 기록, 음악 5곡 실시간 믹싱."
 				},
 				{
 					num: "04",
-					title: "자동 전송 및 비상 복구",
-					body: "이름 클릭 변경 및 내 모니터 조절 가능. 중지 시 WAV 자동 전송, 재접속 시 복구 지원."
+					title: "전송 및 복구",
+					body: "중지 시 WAV 자동 전송, 재접속 시 복구 지원."
+				}
+			],
+			localSteps: [
+				{
+					num: "01",
+					title: "한 PC에 연결",
+					body: "참가자별 마이크·헤드폰 연결 후 인원 추가."
+				},
+				{
+					num: "02",
+					title: "입출력 지정",
+					body: "각 카드에서 입력·출력 선택 후 테스트로 확인."
+				},
+				{
+					num: "03",
+					title: "녹음 및 믹싱",
+					body: "녹음 버튼으로 전원 음성과 배경음악 동시 녹음."
+				},
+				{
+					num: "04",
+					title: "WAV 자동 저장",
+					body: "중지 시 개별 트랙·믹스 WAV 자동 저장."
 				}
 			],
 			svg: {
 				micOk: "마이크 정상",
 				meterHint: "말할 때 게이지 반응",
 				enterRoom: "방 입장",
-				waitHost: "승인 대기",
-				approve: "입장 승인",
+				waitHost: "대기 중",
+				approve: "승인",
 				recDone: "녹음 완료",
-				autoTransfer: "양쪽 기기 자동 전송",
+				autoTransfer: "WAV 자동 저장",
 				openRoom: "방 열기",
-				approvalHint: "입장 승인 필요",
+				approvalHint: "승인 필요",
 				copyInvite: "초대 링크 복사",
 				inviteHint: "코드 포함 링크",
 				guestReq: "입장 요청",
 				reject: "거절",
 				startRec: "녹음 시작",
 				musicTitle: "음악 플레이어 (최대 5곡)",
-				musicHint: "모두 들리며 마스터에 합쳐짐",
-				distTitle: "양방향 고속 WAV 전송",
-				distHint: "자동 저장 · 비상 복구 지원"
+				musicHint: "모두 들리며 마스터 믹스",
+				distTitle: "고속 WAV 전송",
+				distHint: "자동 저장・비상 복구",
+				testOut: "출력 테스트",
+				localMixHint: "모두 들리며 마스터 믹스",
+				localWavHint: "개별 + 믹스 자동 저장"
 			},
-			faqAria: "자주 묻는 문제 해결",
-			faqTitle: "문제 해결",
+			faqAria: "문제 해결",
+			faqTitle: "빠른 해결",
 			faqItems: [
 				{
-					q: "앱 내 브라우저 마이크 차단:",
-					a: "링크 복사 후 Safari／Chrome에서 열어주세요."
+					q: "마이크 차단:",
+					a: "Safari／Chrome에서 링크를 열어 권한을 허용하세요."
 				},
 				{
-					q: "상대방 소리가 안 들릴 때:",
-					a: "미디어 볼륨을 높이고 \"소리 및 마이크 한 번에 켜기\"를 누르세요."
+					q: "헤드폰 분리:",
+					a: "개별 출력 지정은 데스크톱 Chrome／Edge에서 지원됩니다."
 				},
 				{
-					q: "녹음 파일 위치:",
-					a: "100% 전송 후 다운로드 폴더에 저장되며 \"녹음 보관함\"에서도 확인 가능합니다."
+					q: "파일 위치:",
+					a: "중지 시 자동 다운로드되며 \"녹음 보관함\"에 저장됩니다."
 				}
 			],
-			confirmBtn: "확인했습니다"
+			confirmBtn: "확인"
 		},
 		footer: {
 			toggleBtn: "연결 구조 및 개인정보",
@@ -13839,18 +14104,53 @@ function computeAcceptedMusicCount(existingCount, incomingCount, maxCount = 5) {
 		rejectedCount: Math.max(0, safeIncoming - acceptedCount)
 	};
 }
+function sanitizeLocalSessionName(name) {
+	const cleaned = sanitizeFileName(name || "LOCAL");
+	return cleaned === "user" ? "LOCAL" : cleaned.slice(0, 32);
+}
 // src/utils/audioEngine.ts
 var SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
-async function listAudioInputDevices() {
-	if (!navigator.mediaDevices?.enumerateDevices) return [];
+function isAudioOutputSelectionSupported() {
+	return typeof HTMLMediaElement !== "undefined" && "setSinkId" in HTMLMediaElement.prototype;
+}
+async function listAudioDevices() {
+	if (!navigator.mediaDevices?.enumerateDevices) return {
+		inputs: [],
+		outputs: []
+	};
 	try {
-		return (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput").map((d, idx) => ({
-			deviceId: d.deviceId,
-			label: d.label || `麥克風裝置 ${idx + 1}`
-		}));
+		const devices = await navigator.mediaDevices.enumerateDevices();
+		let inIdx = 0;
+		let outIdx = 0;
+		const inputs = [];
+		const outputs = [];
+		for (const d of devices) if (d.kind === "audioinput") {
+			inIdx += 1;
+			inputs.push({
+				deviceId: d.deviceId,
+				label: d.label || `Input ${inIdx}`
+			});
+		} else if (d.kind === "audiooutput") {
+			outIdx += 1;
+			outputs.push({
+				deviceId: d.deviceId,
+				label: d.label || `Output ${outIdx}`
+			});
+		}
+		return {
+			inputs,
+			outputs
+		};
 	} catch {
-		return [];
+		return {
+			inputs: [],
+			outputs: []
+		};
 	}
+}
+async function listAudioInputDevices() {
+	const { inputs } = await listAudioDevices();
+	return inputs;
 }
 async function requestMicrophoneStream(options) {
 	if (!navigator.mediaDevices?.getUserMedia) {
@@ -14398,6 +14698,578 @@ async function clearSavedFilesIDB() {
 		db.close();
 	} catch {}
 }
+// src/utils/wavRecorder.ts
+var WORKLET_PROCESSOR_NAME = "podcast-pcm-capture-processor";
+var WORKLET_CODE = `
+class PodcastPcmCaptureProcessor extends AudioWorkletProcessor {
+  process(inputs) {
+    const input = inputs[0];
+    if (input && input[0] && input[0].length > 0) {
+      const copy = new Float32Array(input[0].length);
+      copy.set(input[0]);
+      this.port.postMessage(copy, [copy.buffer]);
+    }
+    return true;
+  }
+}
+registerProcessor('${WORKLET_PROCESSOR_NAME}', PodcastPcmCaptureProcessor);
+`;
+var registeredContexts = /* @__PURE__ */ new WeakSet();
+var loadingContexts = /* @__PURE__ */ new WeakMap();
+async function ensureWorkletLoaded(ctx) {
+	if (registeredContexts.has(ctx)) return true;
+	const inflight = loadingContexts.get(ctx);
+	if (inflight) return inflight;
+	if (!ctx.audioWorklet || typeof Blob === "undefined" || typeof URL === "undefined") return false;
+	const promise = (async () => {
+		let url = "";
+		try {
+			const blob = new Blob([WORKLET_CODE], { type: "application/javascript" });
+			url = URL.createObjectURL(blob);
+			await ctx.audioWorklet.addModule(url);
+			registeredContexts.add(ctx);
+			return true;
+		} catch {
+			return false;
+		} finally {
+			if (url) URL.revokeObjectURL(url);
+		}
+	})();
+	loadingContexts.set(ctx, promise);
+	return promise;
+}
+var WavStreamRecorder = class {
+	constructor(ctx, stream, onSegment, onDone) {
+		this.state = "inactive";
+		this.source = null;
+		this.workletNode = null;
+		this.scriptNode = null;
+		this.zeroGain = null;
+		this.pendingSamples = [];
+		this.pendingSampleCount = 0;
+		this.allPcmBlobs = [];
+		this.flushTimer = null;
+		this.ctx = ctx;
+		this.stream = stream;
+		this.sampleRate = ctx.sampleRate || 48e3;
+		this.onSegment = onSegment;
+		this.onDone = onDone;
+	}
+	async start() {
+		if (this.state === "recording") return;
+		this.state = "recording";
+		if (this.ctx.state === "suspended") await this.ctx.resume().catch(() => {});
+		const source = this.ctx.createMediaStreamSource(this.stream);
+		const zeroGain = this.ctx.createGain();
+		zeroGain.gain.setValueAtTime(0, this.ctx.currentTime);
+		this.source = source;
+		this.zeroGain = zeroGain;
+		const pushSamples = (floatData) => {
+			if (this.state !== "recording") return;
+			const pcm16 = float32ToInt16Pcm(floatData);
+			this.pendingSamples.push(pcm16);
+			this.pendingSampleCount += pcm16.length;
+		};
+		const workletReady = await ensureWorkletLoaded(this.ctx);
+		if (this.state !== "recording") {
+			this.teardownNodes();
+			return;
+		}
+		if (workletReady) try {
+			const worklet = new AudioWorkletNode(this.ctx, WORKLET_PROCESSOR_NAME, {
+				numberOfInputs: 1,
+				numberOfOutputs: 1,
+				channelCount: 1
+			});
+			worklet.port.onmessage = (ev) => {
+				if (ev.data instanceof Float32Array) pushSamples(ev.data);
+			};
+			source.connect(worklet);
+			worklet.connect(zeroGain);
+			zeroGain.connect(this.ctx.destination);
+			this.workletNode = worklet;
+		} catch {
+			this.attachScriptProcessor(source, zeroGain, pushSamples);
+		}
+		else this.attachScriptProcessor(source, zeroGain, pushSamples);
+		this.flushTimer = setInterval(() => {
+			this.flushPendingSegment();
+		}, 1e3);
+	}
+	attachScriptProcessor(source, zeroGain, onAudio) {
+		const proc = this.ctx.createScriptProcessor(4096, 1, 1);
+		proc.onaudioprocess = (ev) => {
+			const channel = ev.inputBuffer.getChannelData(0);
+			if (channel && channel.length) onAudio(channel);
+		};
+		source.connect(proc);
+		proc.connect(zeroGain);
+		zeroGain.connect(this.ctx.destination);
+		this.scriptNode = proc;
+	}
+	flushNow() {
+		if (this.state !== "recording") return;
+		this.flushPendingSegment();
+	}
+	flushPendingSegment() {
+		if (this.pendingSampleCount === 0) return;
+		const merged = new Int16Array(this.pendingSampleCount);
+		let offset = 0;
+		for (const chunk of this.pendingSamples) {
+			merged.set(chunk, offset);
+			offset += chunk.length;
+		}
+		this.pendingSamples = [];
+		this.pendingSampleCount = 0;
+		const pcmBlob = new Blob([merged.buffer], { type: "audio/pcm" });
+		this.allPcmBlobs.push(pcmBlob);
+		this.onSegment(pcmBlob, this.sampleRate);
+	}
+	teardownNodes() {
+		if (this.flushTimer) {
+			clearInterval(this.flushTimer);
+			this.flushTimer = null;
+		}
+		try {
+			this.source?.disconnect();
+			this.workletNode?.disconnect();
+			if (this.workletNode) this.workletNode.port.onmessage = null;
+			this.scriptNode?.disconnect();
+			if (this.scriptNode) this.scriptNode.onaudioprocess = null;
+			this.zeroGain?.disconnect();
+		} catch {}
+		this.source = null;
+		this.workletNode = null;
+		this.scriptNode = null;
+		this.zeroGain = null;
+	}
+	async stop() {
+		if (this.state === "inactive") return;
+		await new Promise((r) => setTimeout(r, 30));
+		this.state = "inactive";
+		this.flushPendingSegment();
+		this.teardownNodes();
+		if (this.allPcmBlobs.length === 0) return;
+		const wavBlob = buildWavBlobFromChunks(this.allPcmBlobs, this.sampleRate);
+		this.allPcmBlobs = [];
+		await this.onDone(wavBlob);
+	}
+};
+// src/utils/localAudioEngine.ts
+var LocalStudioAudioEngine = class {
+	constructor() {
+		this.ctx = null;
+		this.mixDest = null;
+		this.slots = /* @__PURE__ */ new Map();
+		this.sampleBuffer = /* @__PURE__ */ new Float32Array(1024);
+		this.musicAudioEl = null;
+		this.musicSource = null;
+		this.musicMixGain = null;
+		this.musicFallbackDestGain = null;
+		this.musicVolume = .7;
+		this.isRecording = false;
+		this.activeSessionId = "";
+		this.recorders = [];
+	}
+	ensureContext() {
+		if (!this.ctx) {
+			const Ctx = window.AudioContext || window.webkitAudioContext;
+			if (!Ctx) return null;
+			this.ctx = new Ctx();
+			this.mixDest = this.ctx.createMediaStreamDestination();
+		}
+		if (this.ctx.state !== "running") this.ctx.resume().catch(() => {});
+		return this.ctx;
+	}
+	unlockAudioSync() {
+		const ctx = this.ensureContext();
+		if (!ctx) return;
+		if (ctx.state !== "running") ctx.resume().catch(() => {});
+		for (const node of this.slots.values()) if (node.audioEl && node.audioEl.paused) node.audioEl.play().catch(() => {});
+	}
+	createSilentFallbackStream() {
+		const ctx = this.ensureContext();
+		if (!ctx) return null;
+		const osc = ctx.createOscillator();
+		const zeroGain = ctx.createGain();
+		zeroGain.gain.setValueAtTime(0, ctx.currentTime);
+		const dest = ctx.createMediaStreamDestination();
+		osc.connect(zeroGain);
+		zeroGain.connect(dest);
+		osc.start();
+		return dest.stream;
+	}
+	async attachSlotStream(params) {
+		const ctx = this.ensureContext();
+		if (!ctx || !this.mixDest) return;
+		this.detachSlot(params.slotId, false);
+		for (const track of params.stream.getAudioTracks()) track.enabled = !params.isMuted;
+		const source = ctx.createMediaStreamSource(params.stream);
+		const analyser = ctx.createAnalyser();
+		analyser.fftSize = 1024;
+		analyser.smoothingTimeConstant = .72;
+		source.connect(analyser);
+		const mixGain = ctx.createGain();
+		mixGain.gain.setValueAtTime(params.isMuted ? 0 : 1, ctx.currentTime);
+		source.connect(mixGain);
+		mixGain.connect(this.mixDest);
+		const outDest = ctx.createMediaStreamDestination();
+		let audioEl = null;
+		if (typeof document !== "undefined") {
+			audioEl = document.createElement("audio");
+			audioEl.srcObject = outDest.stream;
+			audioEl.autoplay = true;
+			audioEl.muted = false;
+			audioEl.volume = Math.max(0, Math.min(1, params.outputVolume));
+			audioEl.setAttribute("playsinline", "true");
+			audioEl.style.display = "none";
+			document.body.appendChild(audioEl);
+			await this.applySinkId(audioEl, params.outputDeviceId);
+			audioEl.play().catch(() => {});
+		}
+		this.slots.set(params.slotId, {
+			slotId: params.slotId,
+			stream: params.stream,
+			isFallback: params.isFallback,
+			outputDeviceId: params.outputDeviceId,
+			outputVolume: params.outputVolume,
+			selfMonitor: params.selfMonitor,
+			source,
+			analyser,
+			mixGain,
+			outDest,
+			audioEl,
+			routeGains: [],
+			musicOutGain: null,
+			clipUntil: 0
+		});
+		this.rebuildRouting();
+	}
+	detachSlot(slotId, stopTracks = true) {
+		const node = this.slots.get(slotId);
+		if (!node) return;
+		for (const g of node.routeGains) try {
+			g.disconnect();
+		} catch {}
+		node.routeGains = [];
+		if (node.musicOutGain) {
+			try {
+				this.musicSource?.disconnect(node.musicOutGain);
+				node.musicOutGain.disconnect();
+			} catch {}
+			node.musicOutGain = null;
+		}
+		try {
+			node.source.disconnect();
+			node.analyser.disconnect();
+			node.mixGain.disconnect();
+		} catch {}
+		if (node.audioEl) try {
+			node.audioEl.pause();
+			node.audioEl.srcObject = null;
+			node.audioEl.remove();
+		} catch {}
+		if (stopTracks) stopMediaStream(node.stream);
+		this.slots.delete(slotId);
+		this.rebuildRouting();
+	}
+	async applySinkId(audioEl, outputDeviceId) {
+		const maybeSink = audioEl;
+		if (typeof maybeSink.setSinkId !== "function") return false;
+		const targetSink = !outputDeviceId || outputDeviceId === "default" ? "" : outputDeviceId;
+		try {
+			await maybeSink.setSinkId(targetSink);
+			return true;
+		} catch {
+			return false;
+		}
+	}
+	async setSlotOutputDevice(slotId, outputDeviceId) {
+		const node = this.slots.get(slotId);
+		if (!node) return false;
+		node.outputDeviceId = outputDeviceId;
+		if (!node.audioEl) return false;
+		const ok = await this.applySinkId(node.audioEl, outputDeviceId);
+		node.audioEl.play().catch(() => {});
+		return ok;
+	}
+	setSlotOutputVolume(slotId, volume) {
+		const clamped = Math.max(0, Math.min(1, volume));
+		const node = this.slots.get(slotId);
+		if (!node) return;
+		node.outputVolume = clamped;
+		if (node.audioEl) node.audioEl.volume = clamped;
+	}
+	setSlotSelfMonitor(slotId, enabled) {
+		const node = this.slots.get(slotId);
+		if (!node) return;
+		node.selfMonitor = enabled;
+		this.rebuildRouting();
+	}
+	setSlotMuted(slotId, isMuted) {
+		const node = this.slots.get(slotId);
+		if (!node) return;
+		for (const track of node.stream.getAudioTracks()) track.enabled = !isMuted;
+		if (this.ctx) node.mixGain.gain.setTargetAtTime(isMuted ? 0 : 1, this.ctx.currentTime, .015);
+	}
+	rebuildRouting() {
+		const ctx = this.ctx;
+		if (!ctx) return;
+		for (const node of this.slots.values()) {
+			for (const g of node.routeGains) try {
+				node.source.disconnect(g);
+				g.disconnect();
+			} catch {}
+			node.routeGains = [];
+			if (node.musicOutGain) {
+				try {
+					this.musicSource?.disconnect(node.musicOutGain);
+					node.musicOutGain.disconnect();
+				} catch {}
+				node.musicOutGain = null;
+			}
+		}
+		const slotList = Array.from(this.slots.values());
+		for (const sender of slotList) for (const receiver of slotList) {
+			if (!(sender.slotId !== receiver.slotId || sender.selfMonitor)) continue;
+			const g = ctx.createGain();
+			g.gain.setValueAtTime(1, ctx.currentTime);
+			sender.source.connect(g);
+			g.connect(receiver.outDest);
+			sender.routeGains.push(g);
+		}
+		if (this.musicSource) {
+			if (this.musicFallbackDestGain) {
+				try {
+					this.musicSource.disconnect(this.musicFallbackDestGain);
+					this.musicFallbackDestGain.disconnect();
+				} catch {}
+				this.musicFallbackDestGain = null;
+			}
+			if (slotList.length > 0) for (const receiver of slotList) {
+				const mg = ctx.createGain();
+				mg.gain.setValueAtTime(this.musicVolume, ctx.currentTime);
+				this.musicSource.connect(mg);
+				mg.connect(receiver.outDest);
+				receiver.musicOutGain = mg;
+			}
+			else {
+				const fg = ctx.createGain();
+				fg.gain.setValueAtTime(this.musicVolume, ctx.currentTime);
+				this.musicSource.connect(fg);
+				fg.connect(ctx.destination);
+				this.musicFallbackDestGain = fg;
+			}
+		}
+	}
+	playOutputTestTone(slotId) {
+		this.unlockAudioSync();
+		const ctx = this.ensureContext();
+		if (!ctx) return;
+		const node = this.slots.get(slotId);
+		const target = node ? node.outDest : ctx.destination;
+		if (node?.audioEl) node.audioEl.play().catch(() => {});
+		const now = ctx.currentTime;
+		const osc = ctx.createOscillator();
+		const gain = ctx.createGain();
+		osc.type = "sine";
+		osc.frequency.setValueAtTime(523.25, now);
+		osc.frequency.setValueAtTime(659.25, now + .14);
+		gain.gain.setValueAtTime(.001, now);
+		gain.gain.exponentialRampToValueAtTime(.16, now + .03);
+		gain.gain.exponentialRampToValueAtTime(.001, now + .36);
+		osc.connect(gain);
+		gain.connect(target);
+		osc.start(now);
+		osc.stop(now + .38);
+	}
+	readMeter(slotId, nowMs) {
+		const node = this.slots.get(slotId);
+		if (!node) return null;
+		node.analyser.getFloatTimeDomainData(this.sampleBuffer);
+		const metrics = computeMeterMetrics(this.sampleBuffer, nowMs, node.clipUntil);
+		node.clipUntil = metrics.clipUntil;
+		return metrics;
+	}
+	ensureMusicPipeline() {
+		const ctx = this.ensureContext();
+		if (!ctx || typeof document === "undefined") return null;
+		if (this.musicAudioEl && this.musicSource) return this.musicAudioEl;
+		const audioEl = document.createElement("audio");
+		audioEl.setAttribute("playsinline", "true");
+		audioEl.preload = "auto";
+		audioEl.muted = false;
+		audioEl.volume = 1;
+		audioEl.style.display = "none";
+		document.body.appendChild(audioEl);
+		const source = ctx.createMediaElementSource(audioEl);
+		const mixGain = ctx.createGain();
+		mixGain.gain.setValueAtTime(this.musicVolume, ctx.currentTime);
+		if (this.mixDest) {
+			source.connect(mixGain);
+			mixGain.connect(this.mixDest);
+		}
+		this.musicAudioEl = audioEl;
+		this.musicSource = source;
+		this.musicMixGain = mixGain;
+		this.rebuildRouting();
+		return audioEl;
+	}
+	async playMusicTrack(url, startFromZero = false) {
+		this.unlockAudioSync();
+		const audioEl = this.ensureMusicPipeline();
+		if (!audioEl) return false;
+		if (audioEl.dataset.trackUrl !== url || !audioEl.getAttribute("src")) {
+			audioEl.dataset.trackUrl = url;
+			audioEl.src = url;
+			audioEl.currentTime = 0;
+		} else if (startFromZero) audioEl.currentTime = 0;
+		try {
+			await audioEl.play();
+			return true;
+		} catch {
+			return false;
+		}
+	}
+	pauseMusic() {
+		try {
+			this.musicAudioEl?.pause();
+		} catch {}
+	}
+	stopMusic(clearSource = false) {
+		const audioEl = this.musicAudioEl;
+		if (!audioEl) return;
+		try {
+			audioEl.pause();
+			audioEl.currentTime = 0;
+			if (clearSource) {
+				delete audioEl.dataset.trackUrl;
+				audioEl.removeAttribute("src");
+				audioEl.load();
+			}
+		} catch {}
+	}
+	seekMusic(seconds) {
+		const audioEl = this.musicAudioEl;
+		if (!audioEl || !Number.isFinite(seconds)) return;
+		try {
+			const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : seconds;
+			audioEl.currentTime = Math.max(0, Math.min(dur, seconds));
+		} catch {}
+	}
+	setMusicLoop(loop) {
+		const audioEl = this.ensureMusicPipeline();
+		if (audioEl) audioEl.loop = loop;
+	}
+	setMusicVolume(volume) {
+		const clamped = Math.max(0, Math.min(1, volume));
+		this.musicVolume = clamped;
+		if (!this.ctx) return;
+		const now = this.ctx.currentTime;
+		this.musicMixGain?.gain.setTargetAtTime(clamped, now, .015);
+		this.musicFallbackDestGain?.gain.setTargetAtTime(clamped, now, .015);
+		for (const node of this.slots.values()) node.musicOutGain?.gain.setTargetAtTime(clamped, now, .015);
+	}
+	async startRecording(params) {
+		if (this.isRecording) return null;
+		const ctx = this.ensureContext();
+		if (!ctx || !this.mixDest) return null;
+		this.unlockAudioSync();
+		const startedAtMs = Date.now();
+		const sessionId = `local_${startedAtMs}_${Math.random().toString(36).slice(2, 6)}`;
+		const cleanRoom = sanitizeLocalSessionName(params.sessionName);
+		this.isRecording = true;
+		this.activeSessionId = sessionId;
+		this.recorders = [];
+		params.slots.forEach((slotMeta) => {
+			const node = this.slots.get(slotMeta.slotId);
+			if (!node) return;
+			const kind = "local";
+			const sessionKey = `${sessionId}__${slotMeta.slotId}`;
+			const recorder = new WavStreamRecorder(ctx, node.stream, (pcmBlob, sampleRate) => {
+				writeSegmentIDB(sessionKey, {
+					room: cleanRoom,
+					userName: slotMeta.name,
+					kind,
+					sampleRate
+				}, pcmBlob);
+			}, async (wavBlob) => {
+				const filename = buildTrackFilename(cleanRoom, slotMeta.name, kind, /* @__PURE__ */ new Date(), "wav");
+				params.onFileReady({
+					filename,
+					blob: wavBlob,
+					kind,
+					participantName: slotMeta.name,
+					autoDownload: true
+				});
+				await clearSessionIDB(sessionKey);
+			});
+			this.recorders.push({
+				key: slotMeta.slotId,
+				name: slotMeta.name,
+				kind,
+				sessionKey,
+				recorder
+			});
+		});
+		const mixSessionKey = `${sessionId}__mix`;
+		const mixRecorder = new WavStreamRecorder(ctx, this.mixDest.stream, (pcmBlob, sampleRate) => {
+			writeSegmentIDB(mixSessionKey, {
+				room: cleanRoom,
+				userName: params.mixLabel,
+				kind: "mix",
+				sampleRate
+			}, pcmBlob);
+		}, async (wavBlob) => {
+			const filename = buildTrackFilename(cleanRoom, params.mixLabel, "mix", /* @__PURE__ */ new Date(), "wav");
+			params.onFileReady({
+				filename,
+				blob: wavBlob,
+				kind: "mix",
+				participantName: params.mixLabel,
+				autoDownload: true
+			});
+			await clearSessionIDB(mixSessionKey);
+		});
+		this.recorders.push({
+			key: "mix",
+			name: params.mixLabel,
+			kind: "mix",
+			sessionKey: mixSessionKey,
+			recorder: mixRecorder
+		});
+		await Promise.all(this.recorders.map((item) => item.recorder.start()));
+		return {
+			sessionId,
+			startedAtMs
+		};
+	}
+	async stopRecording() {
+		if (!this.isRecording) return;
+		this.isRecording = false;
+		this.activeSessionId = "";
+		const active = this.recorders;
+		this.recorders = [];
+		await Promise.all(active.map((item) => item.recorder.stop()));
+	}
+	emergencyFlushToIDB() {
+		if (!this.isRecording || !this.activeSessionId) return;
+		for (const item of this.recorders) item.recorder.flushNow();
+	}
+	cleanupAll() {
+		this.stopMusic(true);
+		for (const slotId of Array.from(this.slots.keys())) this.detachSlot(slotId, true);
+		if (this.musicAudioEl) {
+			try {
+				this.musicAudioEl.pause();
+				this.musicAudioEl.removeAttribute("src");
+				this.musicAudioEl.remove();
+			} catch {}
+			this.musicAudioEl = null;
+			this.musicSource = null;
+		}
+	}
+};
 // src/utils/themes.ts
 var STUDIO_THEMES = [
 	{
@@ -18720,163 +19592,6 @@ var $dd0187d7f28e386f$export$2e2bcd8739ae039 = class $416260bce337df90$export$ec
 		this._api.listAllPeers().then((peers) => cb(peers)).catch((error) => this._abort($78455e22dea96b8c$export$9547aaa2e39030ff.ServerError, error));
 	}
 };
-// src/utils/wavRecorder.ts
-var WORKLET_PROCESSOR_NAME = "podcast-pcm-capture-processor";
-var WORKLET_CODE = `
-class PodcastPcmCaptureProcessor extends AudioWorkletProcessor {
-  process(inputs) {
-    const input = inputs[0];
-    if (input && input[0] && input[0].length > 0) {
-      const copy = new Float32Array(input[0].length);
-      copy.set(input[0]);
-      this.port.postMessage(copy, [copy.buffer]);
-    }
-    return true;
-  }
-}
-registerProcessor('${WORKLET_PROCESSOR_NAME}', PodcastPcmCaptureProcessor);
-`;
-var registeredContexts = /* @__PURE__ */ new WeakSet();
-var loadingContexts = /* @__PURE__ */ new WeakMap();
-async function ensureWorkletLoaded(ctx) {
-	if (registeredContexts.has(ctx)) return true;
-	const inflight = loadingContexts.get(ctx);
-	if (inflight) return inflight;
-	if (!ctx.audioWorklet || typeof Blob === "undefined" || typeof URL === "undefined") return false;
-	const promise = (async () => {
-		let url = "";
-		try {
-			const blob = new Blob([WORKLET_CODE], { type: "application/javascript" });
-			url = URL.createObjectURL(blob);
-			await ctx.audioWorklet.addModule(url);
-			registeredContexts.add(ctx);
-			return true;
-		} catch {
-			return false;
-		} finally {
-			if (url) URL.revokeObjectURL(url);
-		}
-	})();
-	loadingContexts.set(ctx, promise);
-	return promise;
-}
-var WavStreamRecorder = class {
-	constructor(ctx, stream, onSegment, onDone) {
-		this.state = "inactive";
-		this.source = null;
-		this.workletNode = null;
-		this.scriptNode = null;
-		this.zeroGain = null;
-		this.pendingSamples = [];
-		this.pendingSampleCount = 0;
-		this.allPcmBlobs = [];
-		this.flushTimer = null;
-		this.ctx = ctx;
-		this.stream = stream;
-		this.sampleRate = ctx.sampleRate || 48e3;
-		this.onSegment = onSegment;
-		this.onDone = onDone;
-	}
-	async start() {
-		if (this.state === "recording") return;
-		this.state = "recording";
-		if (this.ctx.state === "suspended") await this.ctx.resume().catch(() => {});
-		const source = this.ctx.createMediaStreamSource(this.stream);
-		const zeroGain = this.ctx.createGain();
-		zeroGain.gain.setValueAtTime(0, this.ctx.currentTime);
-		this.source = source;
-		this.zeroGain = zeroGain;
-		const pushSamples = (floatData) => {
-			if (this.state !== "recording") return;
-			const pcm16 = float32ToInt16Pcm(floatData);
-			this.pendingSamples.push(pcm16);
-			this.pendingSampleCount += pcm16.length;
-		};
-		const workletReady = await ensureWorkletLoaded(this.ctx);
-		if (this.state !== "recording") {
-			this.teardownNodes();
-			return;
-		}
-		if (workletReady) try {
-			const worklet = new AudioWorkletNode(this.ctx, WORKLET_PROCESSOR_NAME, {
-				numberOfInputs: 1,
-				numberOfOutputs: 1,
-				channelCount: 1
-			});
-			worklet.port.onmessage = (ev) => {
-				if (ev.data instanceof Float32Array) pushSamples(ev.data);
-			};
-			source.connect(worklet);
-			worklet.connect(zeroGain);
-			zeroGain.connect(this.ctx.destination);
-			this.workletNode = worklet;
-		} catch {
-			this.attachScriptProcessor(source, zeroGain, pushSamples);
-		}
-		else this.attachScriptProcessor(source, zeroGain, pushSamples);
-		this.flushTimer = setInterval(() => {
-			this.flushPendingSegment();
-		}, 1e3);
-	}
-	attachScriptProcessor(source, zeroGain, onAudio) {
-		const proc = this.ctx.createScriptProcessor(4096, 1, 1);
-		proc.onaudioprocess = (ev) => {
-			const channel = ev.inputBuffer.getChannelData(0);
-			if (channel && channel.length) onAudio(channel);
-		};
-		source.connect(proc);
-		proc.connect(zeroGain);
-		zeroGain.connect(this.ctx.destination);
-		this.scriptNode = proc;
-	}
-	flushNow() {
-		if (this.state !== "recording") return;
-		this.flushPendingSegment();
-	}
-	flushPendingSegment() {
-		if (this.pendingSampleCount === 0) return;
-		const merged = new Int16Array(this.pendingSampleCount);
-		let offset = 0;
-		for (const chunk of this.pendingSamples) {
-			merged.set(chunk, offset);
-			offset += chunk.length;
-		}
-		this.pendingSamples = [];
-		this.pendingSampleCount = 0;
-		const pcmBlob = new Blob([merged.buffer], { type: "audio/pcm" });
-		this.allPcmBlobs.push(pcmBlob);
-		this.onSegment(pcmBlob, this.sampleRate);
-	}
-	teardownNodes() {
-		if (this.flushTimer) {
-			clearInterval(this.flushTimer);
-			this.flushTimer = null;
-		}
-		try {
-			this.source?.disconnect();
-			this.workletNode?.disconnect();
-			if (this.workletNode) this.workletNode.port.onmessage = null;
-			this.scriptNode?.disconnect();
-			if (this.scriptNode) this.scriptNode.onaudioprocess = null;
-			this.zeroGain?.disconnect();
-		} catch {}
-		this.source = null;
-		this.workletNode = null;
-		this.scriptNode = null;
-		this.zeroGain = null;
-	}
-	async stop() {
-		if (this.state === "inactive") return;
-		await new Promise((r) => setTimeout(r, 30));
-		this.state = "inactive";
-		this.flushPendingSegment();
-		this.teardownNodes();
-		if (this.allPcmBlobs.length === 0) return;
-		const wavBlob = buildWavBlobFromChunks(this.allPcmBlobs, this.sampleRate);
-		this.allPcmBlobs = [];
-		await this.onDone(wavBlob);
-	}
-};
 // src/utils/webrtcClient.ts
 var MAX_TRANSFER_BYTES = 262144e3;
 var MAX_TRANSFER_CHUNKS = 2e4;
@@ -21320,6 +22035,19 @@ var Play = createLucideIcon("play", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Plus = createLucideIcon("plus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Radio = createLucideIcon("radio", [
 	["path", {
 		d: "M16.247 7.761a6 6 0 0 1 0 8.478",
@@ -22045,6 +22773,7 @@ function ThemePicker({ currentTheme, onSelectTheme }) {
 // src/components/TopBar.tsx
 function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme, onNavigate, onLeaveRoom, onTriggerMicSetup, onOpenGuide }) {
 	const { t } = useLanguage();
+	const isOnlineActive = activeSection === "lobby" || activeSection === "studio";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 		className: "sticky top-0 z-40 border-b border-[var(--studio-border)] bg-[var(--studio-surface)]/95 backdrop-blur-md",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -22083,18 +22812,27 @@ function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme,
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
-					className: "hidden items-center gap-6 text-sm font-semibold md:flex",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: () => onNavigate(inRoom ? "studio" : "lobby"),
-						className: `whitespace-nowrap shrink-0 transition-colors cursor-pointer ${activeSection !== "vault" ? "text-[var(--studio-text)] underline decoration-[var(--studio-accent)] decoration-2 underline-offset-8" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
-						children: inRoom ? t.brand.navStudio : t.brand.navLobby
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => onNavigate("vault"),
-						className: `whitespace-nowrap shrink-0 transition-colors cursor-pointer ${activeSection === "vault" ? "text-[var(--studio-text)] underline decoration-[var(--studio-accent)] decoration-2 underline-offset-8" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
-						children: [t.brand.navVault, fileCount > 0 ? ` (${fileCount})` : ""]
-					})]
+					className: "hidden items-center gap-5 text-sm font-semibold md:flex",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => onNavigate(inRoom ? "studio" : "lobby"),
+							className: `whitespace-nowrap shrink-0 transition-colors cursor-pointer ${isOnlineActive ? "text-[var(--studio-text)] underline decoration-[var(--studio-accent)] decoration-2 underline-offset-8" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+							children: inRoom ? t.brand.navStudio : t.brand.navLobby
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => onNavigate("local"),
+							className: `whitespace-nowrap shrink-0 transition-colors cursor-pointer ${activeSection === "local" ? "text-[var(--studio-text)] underline decoration-[var(--studio-accent)] decoration-2 underline-offset-8" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+							children: t.brand.navLocal
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => onNavigate("vault"),
+							className: `whitespace-nowrap shrink-0 transition-colors cursor-pointer ${activeSection === "vault" ? "text-[var(--studio-text)] underline decoration-[var(--studio-accent)] decoration-2 underline-offset-8" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+							children: [t.brand.navVault, fileCount > 0 ? ` (${fileCount})` : ""]
+						})
+					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-1 shrink-0 sm:gap-2",
@@ -22136,18 +22874,27 @@ function TopBar({ inRoom, activeSection, fileCount, currentTheme, onSelectTheme,
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
 			"aria-label": t.brand.mobileNavAria,
-			className: "grid grid-cols-2 border-t border-[var(--studio-border)] text-xs font-semibold md:hidden",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-				type: "button",
-				onClick: () => onNavigate(inRoom ? "studio" : "lobby"),
-				className: `min-h-[38px] py-1 transition-colors cursor-pointer ${activeSection !== "vault" ? "border-b-2 border-[var(--studio-accent)] text-[var(--studio-text)]" : "text-[var(--studio-text-muted)]"}`,
-				children: inRoom ? t.brand.navStudio : t.brand.navLobby
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-				type: "button",
-				onClick: () => onNavigate("vault"),
-				className: `min-h-[38px] py-1 transition-colors cursor-pointer ${activeSection === "vault" ? "border-b-2 border-[var(--studio-accent)] text-[var(--studio-text)]" : "text-[var(--studio-text-muted)]"}`,
-				children: [t.brand.navVault, fileCount > 0 ? ` (${fileCount})` : ""]
-			})]
+			className: "grid grid-cols-3 border-t border-[var(--studio-border)] text-xs font-semibold md:hidden",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => onNavigate(inRoom ? "studio" : "lobby"),
+					className: `min-h-[38px] truncate px-1.5 py-1 whitespace-nowrap transition-colors cursor-pointer ${isOnlineActive ? "border-b-2 border-[var(--studio-accent)] text-[var(--studio-text)]" : "text-[var(--studio-text-muted)]"}`,
+					children: inRoom ? t.brand.navStudio : t.brand.navLobby
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => onNavigate("local"),
+					className: `min-h-[38px] truncate px-1.5 py-1 whitespace-nowrap transition-colors cursor-pointer ${activeSection === "local" ? "border-b-2 border-[var(--studio-accent)] text-[var(--studio-text)]" : "text-[var(--studio-text-muted)]"}`,
+					children: t.brand.navLocal
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: () => onNavigate("vault"),
+					className: `min-h-[38px] truncate px-1.5 py-1 whitespace-nowrap transition-colors cursor-pointer ${activeSection === "vault" ? "border-b-2 border-[var(--studio-accent)] text-[var(--studio-text)]" : "text-[var(--studio-text-muted)]"}`,
+					children: [t.brand.navVault, fileCount > 0 ? ` (${fileCount})` : ""]
+				})
+			]
 		})]
 	});
 }
@@ -23543,6 +24290,401 @@ function StudioWorkspace({ roomId, role, clientKey, participants, recording, sec
 		]
 	});
 }
+// src/components/LocalStudioWorkspace.tsx
+function LocalSlotCard({ index, slot, canRemove, isRecording, inputDevices, outputDevices, outputSelectionSupported, localMixer, onRemove, onRename, onSelectInput, onSelectOutput, onToggleMute, onToggleSelfMonitor, onChangeOutputVolume, onRetryMic, onUseFallback, onTestOutput }) {
+	const { t } = useLanguage();
+	const barRef = (0, import_react.useRef)(null);
+	const pctRef = (0, import_react.useRef)(null);
+	const talkDotRef = (0, import_react.useRef)(null);
+	const talkTextRef = (0, import_react.useRef)(null);
+	const clipDotRef = (0, import_react.useRef)(null);
+	const clipTextRef = (0, import_react.useRef)(null);
+	const channelCopyRef = (0, import_react.useRef)(t.channel);
+	channelCopyRef.current = t.channel;
+	(0, import_react.useEffect)(() => {
+		let rafId = 0;
+		const tick = (now) => {
+			const m = localMixer.readMeter(slot.id, now);
+			const copy = channelCopyRef.current;
+			const suppressed = slot.isMuted || slot.micStatus === "fallback";
+			if (barRef.current) barRef.current.style.width = m && !suppressed ? `${m.levelPct}%` : "0%";
+			if (pctRef.current) {
+				if (slot.micStatus === "error") pctRef.current.textContent = copy.waitAudio;
+				else if (slot.isMuted) pctRef.current.textContent = copy.muted;
+				else if (slot.micStatus === "fallback") pctRef.current.textContent = copy.fallbackMode;
+				else if (m) pctRef.current.textContent = `${m.dbfs} dBFS · ${m.levelPct}%`;
+				else pctRef.current.textContent = copy.waitAudio;
+			}
+			if (talkDotRef.current && talkTextRef.current) {
+				const talking = Boolean(m?.isTalking && !suppressed);
+				talkDotRef.current.className = talking ? "h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]" : "h-2.5 w-2.5 rounded-full bg-[var(--studio-border)]";
+				talkTextRef.current.textContent = talking ? copy.talking : copy.quiet;
+				talkTextRef.current.className = talking ? "text-xs font-semibold text-emerald-700 dark:text-emerald-300" : "text-xs text-[var(--studio-text-muted)]";
+			}
+			if (clipDotRef.current && clipTextRef.current) {
+				const clipping = Boolean(m?.isClipping && !suppressed);
+				clipDotRef.current.className = clipping ? "h-2.5 w-2.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.75)]" : "h-2.5 w-2.5 rounded-full bg-[var(--studio-border)]";
+				clipTextRef.current.textContent = clipping ? copy.clipping : copy.normal;
+				clipTextRef.current.className = clipping ? "text-xs font-semibold text-amber-700 dark:text-amber-300" : "text-xs text-[var(--studio-text-muted)]";
+			}
+			rafId = requestAnimationFrame(tick);
+		};
+		rafId = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(rafId);
+	}, [
+		localMixer,
+		slot.id,
+		slot.isMuted,
+		slot.micStatus
+	]);
+	const clampedVol = Math.max(0, Math.min(1, slot.outputVolume));
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+		"data-testid": `local-slot-${slot.id}`,
+		className: "flex flex-col justify-between gap-2.5 rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 shadow-sm sm:p-3.5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex min-w-0 flex-1 items-center gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[var(--studio-accent)]/35 bg-[var(--studio-surface-alt)] font-mono text-xs font-bold text-[var(--studio-accent)]",
+						style: { fontVariantNumeric: "tabular-nums" },
+						children: index + 1
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						type: "text",
+						value: slot.name,
+						"aria-label": t.channel.renameAria(slot.name),
+						onChange: (e) => onRename(e.target.value),
+						maxLength: 40,
+						className: "min-w-0 flex-1 truncate rounded-lg border border-transparent bg-transparent px-1.5 py-0.5 text-sm font-bold text-[var(--studio-text)] outline-none transition-colors hover:border-[var(--studio-border)] focus:border-[var(--studio-accent)] focus:bg-[var(--studio-bg)]"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-1.5 shrink-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onToggleMute,
+						disabled: slot.micStatus !== "active",
+						"aria-label": slot.isMuted ? t.channel.unmuteAria : t.channel.muteAria,
+						title: slot.isMuted ? t.channel.unmuteAria : t.channel.muteAria,
+						className: `inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${slot.isMuted ? "border-red-500/40 bg-red-500/12 text-red-700 dark:text-red-300" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text)] hover:border-[var(--studio-accent)]"}`,
+						children: slot.isMuted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MicOff, {
+							className: "h-4 w-4",
+							"aria-hidden": "true"
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, {
+							className: "h-4 w-4",
+							"aria-hidden": "true"
+						})
+					}), canRemove && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onRemove,
+						disabled: isRecording,
+						"aria-label": t.local.removeSlotAria(slot.name),
+						title: t.local.removeSlotTitle,
+						className: "inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text-muted)] transition-colors hover:border-red-500/40 hover:text-red-600 dark:hover:text-red-300 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {
+							className: "h-4 w-4",
+							"aria-hidden": "true"
+						})
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "h-2.5 w-full overflow-hidden rounded-full border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						ref: barRef,
+						className: "h-full w-0 rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 transition-[width] duration-75"
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "inline-flex items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								ref: talkDotRef,
+								className: "h-2.5 w-2.5 rounded-full bg-[var(--studio-border)]"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								ref: talkTextRef,
+								className: "text-xs text-[var(--studio-text-muted)]",
+								children: t.channel.quiet
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "inline-flex items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								ref: clipDotRef,
+								className: "h-2.5 w-2.5 rounded-full bg-[var(--studio-border)]"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								ref: clipTextRef,
+								className: "text-xs text-[var(--studio-text-muted)]",
+								children: t.channel.normal
+							})]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						ref: pctRef,
+						className: "font-mono text-xs text-[var(--studio-text-muted)]",
+						style: { fontVariantNumeric: "tabular-nums" },
+						children: t.channel.waitAudio
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-2 border-t border-[var(--studio-border)] pt-2",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+						htmlFor: `local-in-${slot.id}`,
+						className: "mb-1 flex items-center justify-between text-[11px] font-semibold text-[var(--studio-text-muted)]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.local.inputLabel }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "truncate font-normal max-w-[60%]",
+							children: slot.micStatus === "active" ? slot.micLabel : slot.micStatus === "fallback" ? t.channel.fallbackMode : slot.micStatus === "requesting" ? t.micCheck.requesting : t.micCheck.idle
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+						id: `local-in-${slot.id}`,
+						value: slot.inputDeviceId,
+						disabled: isRecording,
+						onChange: (e) => {
+							if (e.target.value === "__fallback__") onUseFallback();
+							else onSelectInput(e.target.value);
+						},
+						className: "min-h-[40px] w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-2.5 py-1.5 text-xs text-[var(--studio-text)] outline-none focus:border-[var(--studio-accent)] disabled:opacity-60",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: "default",
+								children: t.local.defaultInput
+							}),
+							inputDevices.map((d) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: d.deviceId,
+								children: d.label
+							}, d.deviceId)),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+								value: "__fallback__",
+								children: t.local.listenOnlyOption
+							})
+						]
+					})] }),
+					slot.micError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-2 rounded-xl border border-red-500/35 bg-red-500/10 px-2.5 py-1.5 text-[11px] text-red-700 dark:text-red-300",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "truncate",
+							children: slot.micError
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5 shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onRetryMic,
+								className: "font-semibold underline cursor-pointer",
+								children: t.local.retryShort
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onUseFallback,
+								className: "font-semibold underline cursor-pointer",
+								children: t.local.fallbackShort
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						htmlFor: `local-out-${slot.id}`,
+						className: "mb-1 block text-[11px] font-semibold text-[var(--studio-text-muted)]",
+						children: t.local.outputLabel
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-1.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+								id: `local-out-${slot.id}`,
+								value: slot.outputDeviceId,
+								disabled: !outputSelectionSupported && outputDevices.length === 0,
+								onChange: (e) => onSelectOutput(e.target.value),
+								className: "min-h-[40px] min-w-0 flex-1 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-2.5 py-1.5 text-xs text-[var(--studio-text)] outline-none focus:border-[var(--studio-accent)] disabled:opacity-60",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+									value: "default",
+									children: t.local.defaultOutput
+								}), outputDevices.map((d) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+									value: d.deviceId,
+									children: d.label
+								}, d.deviceId))]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onTestOutput,
+								title: t.local.testOutputTitle,
+								"aria-label": t.local.testOutputAria(slot.name),
+								className: "inline-flex min-h-[40px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-2.5 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
+									className: "h-3.5 w-3.5 text-[var(--studio-accent)]",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.local.testOutputBtn })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onToggleSelfMonitor,
+								"aria-pressed": slot.selfMonitor,
+								title: t.local.selfMonitorTitle,
+								className: `inline-flex min-h-[40px] items-center gap-1 whitespace-nowrap shrink-0 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${slot.selfMonitor ? "border-[var(--studio-accent)] bg-[var(--studio-accent)] text-[var(--studio-accent-text)]" : "border-[var(--studio-border)] bg-[var(--studio-surface-alt)] text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Headphones, {
+									className: "h-3.5 w-3.5",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.local.selfMonitorBtn })]
+							})
+						]
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 pt-0.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs font-medium text-[var(--studio-text-muted)] whitespace-nowrap",
+								children: t.local.outputVolLabel
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "range",
+								min: 0,
+								max: 1,
+								step: .02,
+								value: clampedVol,
+								"aria-label": t.local.outputVolAria(slot.name),
+								onChange: (e) => onChangeOutputVolume(parseFloat(e.target.value)),
+								className: "studio-fader min-w-0 flex-1"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "w-10 text-right font-mono text-xs font-semibold text-[var(--studio-text)]",
+								style: { fontVariantNumeric: "tabular-nums" },
+								children: [Math.round(clampedVol * 100), "%"]
+							})
+						]
+					})
+				]
+			})
+		]
+	});
+}
+function LocalStudioWorkspace({ sessionName, onChangeSessionName, slots, inputDevices, outputDevices, outputSelectionSupported, isRecording, elapsedMs, localMixer, onAddSlot, onRemoveSlot, onRenameSlot, onSelectInputDevice, onSelectOutputDevice, onToggleSlotMute, onToggleSlotSelfMonitor, onChangeSlotOutputVolume, onRetrySlotMic, onUseSlotFallback, onTestSlotOutput, onRefreshDevices, onToggleRecording, musicTracks, activeMusicId, musicPlaying, musicLoop, musicVolume, onAddMusicFiles, onUpdateMusicDuration, onRemoveMusicTrack, onSelectAndPlayMusic, onToggleMusicPlayPause, onStopMusic, onToggleMusicLoop, onChangeMusicVolume }) {
+	const { t } = useLanguage();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+			className: "rounded-2xl border border-[var(--studio-border)] bg-[var(--studio-surface)] p-3 shadow-sm sm:p-4",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between gap-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0 flex-1 space-y-2.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-2 text-xs text-[var(--studio-text-muted)]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								htmlFor: "local-session-name",
+								className: "sr-only",
+								children: t.local.sessionNameLabel
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "local-session-name",
+								type: "text",
+								value: sessionName,
+								disabled: isRecording,
+								onChange: (e) => onChangeSessionName(e.target.value),
+								placeholder: "LOCAL",
+								maxLength: 32,
+								className: "w-28 rounded-lg border border-[var(--studio-border)] bg-[var(--studio-bg)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--studio-text)] outline-none focus:border-[var(--studio-accent)] disabled:opacity-65 sm:w-36"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "·"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.local.slotCount(slots.length) }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "·"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "inline-flex items-center gap-1.5 font-semibold text-[var(--studio-text)]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-2.5 w-2.5 rounded-full ${isRecording ? "bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.85)]" : "bg-[var(--studio-border)]"}` }), isRecording ? t.studio.recordingActive : t.studio.recordingStandby]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center gap-2 sm:gap-2.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								"data-testid": "local-recording-timer",
+								className: "rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] px-3.5 py-1.5 font-mono text-xl font-bold tracking-wider text-[var(--studio-text)] sm:px-4 sm:py-2 sm:text-2xl",
+								style: { fontVariantNumeric: "tabular-nums" },
+								children: formatTimecode(elapsedMs)
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onAddSlot,
+								disabled: isRecording || slots.length >= 6,
+								className: "inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
+									className: "h-4 w-4 text-[var(--studio-accent)]",
+									"aria-hidden": "true"
+								}), t.local.addParticipantBtn]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: onRefreshDevices,
+								className: "inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--studio-border)] bg-[var(--studio-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--studio-text)] transition-colors hover:border-[var(--studio-accent)] cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, {
+									className: "h-3.5 w-3.5",
+									"aria-hidden": "true"
+								}), t.local.refreshDevicesBtn]
+							})
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MetallicRecordButton, {
+					isRecording,
+					onToggle: onToggleRecording
+				})]
+			}), !outputSelectionSupported && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-2.5 border-t border-[var(--studio-border)] pt-2 text-[11px] text-[var(--studio-text-muted)]",
+				children: t.local.outputUnsupportedNote
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "grid grid-cols-1 items-start gap-3 lg:grid-cols-12 lg:gap-4",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+				"aria-label": t.local.slotsAria,
+				className: "grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:col-span-7",
+				children: slots.map((slot, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocalSlotCard, {
+					index: idx,
+					slot,
+					canRemove: slots.length > 1,
+					isRecording,
+					inputDevices,
+					outputDevices,
+					outputSelectionSupported,
+					localMixer,
+					onRemove: () => onRemoveSlot(slot.id),
+					onRename: (name) => onRenameSlot(slot.id, name),
+					onSelectInput: (devId) => onSelectInputDevice(slot.id, devId),
+					onSelectOutput: (devId) => onSelectOutputDevice(slot.id, devId),
+					onToggleMute: () => onToggleSlotMute(slot.id),
+					onToggleSelfMonitor: () => onToggleSlotSelfMonitor(slot.id),
+					onChangeOutputVolume: (vol) => onChangeSlotOutputVolume(slot.id, vol),
+					onRetryMic: () => onRetrySlotMic(slot.id),
+					onUseFallback: () => onUseSlotFallback(slot.id),
+					onTestOutput: () => onTestSlotOutput(slot.id)
+				}, slot.id))
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "lg:col-span-5",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HostMusicPlayer, {
+					mixer: localMixer,
+					tracks: musicTracks,
+					activeTrackId: activeMusicId,
+					isPlaying: musicPlaying,
+					isLooping: musicLoop,
+					musicVolume,
+					isRecording,
+					onAddFiles: onAddMusicFiles,
+					onUpdateTrackDuration: onUpdateMusicDuration,
+					onRemoveTrack: onRemoveMusicTrack,
+					onSelectAndPlay: onSelectAndPlayMusic,
+					onTogglePlayPause: onToggleMusicPlayPause,
+					onStop: onStopMusic,
+					onToggleLoop: onToggleMusicLoop,
+					onChangeVolume: onChangeMusicVolume
+				})
+			})]
+		})]
+	});
+}
 // src/components/FileVault.tsx
 function FileVault({ files, onDownloadOne, onDownloadAll, onDeleteOne, onClearAll }) {
 	const { t } = useLanguage();
@@ -24427,6 +25569,324 @@ function buildHostDiagrams(svg) {
 		})
 	};
 }
+function buildLocalDiagrams(svg) {
+	return {
+		0: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 76",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "11",
+					width: "252",
+					height: "54",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "26",
+					y: "21",
+					width: "64",
+					height: "34",
+					rx: "5",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-accent)",
+					strokeWidth: "1.4"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "58",
+					y: "41",
+					textAnchor: "middle",
+					fontSize: "9",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "1 PC"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					d: "M96 30h24M96 46h24",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "126",
+					y: "18",
+					width: "128",
+					height: "17",
+					rx: "4",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "134",
+					y: "29.5",
+					fontSize: "7.5",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "#1 Mic A + Headset A"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "126",
+					y: "40",
+					width: "128",
+					height: "17",
+					rx: "4",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "134",
+					y: "51.5",
+					fontSize: "7.5",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "#2 Mic B + Headset B"
+				})
+			]
+		}),
+		1: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 76",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "11",
+					width: "252",
+					height: "54",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "24",
+					y: "18",
+					width: "136",
+					height: "16",
+					rx: "4",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "31",
+					y: "28.5",
+					fontSize: "7.2",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "IN: USB Mic 1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "24",
+					y: "40",
+					width: "136",
+					height: "16",
+					rx: "4",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "31",
+					y: "50.5",
+					fontSize: "7.2",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "OUT: Headset 1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "172",
+					y: "24",
+					width: "82",
+					height: "28",
+					rx: "6",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "213",
+					y: "41",
+					textAnchor: "middle",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: "var(--studio-accent-text)",
+					children: svg.testOut
+				})
+			]
+		}),
+		2: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 76",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "11",
+					width: "84",
+					height: "54",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "56",
+					cy: "33",
+					r: "12",
+					fill: "#ef4444"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					cx: "56",
+					cy: "33",
+					r: "4.5",
+					fill: "#ffffff"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "56",
+					y: "56",
+					textAnchor: "middle",
+					fontSize: "7.5",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: svg.startRec
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "108",
+					y: "11",
+					width: "158",
+					height: "54",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "118",
+					y: "27",
+					fontSize: "8",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: svg.musicTitle
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "118",
+					y: "35",
+					width: "136",
+					height: "5.5",
+					rx: "2.8",
+					fill: "var(--studio-border)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "118",
+					y: "35",
+					width: "90",
+					height: "5.5",
+					rx: "2.8",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "118",
+					y: "54",
+					fontSize: "7.2",
+					fill: "var(--studio-text-muted)",
+					children: svg.localMixHint
+				})
+			]
+		}),
+		3: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: "0 0 280 76",
+			className: "h-auto w-full rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)]",
+			"aria-hidden": "true",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "14",
+					y: "11",
+					width: "252",
+					height: "54",
+					rx: "8",
+					fill: "var(--studio-surface)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1.5"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "26",
+					y: "30",
+					fontSize: "8.5",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: svg.recDone
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "26",
+					y: "46",
+					fontSize: "7.5",
+					fill: "var(--studio-text-muted)",
+					children: svg.localWavHint
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "152",
+					y: "16",
+					width: "104",
+					height: "13",
+					rx: "3",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "158",
+					y: "25",
+					fontSize: "7",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "SLOT1_local.wav"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "152",
+					y: "32",
+					width: "104",
+					height: "13",
+					rx: "3",
+					fill: "var(--studio-surface-alt)",
+					stroke: "var(--studio-border)",
+					strokeWidth: "1"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "158",
+					y: "41",
+					fontSize: "7",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-text)",
+					children: "SLOT2_track.wav"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: "152",
+					y: "48",
+					width: "104",
+					height: "13",
+					rx: "3",
+					fill: "var(--studio-accent)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: "158",
+					y: "57",
+					fontSize: "7",
+					fontFamily: "monospace",
+					fontWeight: "700",
+					fill: "var(--studio-accent-text)",
+					children: "MIX_all_mix.wav"
+				})
+			]
+		})
+	};
+}
 function QuickGuideModal({ open, initialTab, onClose }) {
 	const { t } = useLanguage();
 	const [activeTab, setActiveTab] = (0, import_react.useState)(initialTab);
@@ -24442,8 +25902,8 @@ function QuickGuideModal({ open, initialTab, onClose }) {
 		return () => document.removeEventListener("keydown", onKeyDown);
 	}, [open, onClose]);
 	if (!open) return null;
-	const diagrams = activeTab === "guest" ? buildGuestDiagrams(t.guide.svg) : buildHostDiagrams(t.guide.svg);
-	const steps = activeTab === "guest" ? t.guide.guestSteps : t.guide.hostSteps;
+	const diagrams = activeTab === "guest" ? buildGuestDiagrams(t.guide.svg) : activeTab === "host" ? buildHostDiagrams(t.guide.svg) : buildLocalDiagrams(t.guide.svg);
+	const steps = activeTab === "guest" ? t.guide.guestSteps : activeTab === "host" ? t.guide.hostSteps : t.guide.localSteps;
 	const modalContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-[2px] sm:items-center sm:p-4",
 		onClick: (e) => {
@@ -24490,28 +25950,51 @@ function QuickGuideModal({ open, initialTab, onClose }) {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							role: "tablist",
 							"aria-label": t.guide.tablistAria,
-							className: "grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] p-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								role: "tab",
-								"aria-selected": activeTab === "guest",
-								onClick: () => setActiveTab("guest"),
-								className: `inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "guest" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, {
-									className: "h-4 w-4 shrink-0",
-									"aria-hidden": "true"
-								}), t.guide.tabGuest]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								role: "tab",
-								"aria-selected": activeTab === "host",
-								onClick: () => setActiveTab("host"),
-								className: `inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "host" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
-									className: "h-4 w-4 shrink-0",
-									"aria-hidden": "true"
-								}), t.guide.tabHost]
-							})]
+							className: "grid grid-cols-3 gap-1 rounded-xl border border-[var(--studio-border)] bg-[var(--studio-bg)] p-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									role: "tab",
+									"aria-selected": activeTab === "guest",
+									onClick: () => setActiveTab("guest"),
+									className: `inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "guest" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, {
+										className: "h-3.5 w-3.5 shrink-0",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: t.guide.tabGuest
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									role: "tab",
+									"aria-selected": activeTab === "host",
+									onClick: () => setActiveTab("host"),
+									className: `inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "host" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+										className: "h-3.5 w-3.5 shrink-0",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: t.guide.tabHost
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									role: "tab",
+									"aria-selected": activeTab === "local",
+									onClick: () => setActiveTab("local"),
+									className: `inline-flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition-colors sm:text-sm cursor-pointer ${activeTab === "local" ? "bg-[var(--studio-accent)] text-[var(--studio-accent-text)] shadow-sm" : "text-[var(--studio-text-muted)] hover:text-[var(--studio-text)]"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, {
+										className: "h-3.5 w-3.5 shrink-0",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "truncate",
+										children: t.guide.tabLocal
+									})]
+								})
+							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
 							className: "grid grid-cols-1 gap-2.5 sm:grid-cols-2",
@@ -24741,6 +26224,8 @@ function App() {
 	const { locale, t } = useLanguage();
 	const clientKey = (0, import_react.useMemo)(() => getOrCreateClientKey(), []);
 	const mixer = (0, import_react.useMemo)(() => new AudioMixerGraph(), []);
+	const localMixer = (0, import_react.useMemo)(() => new LocalStudioAudioEngine(), []);
+	const outputSelectionSupported = (0, import_react.useMemo)(() => isAudioOutputSelectionSupported(), []);
 	const initialQuery = (0, import_react.useMemo)(() => {
 		const room = new URLSearchParams(window.location.search).get("room") || "";
 		return {
@@ -24817,11 +26302,57 @@ function App() {
 	const [musicPlaying, setMusicPlaying] = (0, import_react.useState)(false);
 	const [musicLoop, setMusicLoop] = (0, import_react.useState)(false);
 	const [musicVolume, setMusicVolume] = (0, import_react.useState)(.7);
+	const [localSessionName, setLocalSessionName] = (0, import_react.useState)("LOCAL");
+	const [localSlots, setLocalSlots] = (0, import_react.useState)(() => [{
+		id: "local_slot_1",
+		name: t.local.defaultHostSlot,
+		inputDeviceId: "default",
+		outputDeviceId: "default",
+		micStatus: "idle",
+		micLabel: "",
+		micError: null,
+		isMuted: false,
+		selfMonitor: false,
+		outputVolume: 1
+	}, {
+		id: "local_slot_2",
+		name: t.local.defaultGuestSlot(1),
+		inputDeviceId: "default",
+		outputDeviceId: "default",
+		micStatus: "idle",
+		micLabel: "",
+		micError: null,
+		isMuted: false,
+		selfMonitor: false,
+		outputVolume: 1
+	}]);
+	const [localInputDevices, setLocalInputDevices] = (0, import_react.useState)([]);
+	const [localOutputDevices, setLocalOutputDevices] = (0, import_react.useState)([]);
+	const [localRecording, setLocalRecording] = (0, import_react.useState)({
+		isRecording: false,
+		sessionId: "",
+		startedAtMs: 0
+	});
+	const [localElapsedMs, setLocalElapsedMs] = (0, import_react.useState)(0);
+	const [localMusicTracks, setLocalMusicTracks] = (0, import_react.useState)([]);
+	const [localActiveMusicId, setLocalActiveMusicId] = (0, import_react.useState)(null);
+	const [localMusicPlaying, setLocalMusicPlaying] = (0, import_react.useState)(false);
+	const [localMusicLoop, setLocalMusicLoop] = (0, import_react.useState)(false);
+	const [localMusicVolume, setLocalMusicVolume] = (0, import_react.useState)(.7);
 	const localStreamRef = (0, import_react.useRef)(null);
 	const musicTracksRef = (0, import_react.useRef)([]);
+	const localMusicTracksRef = (0, import_react.useRef)([]);
+	const localSlotsRef = (0, import_react.useRef)(localSlots);
+	const localBootstrappedRef = (0, import_react.useRef)(false);
 	const roleRef = (0, import_react.useRef)(null);
 	const gainsRef = (0, import_react.useRef)({});
 	const wakeLockRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		localSlotsRef.current = localSlots;
+	}, [localSlots]);
+	(0, import_react.useEffect)(() => {
+		localMusicTracksRef.current = localMusicTracks;
+	}, [localMusicTracks]);
 	(0, import_react.useEffect)(() => {
 		musicTracksRef.current = musicTracks;
 	}, [musicTracks]);
@@ -25037,14 +26568,17 @@ function App() {
 		})();
 		const unlockOnFirstTap = () => {
 			mixer.unlockAudioSync();
+			localMixer.unlockAudioSync();
 		};
 		window.addEventListener("pointerdown", unlockOnFirstTap, { passive: true });
 		return () => {
 			window.removeEventListener("pointerdown", unlockOnFirstTap);
 			studioClient.disconnect();
 			mixer.cleanupAll();
+			localMixer.cleanupAll();
 			stopMediaStream(localStreamRef.current);
 			for (const t of musicTracksRef.current) URL.revokeObjectURL(t.url);
+			for (const t of localMusicTracksRef.current) URL.revokeObjectURL(t.url);
 		};
 	}, []);
 	const inRoom = Boolean(role && roomId);
@@ -25080,10 +26614,12 @@ function App() {
 	(0, import_react.useEffect)(() => {
 		const onBeforeUnload = (e) => {
 			studioClient.emergencyFlushToIDB();
-			if (recording.isRecording) e.preventDefault();
+			localMixer.emergencyFlushToIDB();
+			if (recording.isRecording || localRecording.isRecording) e.preventDefault();
 		};
 		const onPageHide = () => {
 			studioClient.emergencyFlushToIDB();
+			localMixer.emergencyFlushToIDB();
 			studioClient.disconnect({ immediate: true });
 		};
 		window.addEventListener("beforeunload", onBeforeUnload);
@@ -25092,7 +26628,12 @@ function App() {
 			window.removeEventListener("beforeunload", onBeforeUnload);
 			window.removeEventListener("pagehide", onPageHide);
 		};
-	}, [recording.isRecording, studioClient]);
+	}, [
+		localMixer,
+		localRecording.isRecording,
+		recording.isRecording,
+		studioClient
+	]);
 	const handleToggleMute = () => {
 		const nextMuted = !isMuted;
 		setIsMuted(nextMuted);
@@ -25288,6 +26829,298 @@ function App() {
 			});
 		}
 	};
+	const refreshLocalDeviceLists = (0, import_react.useCallback)(async () => {
+		const { inputs, outputs } = await listAudioDevices();
+		setLocalInputDevices(inputs);
+		setLocalOutputDevices(outputs);
+		return {
+			inputs,
+			outputs
+		};
+	}, []);
+	const initLocalSlotMic = (0, import_react.useCallback)(async (slotId, deviceId) => {
+		const target = localSlotsRef.current.find((s) => s.id === slotId);
+		if (!target) return;
+		localMixer.unlockAudioSync();
+		setLocalSlots((prev) => prev.map((s) => s.id === slotId ? {
+			...s,
+			inputDeviceId: deviceId,
+			micStatus: "requesting",
+			micError: null
+		} : s));
+		try {
+			const res = await requestMicrophoneStream({ deviceId });
+			const latest = localSlotsRef.current.find((s) => s.id === slotId) || target;
+			await localMixer.attachSlotStream({
+				slotId,
+				stream: res.stream,
+				isFallback: false,
+				outputDeviceId: latest.outputDeviceId,
+				outputVolume: latest.outputVolume,
+				selfMonitor: latest.selfMonitor,
+				isMuted: latest.isMuted
+			});
+			setLocalSlots((prev) => prev.map((s) => s.id === slotId ? {
+				...s,
+				inputDeviceId: deviceId === "default" ? "default" : res.deviceId,
+				micStatus: "active",
+				micLabel: res.deviceLabel,
+				micError: null
+			} : s));
+			refreshLocalDeviceLists();
+		} catch (err) {
+			const e = err;
+			const advice = getMicErrorAdvice(e?.name || "", e?.message || "", window.isSecureContext, window.location.protocol, locale);
+			setLocalSlots((prev) => prev.map((s) => s.id === slotId ? {
+				...s,
+				micStatus: "error",
+				micError: advice.title
+			} : s));
+			refreshLocalDeviceLists();
+		}
+	}, [
+		localMixer,
+		locale,
+		refreshLocalDeviceLists
+	]);
+	const handleUseLocalSlotFallback = (0, import_react.useCallback)(async (slotId) => {
+		const target = localSlotsRef.current.find((s) => s.id === slotId);
+		if (!target) return;
+		const fallback = localMixer.createSilentFallbackStream();
+		if (!fallback) return;
+		await localMixer.attachSlotStream({
+			slotId,
+			stream: fallback,
+			isFallback: true,
+			outputDeviceId: target.outputDeviceId,
+			outputVolume: target.outputVolume,
+			selfMonitor: false,
+			isMuted: true
+		});
+		setLocalSlots((prev) => prev.map((s) => s.id === slotId ? {
+			...s,
+			inputDeviceId: "__fallback__",
+			micStatus: "fallback",
+			micLabel: t.channel.fallbackMode,
+			micError: null,
+			isMuted: true,
+			selfMonitor: false
+		} : s));
+	}, [localMixer, t.channel.fallbackMode]);
+	(0, import_react.useEffect)(() => {
+		if (activeSection !== "local") return;
+		if (!localBootstrappedRef.current) {
+			localBootstrappedRef.current = true;
+			(async () => {
+				await refreshLocalDeviceLists();
+				for (const slot of localSlotsRef.current) if (slot.micStatus === "idle") await initLocalSlotMic(slot.id, slot.inputDeviceId);
+			})();
+		}
+		const onDeviceChange = () => {
+			refreshLocalDeviceLists();
+		};
+		navigator.mediaDevices?.addEventListener?.("devicechange", onDeviceChange);
+		return () => {
+			navigator.mediaDevices?.removeEventListener?.("devicechange", onDeviceChange);
+		};
+	}, [
+		activeSection,
+		initLocalSlotMic,
+		refreshLocalDeviceLists
+	]);
+	(0, import_react.useEffect)(() => {
+		if (!localRecording.isRecording || !localRecording.startedAtMs) {
+			setLocalElapsedMs(0);
+			return;
+		}
+		const update = () => {
+			setLocalElapsedMs(Math.max(0, Date.now() - localRecording.startedAtMs));
+		};
+		update();
+		const id = setInterval(update, 250);
+		return () => clearInterval(id);
+	}, [localRecording.isRecording, localRecording.startedAtMs]);
+	(0, import_react.useEffect)(() => {
+		const audioEl = localMixer.ensureMusicPipeline();
+		if (!audioEl) return;
+		const onPlay = () => setLocalMusicPlaying(true);
+		const onPause = () => setLocalMusicPlaying(false);
+		const onEnded = () => {
+			if (!audioEl.loop) setLocalMusicPlaying(false);
+		};
+		audioEl.addEventListener("play", onPlay);
+		audioEl.addEventListener("pause", onPause);
+		audioEl.addEventListener("ended", onEnded);
+		return () => {
+			audioEl.removeEventListener("play", onPlay);
+			audioEl.removeEventListener("pause", onPause);
+			audioEl.removeEventListener("ended", onEnded);
+		};
+	}, [localMixer]);
+	const handleAddLocalSlot = () => {
+		if (localRecording.isRecording || localSlots.length >= 6) return;
+		const nextNum = localSlots.length;
+		const id = `local_slot_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+		const defaultInput = localInputDevices[nextNum]?.deviceId || "default";
+		const defaultOutput = localOutputDevices[nextNum]?.deviceId || "default";
+		const newSlot = {
+			id,
+			name: t.local.defaultGuestSlot(nextNum),
+			inputDeviceId: defaultInput,
+			outputDeviceId: defaultOutput,
+			micStatus: "idle",
+			micLabel: "",
+			micError: null,
+			isMuted: false,
+			selfMonitor: false,
+			outputVolume: 1
+		};
+		setLocalSlots((prev) => [...prev, newSlot]);
+		setTimeout(() => {
+			initLocalSlotMic(id, defaultInput);
+		}, 0);
+	};
+	const handleRemoveLocalSlot = (slotId) => {
+		if (localRecording.isRecording || localSlots.length <= 1) return;
+		localMixer.detachSlot(slotId, true);
+		setLocalSlots((prev) => prev.filter((s) => s.id !== slotId));
+	};
+	const handleSelectLocalOutput = async (slotId, deviceId) => {
+		setLocalSlots((prev) => prev.map((s) => s.id === slotId ? {
+			...s,
+			outputDeviceId: deviceId
+		} : s));
+		await localMixer.setSlotOutputDevice(slotId, deviceId);
+	};
+	const handleToggleLocalSlotMute = (slotId) => {
+		setLocalSlots((prev) => prev.map((s) => {
+			if (s.id !== slotId) return s;
+			const nextMuted = !s.isMuted;
+			localMixer.setSlotMuted(slotId, nextMuted);
+			return {
+				...s,
+				isMuted: nextMuted
+			};
+		}));
+	};
+	const handleToggleLocalSlotSelfMonitor = (slotId) => {
+		localMixer.unlockAudioSync();
+		setLocalSlots((prev) => prev.map((s) => {
+			if (s.id !== slotId) return s;
+			const next = !s.selfMonitor;
+			localMixer.setSlotSelfMonitor(slotId, next);
+			return {
+				...s,
+				selfMonitor: next
+			};
+		}));
+	};
+	const handleChangeLocalSlotOutputVolume = (slotId, vol) => {
+		const clamped = Math.max(0, Math.min(1, vol));
+		localMixer.setSlotOutputVolume(slotId, clamped);
+		setLocalSlots((prev) => prev.map((s) => s.id === slotId ? {
+			...s,
+			outputVolume: clamped
+		} : s));
+	};
+	const handleRefreshLocalDevices = async () => {
+		localMixer.unlockAudioSync();
+		await refreshLocalDeviceLists();
+		for (const slot of localSlotsRef.current) if (slot.micStatus === "idle" || slot.micStatus === "error") await initLocalSlotMic(slot.id, slot.inputDeviceId);
+	};
+	const handleToggleLocalRecording = async () => {
+		localMixer.unlockAudioSync();
+		if (!localRecording.isRecording) {
+			for (const slot of localSlotsRef.current) if (slot.micStatus === "idle" || slot.micStatus === "error") await handleUseLocalSlotFallback(slot.id);
+			const started = await localMixer.startRecording({
+				sessionName: localSessionName,
+				mixLabel: t.logic.mixTrackName,
+				slots: localSlotsRef.current.map((s) => ({
+					slotId: s.id,
+					name: s.name.trim() || t.logic.defaultUser
+				})),
+				onFileReady: (file) => addRecordedFile(file)
+			});
+			if (started) setLocalRecording({
+				isRecording: true,
+				sessionId: started.sessionId,
+				startedAtMs: started.startedAtMs
+			});
+		} else {
+			await localMixer.stopRecording();
+			setLocalRecording({
+				isRecording: false,
+				sessionId: "",
+				startedAtMs: 0
+			});
+		}
+	};
+	const handleAddLocalMusicFiles = (0, import_react.useCallback)((filesToAdd) => {
+		setLocalMusicTracks((prev) => {
+			const remaining = Math.max(0, 5 - prev.length);
+			if (remaining === 0) return prev;
+			const accepted = filesToAdd.slice(0, remaining).map((file) => ({
+				id: `lmus_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+				name: file.name || t.music.untitledTrack,
+				url: URL.createObjectURL(file),
+				sizeBytes: file.size,
+				durationSec: 0
+			}));
+			return [...prev, ...accepted];
+		});
+	}, [t.music.untitledTrack]);
+	const handleUpdateLocalMusicDuration = (0, import_react.useCallback)((id, durationSec) => {
+		setLocalMusicTracks((prev) => prev.map((tr) => tr.id === id && Math.abs(tr.durationSec - durationSec) >= .5 ? {
+			...tr,
+			durationSec
+		} : tr));
+	}, []);
+	const handleRemoveLocalMusicTrack = (0, import_react.useCallback)((id) => {
+		if (localActiveMusicId === id) {
+			localMixer.stopMusic(true);
+			setLocalActiveMusicId(null);
+			setLocalMusicPlaying(false);
+		}
+		setLocalMusicTracks((prev) => {
+			const target = prev.find((tr) => tr.id === id);
+			if (target) URL.revokeObjectURL(target.url);
+			return prev.filter((tr) => tr.id !== id);
+		});
+	}, [localActiveMusicId, localMixer]);
+	const handleSelectAndPlayLocalMusic = (0, import_react.useCallback)((track) => {
+		setLocalActiveMusicId(track.id);
+		localMixer.playMusicTrack(track.url, true);
+	}, [localMixer]);
+	const handleToggleLocalMusicPlayPause = (0, import_react.useCallback)(() => {
+		const active = localMusicTracks.find((tr) => tr.id === localActiveMusicId) || localMusicTracks[0];
+		if (!active) return;
+		if (localMusicPlaying && localActiveMusicId === active.id) localMixer.pauseMusic();
+		else {
+			setLocalActiveMusicId(active.id);
+			localMixer.playMusicTrack(active.url, false);
+		}
+	}, [
+		localActiveMusicId,
+		localMixer,
+		localMusicPlaying,
+		localMusicTracks
+	]);
+	const handleStopLocalMusic = (0, import_react.useCallback)(() => {
+		localMixer.stopMusic(false);
+		setLocalMusicPlaying(false);
+	}, [localMixer]);
+	const handleToggleLocalMusicLoop = (0, import_react.useCallback)(() => {
+		setLocalMusicLoop((prev) => {
+			const next = !prev;
+			localMixer.setMusicLoop(next);
+			return next;
+		});
+	}, [localMixer]);
+	const handleChangeLocalMusicVolume = (0, import_react.useCallback)((vol) => {
+		const clamped = Math.max(0, Math.min(1, vol));
+		setLocalMusicVolume(clamped);
+		localMixer.setMusicVolume(clamped);
+	}, [localMixer]);
 	const handleRescueAll = async () => {
 		for (const s of rescueSessions) {
 			const isPcm = s.mime === "audio/pcm" || !s.mime.includes("webm");
@@ -25344,10 +27177,14 @@ function App() {
 				onSelectTheme: setThemeId,
 				onNavigate: (section) => {
 					if (section === "vault") setActiveSection("vault");
+					else if (section === "local") setActiveSection("local");
 					else setActiveSection(inRoom ? "studio" : "lobby");
 				},
 				onLeaveRoom: handleLeaveRoom,
-				onTriggerMicSetup: () => void initMicrophone(selectedDeviceId),
+				onTriggerMicSetup: () => {
+					if (activeSection === "local") handleRefreshLocalDevices();
+					else initMicrophone(selectedDeviceId);
+				},
 				onOpenGuide: () => setGuideOpen(true)
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
@@ -25368,7 +27205,52 @@ function App() {
 							children: t.logic.closeNoticeBtn
 						})]
 					}),
-					activeSection === "vault" ? renderFileVault() : inRoom && role ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					activeSection === "vault" ? renderFileVault() : activeSection === "local" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocalStudioWorkspace, {
+							sessionName: localSessionName,
+							onChangeSessionName: setLocalSessionName,
+							slots: localSlots,
+							inputDevices: localInputDevices,
+							outputDevices: localOutputDevices,
+							outputSelectionSupported,
+							isRecording: localRecording.isRecording,
+							elapsedMs: localElapsedMs,
+							localMixer,
+							onAddSlot: handleAddLocalSlot,
+							onRemoveSlot: handleRemoveLocalSlot,
+							onRenameSlot: (slotId, name) => setLocalSlots((prev) => prev.map((s) => s.id === slotId ? {
+								...s,
+								name
+							} : s)),
+							onSelectInputDevice: (slotId, devId) => void initLocalSlotMic(slotId, devId),
+							onSelectOutputDevice: (slotId, devId) => void handleSelectLocalOutput(slotId, devId),
+							onToggleSlotMute: handleToggleLocalSlotMute,
+							onToggleSlotSelfMonitor: handleToggleLocalSlotSelfMonitor,
+							onChangeSlotOutputVolume: handleChangeLocalSlotOutputVolume,
+							onRetrySlotMic: (slotId) => {
+								const slot = localSlots.find((s) => s.id === slotId);
+								initLocalSlotMic(slotId, slot?.inputDeviceId || "default");
+							},
+							onUseSlotFallback: (slotId) => void handleUseLocalSlotFallback(slotId),
+							onTestSlotOutput: (slotId) => localMixer.playOutputTestTone(slotId),
+							onRefreshDevices: () => void handleRefreshLocalDevices(),
+							onToggleRecording: () => void handleToggleLocalRecording(),
+							musicTracks: localMusicTracks,
+							activeMusicId: localActiveMusicId,
+							musicPlaying: localMusicPlaying,
+							musicLoop: localMusicLoop,
+							musicVolume: localMusicVolume,
+							onAddMusicFiles: handleAddLocalMusicFiles,
+							onUpdateMusicDuration: handleUpdateLocalMusicDuration,
+							onRemoveMusicTrack: handleRemoveLocalMusicTrack,
+							onSelectAndPlayMusic: handleSelectAndPlayLocalMusic,
+							onToggleMusicPlayPause: handleToggleLocalMusicPlayPause,
+							onStopMusic: handleStopLocalMusic,
+							onToggleMusicLoop: handleToggleLocalMusicLoop,
+							onChangeMusicVolume: handleChangeLocalMusicVolume
+						}), files.length > 0 && renderFileVault()]
+					}) : inRoom && role ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-4",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(StudioWorkspace, {
 							roomId,
@@ -25449,7 +27331,7 @@ function App() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ServiceAttributionFooter, { onDownloadStandaloneHtml: () => void handleDownloadStandaloneHtml() }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuickGuideModal, {
 				open: guideOpen,
-				initialTab: role ?? initialQuery.mode,
+				initialTab: activeSection === "local" ? "local" : role ?? initialQuery.mode,
 				onClose: () => setGuideOpen(false)
 			})
 		]
@@ -25601,6 +27483,7 @@ function App() {
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
+    --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
@@ -26037,16 +27920,16 @@ function App() {
     margin-top: calc(var(--spacing) * 10);
   }
 
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+
   .mb-1\.5 {
     margin-bottom: calc(var(--spacing) * 1.5);
   }
 
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
-  }
-
-  .mb-2\.5 {
-    margin-bottom: calc(var(--spacing) * 2.5);
   }
 
   .mb-3 {
@@ -26261,6 +28144,10 @@ function App() {
     width: calc(var(--spacing) * 24);
   }
 
+  .w-28 {
+    width: calc(var(--spacing) * 28);
+  }
+
   .w-full {
     width: 100%;
   }
@@ -26271,6 +28158,10 @@ function App() {
 
   .max-w-6xl {
     max-width: var(--container-6xl);
+  }
+
+  .max-w-\[60\%\] {
+    max-width: 60%;
   }
 
   .max-w-md {
@@ -26335,6 +28226,10 @@ function App() {
 
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .flex-col {
@@ -27266,6 +29161,11 @@ function App() {
     font-weight: var(--font-weight-medium);
   }
 
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
@@ -27790,6 +29690,14 @@ function App() {
     opacity: .5;
   }
 
+  .disabled\:opacity-60:disabled {
+    opacity: .6;
+  }
+
+  .disabled\:opacity-65:disabled {
+    opacity: .65;
+  }
+
   .disabled\:opacity-75:disabled {
     opacity: .75;
   }
@@ -27855,6 +29763,10 @@ function App() {
 
     .sm\:w-20 {
       width: calc(var(--spacing) * 20);
+    }
+
+    .sm\:w-36 {
+      width: calc(var(--spacing) * 36);
     }
 
     .sm\:w-52 {
