@@ -11769,7 +11769,7 @@ var TRANSLATIONS = {
 			selfMonitorTitle: "在自己的耳機聽到自己的聲音",
 			outputVolLabel: "輸出音量",
 			outputVolAria: (name) => `調整 ${name} 的輸出音量`,
-			outputUnsupportedNote: "此瀏覽器不支援指定個別輸出裝置，監聽將由系統預設裝置播放，多支麥克風分軌與混音 WAV 仍會正常分開錄製。"
+			outputUnsupportedNote: "此瀏覽器（如手機瀏覽器、Safari 或內嵌預覽）不支援指定個別輸出裝置，監聽將由系統預設裝置播放，多支麥克風分軌與混音 WAV 仍會正常分開錄製。"
 		},
 		guide: {
 			title: "使用教學（4 步）",
@@ -12202,7 +12202,7 @@ var TRANSLATIONS = {
 			selfMonitorTitle: "在自己的耳机听到自己的声音",
 			outputVolLabel: "输出音量",
 			outputVolAria: (name) => `调整 ${name} 的输出音量`,
-			outputUnsupportedNote: "当前浏览器不支持指定独立输出设备，监听将走系统默认设备，多麦克风分轨与混音 WAV 仍正常分开录制。"
+			outputUnsupportedNote: "当前浏览器（如手机浏览器、Safari 或内嵌预览）不支持指定独立输出设备，监听将走系统默认设备，多麦克风分轨与混音 WAV 仍正常分开录制。"
 		},
 		guide: {
 			title: "使用教程（4 步）",
@@ -12635,7 +12635,7 @@ var TRANSLATIONS = {
 			selfMonitorTitle: "Hear your own mic in your headphones",
 			outputVolLabel: "Output",
 			outputVolAria: (name) => `Output volume for ${name}`,
-			outputUnsupportedNote: "This browser uses the system default output for monitoring; separate mics and mix WAV still record normally."
+			outputUnsupportedNote: "Per-device audio output routing is unsupported in this browser (e.g., mobile browsers, Safari, or embedded previews); monitoring uses the system default output while separate mics and mix WAV still record normally."
 		},
 		guide: {
 			title: "Quick Guide (4 Steps)",
@@ -13068,7 +13068,7 @@ var TRANSLATIONS = {
 			selfMonitorTitle: "自分の声を自分のヘッドホンでモニター",
 			outputVolLabel: "出力音量",
 			outputVolAria: (name) => `${name} の出力音量`,
-			outputUnsupportedNote: "このブラウザでは出力先の個別指定に非対応のため既定出力で再生されますが、各マイクとミックスWAVは正常に個別録音されます。"
+			outputUnsupportedNote: "このブラウザ（スマホブラウザ・Safari・埋め込みプレビュー等）では出力先の個別指定に非対応のため既定出力で再生されますが、各マイクとミックスWAVは正常に個別録音されます。"
 		},
 		guide: {
 			title: "使い方ガイド（4ステップ）",
@@ -13501,7 +13501,7 @@ var TRANSLATIONS = {
 			selfMonitorTitle: "내 헤드폰으로 내 목소리 듣기",
 			outputVolLabel: "출력 음량",
 			outputVolAria: (name) => `${name} 출력 음량`,
-			outputUnsupportedNote: "이 브라우저는 개별 출력 장치 지정을 지원하지 않아 기본 출력으로 재생되지만, 각 마이크와 믹스 WAV는 정상 분리 녹음됩니다."
+			outputUnsupportedNote: "이 브라우저(모바일 브라우저, Safari, 내장 미리보기 등)는 개별 출력 장치 지정을 지원하지 않아 기본 출력으로 재생되지만, 각 마이크와 믹스 WAV는 정상 분리 녹음됩니다."
 		},
 		guide: {
 			title: "사용 안내 (4단계)",
@@ -24633,15 +24633,15 @@ function LocalStudioWorkspace({ sessionName, onChangeSessionName, slots, inputDe
 					isRecording,
 					onToggle: onToggleRecording
 				})]
-			}), !outputSelectionSupported && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-2.5 border-t border-[var(--studio-border)] pt-2 text-[11px] text-[var(--studio-text-muted)]",
+			}), (!outputSelectionSupported || outputDevices.length === 0) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-2.5 border-t border-[var(--studio-border)] pt-2 text-[11px] leading-relaxed text-[var(--studio-text-muted)]",
 				children: t.local.outputUnsupportedNote
 			})]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "grid grid-cols-1 items-start gap-3 lg:grid-cols-12 lg:gap-4",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 				"aria-label": t.local.slotsAria,
-				className: "grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:col-span-7",
+				className: `grid grid-cols-1 gap-2.5 sm:gap-3 lg:col-span-7 ${slots.length > 1 ? "sm:grid-cols-2" : ""}`,
 				children: slots.map((slot, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocalSlotCard, {
 					index: idx,
 					slot,
@@ -26306,17 +26306,6 @@ function App() {
 	const [localSlots, setLocalSlots] = (0, import_react.useState)(() => [{
 		id: "local_slot_1",
 		name: t.local.defaultHostSlot,
-		inputDeviceId: "default",
-		outputDeviceId: "default",
-		micStatus: "idle",
-		micLabel: "",
-		micError: null,
-		isMuted: false,
-		selfMonitor: false,
-		outputVolume: 1
-	}, {
-		id: "local_slot_2",
-		name: t.local.defaultGuestSlot(1),
 		inputDeviceId: "default",
 		outputDeviceId: "default",
 		micStatus: "idle",
